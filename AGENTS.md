@@ -4,7 +4,7 @@
 
 ### 当前并行编辑边界（2026-12-07）
 
-前端会话已在 `work/supervision/message-05-frontend-ready.txt` 与 `message-06-subeach-ready.txt` 正式交付全页面反馈与subeach品牌版，并明确停止编辑。临时前端写入锁已解除，root恢复集成、发布与验收。`/api/v1`契约保持，有必要的变更先记录 `work/supervision/developer-reply.md`，再协调联调。前端范围已确定，无需重复询问。
+用户最新的“subeach 品牌迭代已交付，可更新云端”通知确认前端停止编辑，临时写入／发布边界已解除。root恢复集成、发布与公网验收，先核对当前源码和完整`frontend/dist`与已发布版本的差异；发布须包含全部公共资产，尤其`subeach-logo.png`、`subeach-coast.png`，不能只上传JS/CSS。保持本项目服务器目录和Compose身份，保护既有其他服务。后端、模型及`/api/v1`契约不改；确需调整时先记录`work/supervision/developer-reply.md`并协调。本次明确交付优先于此前品牌施工中的临时锁定记录。
 
 ## 0. 用户最新确认：E 盘与界面方向
 
