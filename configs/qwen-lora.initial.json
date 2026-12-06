@@ -1,0 +1,19 @@
+{
+  "status": "proposed-not-trained",
+  "model_id": "Qwen/Qwen3-Embedding-0.6B",
+  "revision": null,
+  "dataset": null,
+  "seed": 42,
+  "max_length": 128,
+  "micro_batch_size": 1,
+  "hard_negatives_per_query": 2,
+  "gradient_accumulation_steps": 16,
+  "gradient_checkpointing": true,
+  "lora_rank": 8,
+  "lora_alpha": 16,
+  "learning_rate": 0.00005,
+  "epochs": 3,
+  "loss": "infonce",
+  "output_dir": "artifacts/qwen-lora",
+  "requirements_before_training": ["pinned_model_revision", "data_audit_passed", "cuda_memory_probe_passed"]
+}

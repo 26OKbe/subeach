@@ -1,0 +1,103 @@
+{
+  "purpose": "Historical aggregate data/input audit evidence for report rebuilding; no sealed question or relevance content copied",
+  "entries": [
+    {
+      "source": "work/review/esci-data-audit.json",
+      "source_sha256": "2db8fe5bc598c1b030a2c8fddd20869ea95f3073d1ccd086cf681826c39c60a6",
+      "copy": "docs/report/evidence/esci-data-audit.json",
+      "copy_sha256": "2db8fe5bc598c1b030a2c8fddd20869ea95f3073d1ccd086cf681826c39c60a6",
+      "byte_identical": true,
+      "changes": "none"
+    },
+    {
+      "source": "work/review/bge-english-audit.json",
+      "source_sha256": "ed079c53e914583ac4acb8f7b4f564e5c4e3131b5eca34fb0b02607bdae87881",
+      "copy": "docs/report/evidence/bge-english-audit.json",
+      "copy_sha256": "ed079c53e914583ac4acb8f7b4f564e5c4e3131b5eca34fb0b02607bdae87881",
+      "byte_identical": true,
+      "changes": "none"
+    },
+    {
+      "source": "work/review/product-bpe-audit.json",
+      "source_sha256": "acb7d357685b51eef6d686ac6dc88124050089adb6a03fe9697ecf2eeb6b8f2e",
+      "copy": "docs/report/evidence/product-bpe-audit.json",
+      "copy_sha256": "acb7d357685b51eef6d686ac6dc88124050089adb6a03fe9697ecf2eeb6b8f2e",
+      "byte_identical": true,
+      "changes": "none"
+    },
+    {
+      "source": "work/review/webfaq-expanded-audit.json",
+      "source_sha256": "23ad2a872c59e50affea20087caadfabf57d3fc50d35917e78ac560ea17c7f47",
+      "copy": "docs/report/evidence/webfaq-expanded-audit.json",
+      "copy_sha256": "23ad2a872c59e50affea20087caadfabf57d3fc50d35917e78ac560ea17c7f47",
+      "byte_identical": true,
+      "changes": "none"
+    },
+    {
+      "source": "work/review/audit_esci.py",
+      "source_sha256": "d62cab181ceaeee45f83553bd5eea016c41e7acca5068814bcead70ed964b14a",
+      "copy": "docs/report/audit_esci.py",
+      "copy_sha256": "40dd098d461f54c0b75e970a586439d33a4ef0bfbfb05e00497e27b1851f553f",
+      "byte_identical": false,
+      "changes": "Ruff formatting and E402 annotations only; numerical logic unchanged"
+    },
+    {
+      "source": "work/review/audit_bge_english.py",
+      "source_sha256": "9bb60d4295145da5e8db55272bdf7c07d13275ed405c873f96b4609b255f13a1",
+      "copy": "docs/report/audit_bge_english.py",
+      "copy_sha256": "32fa5ff975137383be10180024af03510d731121ca81054bc7bac925600f791d",
+      "byte_identical": false,
+      "changes": "Ruff formatting and E402 annotations only; numerical logic unchanged"
+    },
+    {
+      "source": "work/review/audit_product_bpe.py",
+      "source_sha256": "749642d642455d57df162e073212450a35568ed69a4081797ec7df7f474e7ff8",
+      "copy": "docs/report/audit_product_bpe.py",
+      "copy_sha256": "4763eb2f1595a3b7ad3a855941218064a73d7fb9b2e1b9199447146dd62a8ff7",
+      "byte_identical": false,
+      "changes": "Ruff formatting and E402 annotations only; numerical logic unchanged"
+    },
+    {
+      "source": "work/review/audit_expanded.py",
+      "source_sha256": "390287a105ec038504efde42d817514dbcac609c07e99790ccefaca4e8d790e7",
+      "copy": "docs/report/audit_expanded.py",
+      "copy_sha256": "299fbb2c896f617b8ad17ee9e36d7dfbf0cbd42c552e3e41f3cbefe9edfde823",
+      "byte_identical": false,
+      "changes": "Ruff formatting and E402 annotations only; numerical logic unchanged"
+    },
+    {
+      "source": "work/deploy/public-https.json",
+      "source_sha256": "d3e8d5a60ffd00f7e0c9905e85a4552e558de56dc7f20611a719dbae80a23d2d",
+      "copy": "docs/report/evidence/public-https-summary.json",
+      "copy_sha256": "9f05bfe9b65b4cd3c88778917d5900d0213afd4c349175944192e2a48d0d21fe",
+      "byte_identical": false,
+      "changes": "Whitelist aggregation; full response bodies and all session/request IDs omitted"
+    },
+    {
+      "source": "work/review/teacher-probe-output-audit.json",
+      "source_sha256": "ff71544bab3d575c1c4b7d871043f88be8c0cecc953c45e2c62bfac7124983b4",
+      "copy": "docs/report/evidence/teacher-probe-output-audit.json",
+      "copy_sha256": "ff71544bab3d575c1c4b7d871043f88be8c0cecc953c45e2c62bfac7124983b4",
+      "byte_identical": true,
+      "changes": "none; aggregate-only audit"
+    },
+    {
+      "source": "work/review/product-v3-development-audit.json",
+      "source_sha256": "a13cac6c594d6ae40fdd1a186df5a45578a4ec6d68c65bc00fd8a634d5cb83b1",
+      "copy": "docs/report/evidence/product-v3-development-audit.json",
+      "copy_sha256": "a13cac6c594d6ae40fdd1a186df5a45578a4ec6d68c65bc00fd8a634d5cb83b1",
+      "byte_identical": true,
+      "changes": "none; aggregate checks/metrics/CIs only, no raw query or relevance content"
+    },
+    {
+      "source": "work/review/product-v3-heldout-audit.json",
+      "source_sha256": "fa80d6fe265e54639f99ccedb0809b8bb873cb4a163d944ae60121d93c55e4c7",
+      "copy": "docs/report/evidence/product-v3-heldout-audit.json",
+      "copy_sha256": "fa80d6fe265e54639f99ccedb0809b8bb873cb4a163d944ae60121d93c55e4c7",
+      "byte_identical": true,
+      "changes": "none; aggregate checks/metrics/CIs only, no raw query or relevance content"
+    }
+  ],
+  "scripts_rerun_during_copy": false,
+  "copy_validation": "AST equivalence ignoring formatting/import comments checked separately"
+}

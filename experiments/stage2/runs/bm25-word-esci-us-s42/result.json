@@ -1,0 +1,22 @@
+{
+  "run_id": "bm25-word-esci-us-s42",
+  "status": "completed-development",
+  "selected_validation": {
+    "ndcg@10": 0.6865404248431444,
+    "ndcg_full": 0.8103373193371685,
+    "exact_hit@1": 0.55859375,
+    "exact_recall@1": 0.09732752293767666,
+    "exact_recall@5": 0.41010701723426635,
+    "exact_mrr@10": 0.7083782862103175,
+    "query_count": 256,
+    "eligible_exact_queries": 256,
+    "without_exact_queries": 0
+  },
+  "parameters": null,
+  "selected_epoch": 0,
+  "test_evaluated": false,
+  "data_sha256": {
+    "queries.jsonl": "7b839b48985190d94885f295b2213da2aef70069e9c55fcd82c61a5f86e67215",
+    "corpus.jsonl": "35cb49801b7e5b75b7a1ec67df6ac4201b649eb291dfd9bb87b40409b67548f0"
+  }
+}

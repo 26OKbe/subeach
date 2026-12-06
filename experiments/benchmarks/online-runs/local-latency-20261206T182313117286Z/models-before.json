@@ -1,0 +1,50 @@
+[
+  {
+    "id": "bm25",
+    "label": "BM25 开发基线",
+    "status": "ready",
+    "modelVersion": "lucene-bm25-0.1",
+    "stage": "development-baseline",
+    "calibrated": false
+  },
+  {
+    "id": "bge-finetune-webfaq-probe-s42",
+    "label": "BGE 全参数微调（通用 FAQ 探针）",
+    "status": "ready",
+    "modelVersion": "bge-finetune-webfaq-probe-s42",
+    "stage": "general-faq-probe-bm25-guard-uncalibrated",
+    "calibrated": false
+  },
+  {
+    "id": "bge-frozen-webfaq-probe-s42",
+    "label": "BGE 预训练冻结（通用 FAQ 探针）",
+    "status": "ready",
+    "modelVersion": "bge-frozen-webfaq-probe-s42",
+    "stage": "general-faq-probe-bm25-guard-uncalibrated",
+    "calibrated": false
+  },
+  {
+    "id": "scratch-modern-webfaq-probe-s42",
+    "label": "随机初始化 · 现代 Transformer（训练未改善，回退）",
+    "status": "ready",
+    "modelVersion": "scratch-modern-webfaq-probe-s42",
+    "stage": "general-faq-probe-bm25-guard-uncalibrated",
+    "calibrated": false
+  },
+  {
+    "id": "scratch-modern-webfaq-probe-s42-lr3e5",
+    "label": "从零训练 · 现代小 Transformer 低学习率（通用 FAQ 探针）",
+    "status": "ready",
+    "modelVersion": "scratch-modern-webfaq-probe-s42-lr3e5",
+    "stage": "general-faq-probe-bm25-guard-uncalibrated",
+    "calibrated": false
+  },
+  {
+    "id": "scratch-modern-trained-last-s42",
+    "label": "从零训练 · 现代 Transformer 3轮后（退化探针）",
+    "status": "ready",
+    "modelVersion": "scratch-modern-trained-last-s42",
+    "stage": "general-faq-probe-bm25-guard-uncalibrated",
+    "calibrated": false
+  }
+]

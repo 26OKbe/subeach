@@ -1,0 +1,116 @@
+{
+  "status": "completed",
+  "stage": "local-online-latency",
+  "benchmark": {
+    "id": "local-latency-20261206T182313117286Z",
+    "startedAt": "2026-12-06T18:23:13.117286+00:00",
+    "completedAt": "2026-12-06T18:23:48.184899+00:00",
+    "baseUrl": "http://127.0.0.1:8088",
+    "endpoint": "/api/v1/compare",
+    "device": "cpu",
+    "cpuThreads": 4,
+    "workerThreadSettingSource": "declared CLI launch setting; benchmark does not reconfigure worker",
+    "concurrency": 1,
+    "warmupPerModel": 10,
+    "measuredPerModel": 500,
+    "connection": "persistent HTTP/1.1 client; reconnect after errors",
+    "queryCount": 12,
+    "querySource": "course synthetic-demo seed-v1",
+    "querySetSha256": "b225a1c998c4dca968044b67466d5fd299e23177a172d5f7637f58ac3483ee55",
+    "knowledgeSha256": "4ead323cfb9095e557c475db1bb63f3c986e6fe3afdd179038dcf7abc317164d",
+    "indexSchema": "online-demo-question-alias-v1",
+    "environment": {
+      "platform": "Windows-11-10.0.22631-SP0",
+      "python": "3.12.16",
+      "cpu": "13th Gen Intel(R) Core(TM) i9-13900HX",
+      "logicalProcessors": 32,
+      "execution": "shared-local-Windows-machine",
+      "gpuInference": false
+    },
+    "timerDefinition": "perf_counter_ns immediately before HTTP request through receipt of complete HTTP response body; includes Java orchestration, model-list check and CPU worker; excludes client JSON parsing",
+    "quantileMethod": "nearest rank ceil(p*n), successful requests only; failures reported separately",
+    "order": "same cyclic 12-question sequence per model, rotated model order per round; no parallel requests",
+    "includesBrowserRendering": false,
+    "includesColdModelLoad": false,
+    "includesCloudNetwork": false,
+    "humanReviewWindow": "Run only after parent confirms integration activity paused",
+    "querySetHashEncoding": "UTF-8 JSON with ensure_ascii=False and sort_keys=True (canonical content, not pretty-printed file bytes)"
+  },
+  "runs": [
+    {
+      "modelId": "bm25",
+      "label": "BM25 开发基线",
+      "modelVersion": "lucene-bm25-0.1",
+      "measuredCount": 500,
+      "successfulCount": 500,
+      "errorCount": 0,
+      "meanMs": 2.0092038,
+      "p50Ms": 1.4881,
+      "p95Ms": 4.0371,
+      "minMs": 0.99,
+      "maxMs": 24.0233,
+      "actions": {
+        "answer": 458,
+        "clarify": 42
+      },
+      "warmupErrors": 0
+    },
+    {
+      "modelId": "bge-frozen-webfaq-probe-s42",
+      "label": "BGE 预训练冻结（通用 FAQ 探针）",
+      "modelVersion": "bge-frozen-webfaq-probe-s42",
+      "measuredCount": 500,
+      "successfulCount": 500,
+      "errorCount": 0,
+      "meanMs": 21.3678628,
+      "p50Ms": 20.3616,
+      "p95Ms": 27.7143,
+      "minMs": 13.6787,
+      "maxMs": 105.1704,
+      "actions": {
+        "answer": 458,
+        "clarify": 42
+      },
+      "warmupErrors": 0
+    },
+    {
+      "modelId": "bge-finetune-webfaq-probe-s42",
+      "label": "BGE 全参数微调（通用 FAQ 探针）",
+      "modelVersion": "bge-finetune-webfaq-probe-s42",
+      "measuredCount": 500,
+      "successfulCount": 500,
+      "errorCount": 0,
+      "meanMs": 21.209825,
+      "p50Ms": 20.4929,
+      "p95Ms": 27.473,
+      "minMs": 13.5665,
+      "maxMs": 42.7094,
+      "actions": {
+        "answer": 458,
+        "clarify": 42
+      },
+      "warmupErrors": 0
+    },
+    {
+      "modelId": "scratch-modern-webfaq-probe-s42-lr3e5",
+      "label": "从零训练 · 现代小 Transformer 低学习率（通用 FAQ 探针）",
+      "modelVersion": "scratch-modern-webfaq-probe-s42-lr3e5",
+      "measuredCount": 500,
+      "successfulCount": 500,
+      "errorCount": 0,
+      "meanMs": 22.5690146,
+      "p50Ms": 21.9783,
+      "p95Ms": 28.5586,
+      "minMs": 14.7564,
+      "maxMs": 52.3107,
+      "actions": {
+        "answer": 458,
+        "clarify": 42
+      },
+      "warmupErrors": 0
+    }
+  ],
+  "rawSamplesCsv": "experiments/benchmarks/online-runs/local-latency-20261206T182313117286Z/samples.csv",
+  "notice": "共享本机端到端延迟，12条演示FAQ场景；非WebFAQ离线检索测试、非云端性能。模型已预加载，冷启动及浏览器渲染未计入。不能与GPU离线准确率表混为同一任务。",
+  "rawSamplesSha256": "308409b80d5145251bfe2526a118ded828f9b650d4a451d68f59d827375faf54"
+}

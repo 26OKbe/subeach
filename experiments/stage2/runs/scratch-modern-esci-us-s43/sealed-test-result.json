@@ -1,0 +1,46 @@
+{
+  "run_id": "scratch-modern-esci-us-s43",
+  "status": "completed-local-heldout",
+  "test_evaluated": true,
+  "metrics": {
+    "ndcg@10": 0.597906486048368,
+    "ndcg_full": 0.7552941131359312,
+    "exact_hit@1": 0.45703125,
+    "exact_recall@1": 0.062217199456755364,
+    "exact_recall@5": 0.30862794249679454,
+    "exact_mrr@10": 0.6191778273809524,
+    "query_count": 256,
+    "eligible_exact_queries": 256,
+    "without_exact_queries": 0,
+    "evaluation_seconds": 12.849197400006233
+  },
+  "checkpoint_sha256": "535330bfe0485033cbc3a36bc270fcb44db8ce8e51a65202f6528b720997b06f",
+  "data_sha256": {
+    "queries.jsonl": "7b839b48985190d94885f295b2213da2aef70069e9c55fcd82c61a5f86e67215",
+    "corpus.jsonl": "35cb49801b7e5b75b7a1ec67df6ac4201b649eb291dfd9bb87b40409b67548f0"
+  },
+  "heldout_sha256": "d8ecfbc8ccf1924427ec8dfc84d74f2ae9f5b9bfcad0a82c4ff70af8bf17dffb",
+  "official_test_used": false,
+  "candidate_protocol": "per-query-judged-full-list",
+  "linear_gains": {
+    "E": 1.0,
+    "S": 0.1,
+    "C": 0.01,
+    "I": 0.0
+  },
+  "evaluation_provenance": {
+    "selection_record_sha256": "a4d3017ff785ac260c0bb01e80e564986a2058a2c07271f18f3a897747dc48f1",
+    "checkpoint_sha256": "535330bfe0485033cbc3a36bc270fcb44db8ce8e51a65202f6528b720997b06f",
+    "input_encoder_files_sha256": {
+      "artifacts/scratch-modern-esci-us-s43/tokenizer.json": "9adad9580c1f75395560e822e0e06bc6a261128ea825f5060384a0fe47ca905a"
+    },
+    "evaluation_implementation_sha256": {
+      "product_ranking.py": "c90136b725c823baa2167dd64724c4c086fcd20d776849c216dc33c7344a2dbb",
+      "retrieval_models.py": "22c46b374f7044d8335f9cefeef554b9b4d8d4f82bc343b7293ccc3015d16c3d",
+      "retrieval_data.py": "9c09d5ad6ae9b93c92149edb8ced2c8cd10b6faf4cc1512c805d5cc64259c59a",
+      "train_retrieval.py": "a563dd66dd5bd8aa3638ff291f4c03fe2be4e15ad31a0c2e7ac684e95bf30593",
+      "training_state.py": "2db00d29a8cbf784a33f7723e66490c37d746d36c944c8252cd96e6767b2e189"
+    },
+    "implementation_changed_since_selection_record": false
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-12-06T21:16:11.488Z",
+  "checks": [
+    "real-500-product-catalog-provenance-pagination-no-invented-price",
+    "actual-product-search-detail-source-and-keyboard-close",
+    "three-real-neural-models-plus-bm25-live-product-comparison",
+    "different-tasks-use-separate-real-dataset-counts-and-exact-hit-metric",
+    "mobile-product-search-and-dialog-within-viewport"
+  ],
+  "pageErrors": [],
+  "scope": "live engineering integration, not model quality metrics"
+}

@@ -1,0 +1,194 @@
+{
+  "status": "probe-complete",
+  "stage": "general-faq-probe",
+  "dataset": {
+    "name": "WebFAQ 中文公开 FAQ 探针",
+    "split": "development",
+    "queryCount": 128,
+    "corpusCount": 3000,
+    "hash": {
+      "queries.jsonl": "be332f4dc652516942dff6521178bdfb593c5146ce3ed506af3dace21bccee4c",
+      "corpus.jsonl": "1c2741e805e2aab00b8cadffb8bc708cf89b424037ce6bed1aeaf367a7a14452"
+    }
+  },
+  "runs": [
+    {
+      "modelId": "bge-finetune-webfaq-probe-s42",
+      "label": "BGE 全参数微调（通用 FAQ 探针）",
+      "recallAt1": 0.75,
+      "recallAt5": 0.8359375,
+      "mrrAt10": 0.7872488839285714,
+      "ndcgAt10": 0.8081248821025481,
+      "meanQueryLatencyMs": null,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "parameters": 23953920,
+      "trainingSeconds": 16.00898800001596,
+      "peakGpuAllocatedMiB": 591.79345703125,
+      "selectedEpoch": 2,
+      "selectedCheckpointKind": "trained",
+      "initialValidation": {
+        "recall@1": 0.71875,
+        "recall@5": 0.8359375,
+        "recall@10": 0.890625,
+        "mrr@10": 0.7695498511904761,
+        "ndcg@10": 0.798332000401931,
+        "evaluation_seconds": 4.0539400999987265
+      },
+      "lastTrainedValidation": {
+        "recall@1": 0.75,
+        "recall@5": 0.8359375,
+        "recall@10": 0.875,
+        "mrr@10": 0.7872488839285714,
+        "ndcg@10": 0.8081248821025481,
+        "evaluation_seconds": 3.8668433999991976
+      },
+      "role": "main",
+      "testEvaluated": false
+    },
+    {
+      "modelId": "bge-frozen-webfaq-probe-s42",
+      "label": "BGE 预训练冻结（通用 FAQ 探针）",
+      "recallAt1": 0.71875,
+      "recallAt5": 0.8359375,
+      "mrrAt10": 0.7695498511904761,
+      "ndcgAt10": 0.798332000401931,
+      "meanQueryLatencyMs": null,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "parameters": 23953920,
+      "trainingSeconds": null,
+      "peakGpuAllocatedMiB": 216.23046875,
+      "selectedEpoch": 0,
+      "selectedCheckpointKind": "pretrained-frozen",
+      "initialValidation": {
+        "recall@1": 0.71875,
+        "recall@5": 0.8359375,
+        "recall@10": 0.890625,
+        "mrr@10": 0.7695498511904761,
+        "ndcg@10": 0.798332000401931,
+        "evaluation_seconds": 4.683474699995713
+      },
+      "lastTrainedValidation": null,
+      "role": "main",
+      "testEvaluated": false
+    },
+    {
+      "modelId": "bm25-char-webfaq-probe",
+      "label": "字符 BM25 参考（不同于线上 Lucene 分词）",
+      "recallAt1": 0.8359375,
+      "recallAt5": 0.9453125,
+      "mrrAt10": 0.8764322916666667,
+      "ndcgAt10": 0.8935085653978438,
+      "meanQueryLatencyMs": null,
+      "device": "cpu",
+      "parameters": null,
+      "trainingSeconds": null,
+      "peakGpuAllocatedMiB": null,
+      "selectedEpoch": 0,
+      "selectedCheckpointKind": "statistical-reference",
+      "initialValidation": null,
+      "lastTrainedValidation": null,
+      "role": "main",
+      "testEvaluated": false
+    },
+    {
+      "modelId": "scratch-modern-trained-last-s42",
+      "label": "从零训练 · 现代 Transformer 3轮后（退化探针）",
+      "recallAt1": 0.0546875,
+      "recallAt5": 0.1640625,
+      "mrrAt10": 0.1002046130952381,
+      "ndcgAt10": 0.1283572487286948,
+      "meanQueryLatencyMs": null,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "parameters": 18551808,
+      "trainingSeconds": 35.12075879999611,
+      "peakGpuAllocatedMiB": 729.994140625,
+      "selectedEpoch": 3,
+      "selectedCheckpointKind": "trained-last",
+      "initialValidation": {
+        "recall@1": 0.2265625,
+        "recall@5": 0.3125,
+        "recall@10": 0.3203125,
+        "mrr@10": 0.262890625,
+        "ndcg@10": 0.2771648252707086,
+        "evaluation_seconds": 5.456039299999247
+      },
+      "lastTrainedValidation": {
+        "recall@1": 0.0546875,
+        "recall@5": 0.1640625,
+        "recall@10": 0.21875,
+        "mrr@10": 0.1002046130952381,
+        "ndcg@10": 0.1283572487286948,
+        "evaluation_seconds": 5.168394799999078
+      },
+      "role": "diagnostic",
+      "testEvaluated": false
+    },
+    {
+      "modelId": "scratch-modern-webfaq-probe-s42",
+      "label": "随机初始化 · 现代 Transformer（训练退化回退）",
+      "recallAt1": 0.2265625,
+      "recallAt5": 0.3125,
+      "mrrAt10": 0.262890625,
+      "ndcgAt10": 0.2771648252707086,
+      "meanQueryLatencyMs": null,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "parameters": 18551808,
+      "trainingSeconds": 35.12075879999611,
+      "peakGpuAllocatedMiB": 729.994140625,
+      "selectedEpoch": 0,
+      "selectedCheckpointKind": "random-initialization",
+      "initialValidation": {
+        "recall@1": 0.2265625,
+        "recall@5": 0.3125,
+        "recall@10": 0.3203125,
+        "mrr@10": 0.262890625,
+        "ndcg@10": 0.2771648252707086,
+        "evaluation_seconds": 5.456039299999247
+      },
+      "lastTrainedValidation": {
+        "recall@1": 0.0546875,
+        "recall@5": 0.1640625,
+        "recall@10": 0.21875,
+        "mrr@10": 0.1002046130952381,
+        "ndcg@10": 0.1283572487286948,
+        "evaluation_seconds": 5.168394799999078
+      },
+      "role": "diagnostic",
+      "testEvaluated": false
+    },
+    {
+      "modelId": "scratch-modern-webfaq-probe-s42-lr3e5",
+      "label": "从零训练 · 现代小 Transformer 低学习率（通用 FAQ 探针）",
+      "recallAt1": 0.359375,
+      "recallAt5": 0.484375,
+      "mrrAt10": 0.40609809027777777,
+      "ndcgAt10": 0.43392612728672486,
+      "meanQueryLatencyMs": null,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "parameters": 18551808,
+      "trainingSeconds": 44.337802099995315,
+      "peakGpuAllocatedMiB": 729.994140625,
+      "selectedEpoch": 4,
+      "selectedCheckpointKind": "trained",
+      "initialValidation": {
+        "recall@1": 0.2265625,
+        "recall@5": 0.3125,
+        "recall@10": 0.3203125,
+        "mrr@10": 0.262890625,
+        "ndcg@10": 0.2771648252707086,
+        "evaluation_seconds": 5.2294514999957755
+      },
+      "lastTrainedValidation": {
+        "recall@1": 0.359375,
+        "recall@5": 0.484375,
+        "recall@10": 0.5234375,
+        "mrr@10": 0.40609809027777777,
+        "ndcg@10": 0.43392612728672486,
+        "evaluation_seconds": 4.800052299993695
+      },
+      "role": "main",
+      "testEvaluated": false
+    }
+  ],
+  "notice": "仅开发集探针，非电商最终测试；所有方法在相同3000条答案库排序，在线12条演示FAQ的索引内容不同。分数未经校准。未单独测量的延迟留空。"
+}

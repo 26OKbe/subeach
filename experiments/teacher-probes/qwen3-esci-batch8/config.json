@@ -1,0 +1,32 @@
+{
+  "run_id": "qwen3-reranker-esci-train-feasibility-batch8",
+  "model_id": "Qwen/Qwen3-Reranker-0.6B",
+  "revision": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+  "local_model": "work/models/qwen3-reranker-0.6b",
+  "dataset": "data/processed/esci-us-products-v1",
+  "output_dir": "experiments/teacher-probes/qwen3-esci-batch8",
+  "sampling_seed": 20261207,
+  "sample_train_queries": 128,
+  "expected_train_queries": 4096,
+  "candidate_protocol": "all-judged-candidates-for-sampled-train-queries",
+  "query_file_sha256": "7b839b48985190d94885f295b2213da2aef70069e9c55fcd82c61a5f86e67215",
+  "corpus_file_sha256": "35cb49801b7e5b75b7a1ec67df6ac4201b649eb291dfd9bb87b40409b67548f0",
+  "batch_size": 8,
+  "max_length": 384,
+  "max_query_tokens": 64,
+  "dtype": "float16",
+  "attention": "sdpa",
+  "cpu_threads": 4,
+  "gpu_memory_fraction": 0.42,
+  "gpu_slot_wall_limit_seconds": 900,
+  "warmup_pairs": 2,
+  "system_instruction": "Judge whether the product satisfies the search query. Reply only yes or no.",
+  "task_instruction": "Identify products that match the requested product type, brand, model and attributes. Respect any explicit constraints.",
+  "purpose": "Train-only resource and label-consistency feasibility; not a benchmark, not distilled student training, no sealed data access",
+  "inclusion_decision": "Pending measured throughput, memory, score validity and E/I disagreements. A later explicit method plan is required before full teacher scoring or student distillation; no test-based decision.",
+  "amendment": {
+    "purpose": "Resource-only batching comparison on identical preselected train queries; no prompt, label, candidate or checkpoint change",
+    "previous_probe_gpu_slot_seconds": 101.032,
+    "combined_probe_wall_limit_seconds": 1200
+  }
+}

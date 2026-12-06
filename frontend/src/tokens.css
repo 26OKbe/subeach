@@ -1,0 +1,28 @@
+:root {
+  --font-caption: 12px;
+  --font-body: 14px;
+  --font-title: 16px;
+  --font-display: 20px;
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --text: #303844;
+  --text-secondary: #617086;
+  --text-muted: #7b8798;
+  --blue: #0099ff;
+  --info: #176eb7;
+  --info-bg: #eaf4ff;
+  --success: #187b55;
+  --success-bg: #eaf7f0;
+  --warning: #996000;
+  --warning-bg: #fff5dd;
+  --danger: #c9364f;
+  --danger-bg: #fff0f2;
+  --research: #6c50b8;
+  --research-bg: #f1edfb;
+  --chat-bg: #f6f7f9;
+  --list-bg: #f2f3f6;
+  --rail-bg: #e9edf3;
+  --border: #e6e8ec;
+}

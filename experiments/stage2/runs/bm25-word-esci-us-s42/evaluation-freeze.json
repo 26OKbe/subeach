@@ -1,0 +1,36 @@
+{
+  "config": {
+    "dataset": "data/processed/esci-us-products-v1",
+    "seed": 42,
+    "device": "cuda",
+    "cpu_threads": 4,
+    "gpu_memory_fraction": 0.42,
+    "max_length": 192,
+    "batch_size": 4,
+    "eval_batch_size": 32,
+    "epochs": 0,
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "temperature": 0.05,
+    "negative_sampling": "judged-lexical-hard",
+    "candidate_protocol": "per-query-judged-full-list",
+    "metric": "linear-gain ndcg@10; E=1,S=.1,C=.01,I=0",
+    "stage": "product-search-development",
+    "architecture": "bm25-word",
+    "training_mode": "no-neural-training",
+    "run_id": "bm25-word-esci-us-s42",
+    "label": "BM25 · English word",
+    "output_dir": "artifacts/bm25-word-esci-us-s42"
+  },
+  "manifest_sha256": "8c049d84d899174025ea91752d57c1f816d6147e458951c7b7df649ec5f17e8d",
+  "result_sha256": "2ef05708d0ad990557dd68349ec36f85cd6f4ff992ba8e23d5f66ebd627550c7",
+  "input_encoder_files_sha256": {},
+  "implementation_sha256": {
+    "product_ranking.py": "2d6addccaca6801bcafb9bf4d2c9846ece0f51d049226e56cee1f80fb28073bb",
+    "retrieval_models.py": "22c46b374f7044d8335f9cefeef554b9b4d8d4f82bc343b7293ccc3015d16c3d",
+    "retrieval_data.py": "9c09d5ad6ae9b93c92149edb8ced2c8cd10b6faf4cc1512c805d5cc64259c59a",
+    "train_retrieval.py": "a563dd66dd5bd8aa3638ff291f4c03fe2be4e15ad31a0c2e7ac684e95bf30593"
+  },
+  "checkpoint_sha256": null,
+  "protocol": "local-official-train-query-holdout; judged-candidates; linear E1/S.1/C.01/I0; nDCG@10 primary; no post-test tuning"
+}

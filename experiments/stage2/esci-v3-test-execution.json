@@ -1,0 +1,360 @@
+{
+  "status": "completed",
+  "plan": "experiments/stage2/esci-evaluation-plan-v3.json",
+  "plan_sha256": "f6b989c6f7789f24c845b61519dca8e65053e2c5fa340f20ea436cd3e5abd1d7",
+  "suite_id": "esci-us-products-v3",
+  "dispatcher_sha256": "fa8772fa801a11c0a91297e31e561a581e7360ff87a7e697f872418c6a97c5ec",
+  "created_at_utc": "2026-12-06T21:28:19.221049+00:00",
+  "official_test_used": false,
+  "timing_definition": "Actual subprocess launch/exit times, not a claim of exact file-open timestamp or online query latency",
+  "policy": "Keep every declared run and every outcome; stop on any mismatch or failure; never delete partial held-out outputs or auto-retry",
+  "runs": [
+    {
+      "run_id": "bm25-word-esci-us-s42",
+      "config": "configs/bm25-word-esci-us-s42.json",
+      "config_sha256": "d159bd4af786bb4395483b20d14e621c0ade226f50b13419604520084a1f54cf",
+      "output_dir": "artifacts/bm25-word-esci-us-s42",
+      "status": "completed",
+      "selection_provenance": {
+        "selection_record_sha256": "b6fe39071efa11d3adc132d99474d8ac50b9e1734e841ae344f991de0a901afb",
+        "checkpoint_sha256": null,
+        "input_encoder_files_sha256": {},
+        "evaluation_implementation_sha256": {
+          "product_ranking.py": "c90136b725c823baa2167dd64724c4c086fcd20d776849c216dc33c7344a2dbb",
+          "retrieval_models.py": "22c46b374f7044d8335f9cefeef554b9b4d8d4f82bc343b7293ccc3015d16c3d",
+          "retrieval_data.py": "9c09d5ad6ae9b93c92149edb8ced2c8cd10b6faf4cc1512c805d5cc64259c59a",
+          "train_retrieval.py": "a563dd66dd5bd8aa3638ff291f4c03fe2be4e15ad31a0c2e7ac684e95bf30593",
+          "training_state.py": "2db00d29a8cbf784a33f7723e66490c37d746d36c944c8252cd96e6767b2e189"
+        },
+        "implementation_changed_since_selection_record": true
+      },
+      "process_started_at_utc": "2026-12-06T21:28:26.497627+00:00",
+      "log": "work/bm25-word-esci-us-s42-v3-heldout.log",
+      "process_finished_at_utc": "2026-12-06T21:28:52.677576+00:00",
+      "elapsed_seconds": 26.17256649999763,
+      "return_code": 0,
+      "result_sha256": "33c9b48480c73e92d0371c98a257b18ab8a1da6008b82ee913fbc8313b466514",
+      "predictions_sha256": "f8ec32fc48be84c252518072a3b1024b35dbadecb3e960d3d5a95a2832b7941c"
+    },
+    {
+      "run_id": "bge-en-frozen-esci-us-s42",
+      "config": "configs/bge-en-frozen-esci-us-s42.json",
+      "config_sha256": "9d55780137199e2489c766ab94ef1e99844a7eb2bbb3561416a07605e5ab7ab9",
+      "output_dir": "artifacts/bge-en-frozen-esci-us-s42",
+      "status": "completed",
+      "selection_provenance": {
+        "selection_record_sha256": "dfe6b5484cc184a77d141e3df69dc516f4d503eb24cad71a8c4daaac7b099df0",
+        "checkpoint_sha256": "c18735efe0a424e8c4d05e596f4d6d846a46f90fe274523b4f5adc2d7c72f571",
+        "input_encoder_files_sha256": {
+          "work/models/bge-small-en-v1.5/tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+          "work/models/bge-small-en-v1.5/tokenizer_config.json": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3",
+          "work/models/bge-small-en-v1.5/special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+          "work/models/bge-small-en-v1.5/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "work/models/bge-small-en-v1.5/config.json": "094f8e891b932f2000c92cfc663bac4c62069f5d8af5b5278c4306aef3084750"
+        },
+        "evaluation_implementation_sha256": {
+          "product_ranking.py": "c90136b725c823baa2167dd64724c4c086fcd20d776849c216dc33c7344a2dbb",
+          "retrieval_models.py": "22c46b374f7044d8335f9cefeef554b9b4d8d4f82bc343b7293ccc3015d16c3d",
+          "retrieval_data.py": "9c09d5ad6ae9b93c92149edb8ced2c8cd10b6faf4cc1512c805d5cc64259c59a",
+          "train_retrieval.py": "a563dd66dd5bd8aa3638ff291f4c03fe2be4e15ad31a0c2e7ac684e95bf30593",
+          "training_state.py": "2db00d29a8cbf784a33f7723e66490c37d746d36c944c8252cd96e6767b2e189"
+        },
+        "implementation_changed_since_selection_record": true
+      },
+      "process_started_at_utc": "2026-12-06T21:28:52.688834+00:00",
+      "log": "work/bge-en-frozen-esci-us-s42-v3-heldout.log",
+      "process_finished_at_utc": "2026-12-06T21:29:24.686421+00:00",
+      "elapsed_seconds": 31.988738399988506,
+      "return_code": 0,
+      "result_sha256": "073214a4334bae0b665169b8878057db89c95af909b496b26dcd755e89e70db6",
+      "predictions_sha256": "6831daf24b5e88f5e9a5f1f80534ad91bb869bc1f91f3f56ef03a0e6a108ff22"
+    },
+    {
+      "run_id": "bge-en-finetune-esci-us-s42",
+      "config": "configs/bge-en-finetune-esci-us-s42.json",
+      "config_sha256": "f6b31b54e1aaa63cc49c1f3cd16c70817eae049a050dccefc85619f4533c1c3f",
+      "output_dir": "artifacts/bge-en-finetune-esci-us-s42",
+      "status": "completed",
+      "selection_provenance": {
+        "selection_record_sha256": "63fe8beb4761ebb5a7310558757ad9a7a39ba9f143c47bd16733af17e70f4d7a",
+        "checkpoint_sha256": "d298e9f9be0370ef4f5e22a713a193e4567032ce56229fabe17c49a3fc2baff8",
+        "input_encoder_files_sha256": {
+          "work/models/bge-small-en-v1.5/tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+          "work/models/bge-small-en-v1.5/tokenizer_config.json": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3",
+          "work/models/bge-small-en-v1.5/special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+          "work/models/bge-small-en-v1.5/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "work/models/bge-small-en-v1.5/config.json": "094f8e891b932f2000c92cfc663bac4c62069f5d8af5b5278c4306aef3084750"
+        },
+        "evaluation_implementation_sha256": {
+          "product_ranking.py": "c90136b725c823baa2167dd64724c4c086fcd20d776849c216dc33c7344a2dbb",
+          "retrieval_models.py": "22c46b374f7044d8335f9cefeef554b9b4d8d4f82bc343b7293ccc3015d16c3d",
+          "retrieval_data.py": "9c09d5ad6ae9b93c92149edb8ced2c8cd10b6faf4cc1512c805d5cc64259c59a",
+          "train_retrieval.py": "a563dd66dd5bd8aa3638ff291f4c03fe2be4e15ad31a0c2e7ac684e95bf30593",
+          "training_state.py": "2db00d29a8cbf784a33f7723e66490c37d746d36c944c8252cd96e6767b2e189"
+        },
+        "implementation_changed_since_selection_record": true
+      },
+      "process_started_at_utc": "2026-12-06T21:29:24.695622+00:00",
+      "log": "work/bge-en-finetune-esci-us-s42-v3-heldout.log",
+      "process_finished_at_utc": "2026-12-06T21:29:56.709484+00:00",
+      "elapsed_seconds": 32.009157399996184,
+      "return_code": 0,
+      "result_sha256": "ec36a0f8c81c18c80ba5060635510ef4d5304f79f2ba32daedb7c2fa57873b86",
+      "predictions_sha256": "97ba65f93eed9900baaa7f5e47e1d674bb3a90d9058e4f754f4f64ac2783b147"
+    },
+    {
+      "run_id": "bge-en-finetune-esci-us-s43",
+      "config": "configs/bge-en-finetune-esci-us-s43.json",
+      "config_sha256": "a00335f8c92bf58667c5970308fecc5e29ec37963cd4c0dec8fd56674ac0e160",
+      "output_dir": "artifacts/bge-en-finetune-esci-us-s43",
+      "status": "completed",
+      "selection_provenance": {
+        "selection_record_sha256": "bfb89efcef1b03b7720ef490e71eca0870d407cf1171d856b8e88bdd67d5d6b9",
+        "checkpoint_sha256": "f73fd30575978adc039a98d0e06ca0d6f4fb28a370ea1a8dd0dd94396d6b8515",
+        "input_encoder_files_sha256": {
+          "work/models/bge-small-en-v1.5/tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+          "work/models/bge-small-en-v1.5/tokenizer_config.json": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3",
+          "work/models/bge-small-en-v1.5/special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+          "work/models/bge-small-en-v1.5/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "work/models/bge-small-en-v1.5/config.json": "094f8e891b932f2000c92cfc663bac4c62069f5d8af5b5278c4306aef3084750"
+        },
+        "evaluation_implementation_sha256": {
+          "product_ranking.py": "c90136b725c823baa2167dd64724c4c086fcd20d776849c216dc33c7344a2dbb",
+          "retrieval_models.py": "22c46b374f7044d8335f9cefeef554b9b4d8d4f82bc343b7293ccc3015d16c3d",
+          "retrieval_data.py": "9c09d5ad6ae9b93c92149edb8ced2c8cd10b6faf4cc1512c805d5cc64259c59a",
+          "train_retrieval.py": "a563dd66dd5bd8aa3638ff291f4c03fe2be4e15ad31a0c2e7ac684e95bf30593",
+          "training_state.py": "2db00d29a8cbf784a33f7723e66490c37d746d36c944c8252cd96e6767b2e189"
+        },
+        "implementation_changed_since_selection_record": false
+      },
+      "process_started_at_utc": "2026-12-06T21:29:56.719194+00:00",
+      "log": "work/bge-en-finetune-esci-us-s43-v3-heldout.log",
+      "process_finished_at_utc": "2026-12-06T21:30:27.648298+00:00",
+      "elapsed_seconds": 30.924049199995352,
+      "return_code": 0,
+      "result_sha256": "8705aaa6efb3deb3a749009faa69bdc88739589624a49db64995d1b1bdd56bf1",
+      "predictions_sha256": "70d25e2f29ff34c2df48404f24ccd706c8078ea78acd0834b5285df55e4f3efa"
+    },
+    {
+      "run_id": "bge-en-finetune-esci-us-s44",
+      "config": "configs/bge-en-finetune-esci-us-s44.json",
+      "config_sha256": "51797e5eb2a191182cf7bdc406ee32d2c362f40d1ae6389554b710a2d0a5ee29",
+      "output_dir": "artifacts/bge-en-finetune-esci-us-s44",
+      "status": "completed",
+      "selection_provenance": {
+        "selection_record_sha256": "1768ad0de75b68341fee8cb5a9e37ec92978f162d8742d540843a274c00352bf",
+        "checkpoint_sha256": "e0d234355b512afe1d7ded0ca4abf37e97e169982a23904a2a5eb6ea5c7ff854",
+        "input_encoder_files_sha256": {
+          "work/models/bge-small-en-v1.5/tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+          "work/models/bge-small-en-v1.5/tokenizer_config.json": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3",
+          "work/models/bge-small-en-v1.5/special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+          "work/models/bge-small-en-v1.5/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "work/models/bge-small-en-v1.5/config.json": "094f8e891b932f2000c92cfc663bac4c62069f5d8af5b5278c4306aef3084750"
+        },
+        "evaluation_implementation_sha256": {
+          "product_ranking.py": "c90136b725c823baa2167dd64724c4c086fcd20d776849c216dc33c7344a2dbb",
+          "retrieval_models.py": "22c46b374f7044d8335f9cefeef554b9b4d8d4f82bc343b7293ccc3015d16c3d",
+          "retrieval_data.py": "9c09d5ad6ae9b93c92149edb8ced2c8cd10b6faf4cc1512c805d5cc64259c59a",
+          "train_retrieval.py": "a563dd66dd5bd8aa3638ff291f4c03fe2be4e15ad31a0c2e7ac684e95bf30593",
+          "training_state.py": "2db00d29a8cbf784a33f7723e66490c37d746d36c944c8252cd96e6767b2e189"
+        },
+        "implementation_changed_since_selection_record": false
+      },
+      "process_started_at_utc": "2026-12-06T21:30:27.657883+00:00",
+      "log": "work/bge-en-finetune-esci-us-s44-v3-heldout.log",
+      "process_finished_at_utc": "2026-12-06T21:30:59.305163+00:00",
+      "elapsed_seconds": 31.64187900000252,
+      "return_code": 0,
+      "result_sha256": "e114d4817872f6a91d1fc325bb4a05c79abb99682791d5a9ddb709ccddbf1916",
+      "predictions_sha256": "79c13d6ac96e8717962d11f3065aaf4e892e4961fdce20e8598eba87055f7b83"
+    },
+    {
+      "run_id": "bge-en-random-neg-esci-us-s42",
+      "config": "configs/bge-en-random-neg-esci-us-s42.json",
+      "config_sha256": "490edf990bb661c5924d9f1f71e9284e893afebb7cb1b2d5919c19c8baf1ed13",
+      "output_dir": "artifacts/bge-en-random-neg-esci-us-s42",
+      "status": "completed",
+      "selection_provenance": {
+        "selection_record_sha256": "1b4bd802828ac93f9927f6a437b35508841e905a7d070f51ea20c9c31533abbf",
+        "checkpoint_sha256": "ceb77ab2217fc0fddcdca680213d7f49aeef414665ae996baa76cae67388c23e",
+        "input_encoder_files_sha256": {
+          "work/models/bge-small-en-v1.5/tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+          "work/models/bge-small-en-v1.5/tokenizer_config.json": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3",
+          "work/models/bge-small-en-v1.5/special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+          "work/models/bge-small-en-v1.5/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "work/models/bge-small-en-v1.5/config.json": "094f8e891b932f2000c92cfc663bac4c62069f5d8af5b5278c4306aef3084750"
+        },
+        "evaluation_implementation_sha256": {
+          "product_ranking.py": "c90136b725c823baa2167dd64724c4c086fcd20d776849c216dc33c7344a2dbb",
+          "retrieval_models.py": "22c46b374f7044d8335f9cefeef554b9b4d8d4f82bc343b7293ccc3015d16c3d",
+          "retrieval_data.py": "9c09d5ad6ae9b93c92149edb8ced2c8cd10b6faf4cc1512c805d5cc64259c59a",
+          "train_retrieval.py": "a563dd66dd5bd8aa3638ff291f4c03fe2be4e15ad31a0c2e7ac684e95bf30593",
+          "training_state.py": "2db00d29a8cbf784a33f7723e66490c37d746d36c944c8252cd96e6767b2e189"
+        },
+        "implementation_changed_since_selection_record": true
+      },
+      "process_started_at_utc": "2026-12-06T21:30:59.315166+00:00",
+      "log": "work/bge-en-random-neg-esci-us-s42-v3-heldout.log",
+      "process_finished_at_utc": "2026-12-06T21:31:30.455971+00:00",
+      "elapsed_seconds": 31.136604400002398,
+      "return_code": 0,
+      "result_sha256": "7894a4b38577852e5d0f1dc7855a009704183c1c74199d0dbd8f849eb6d1f591",
+      "predictions_sha256": "d4dc8ead6982da2c39da2a059e299c522de76395983df8c6a36c6be74d6e87bf"
+    },
+    {
+      "run_id": "bge-en-random-neg-esci-us-s43",
+      "config": "configs/bge-en-random-neg-esci-us-s43.json",
+      "config_sha256": "9705390af5f50ea56b28761a1d06331d23f79296d566b5f8844bbb425354734f",
+      "output_dir": "artifacts/bge-en-random-neg-esci-us-s43",
+      "status": "completed",
+      "selection_provenance": {
+        "selection_record_sha256": "c761b2fcadb89f917d4b5815911d943b2b990cb374dbc10e6077ef86dd6135af",
+        "checkpoint_sha256": "1d348db8e5c71aa35f16d499da139391f7568deac515853d9aa834da11798111",
+        "input_encoder_files_sha256": {
+          "work/models/bge-small-en-v1.5/tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+          "work/models/bge-small-en-v1.5/tokenizer_config.json": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3",
+          "work/models/bge-small-en-v1.5/special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+          "work/models/bge-small-en-v1.5/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "work/models/bge-small-en-v1.5/config.json": "094f8e891b932f2000c92cfc663bac4c62069f5d8af5b5278c4306aef3084750"
+        },
+        "evaluation_implementation_sha256": {
+          "product_ranking.py": "c90136b725c823baa2167dd64724c4c086fcd20d776849c216dc33c7344a2dbb",
+          "retrieval_models.py": "22c46b374f7044d8335f9cefeef554b9b4d8d4f82bc343b7293ccc3015d16c3d",
+          "retrieval_data.py": "9c09d5ad6ae9b93c92149edb8ced2c8cd10b6faf4cc1512c805d5cc64259c59a",
+          "train_retrieval.py": "a563dd66dd5bd8aa3638ff291f4c03fe2be4e15ad31a0c2e7ac684e95bf30593",
+          "training_state.py": "2db00d29a8cbf784a33f7723e66490c37d746d36c944c8252cd96e6767b2e189"
+        },
+        "implementation_changed_since_selection_record": false
+      },
+      "process_started_at_utc": "2026-12-06T21:31:30.465974+00:00",
+      "log": "work/bge-en-random-neg-esci-us-s43-v3-heldout.log",
+      "process_finished_at_utc": "2026-12-06T21:32:01.735191+00:00",
+      "elapsed_seconds": 31.264344499999424,
+      "return_code": 0,
+      "result_sha256": "9f14981227ca5c94ba94151f11e7fe509c9ecc15718f04104bb8f75429e7f63a",
+      "predictions_sha256": "b8890bde4b045495672e8fd1f5ca856a1ca66108a72a4c20b258b72c3f9958e1"
+    },
+    {
+      "run_id": "bge-en-random-neg-esci-us-s44",
+      "config": "configs/bge-en-random-neg-esci-us-s44.json",
+      "config_sha256": "62e41f2c8c4d45dcb4f2cdec1862eedbbe8cd5f35a26d17270437f560eb70512",
+      "output_dir": "artifacts/bge-en-random-neg-esci-us-s44",
+      "status": "completed",
+      "selection_provenance": {
+        "selection_record_sha256": "8c0d7324f927afbdcc32b831b04110c59d6735ce9db391ff920e4de7e2ed840e",
+        "checkpoint_sha256": "246314d129f566b0968c314717091f9fcc2d2d7221f61ce0ed12a79c533f6bcb",
+        "input_encoder_files_sha256": {
+          "work/models/bge-small-en-v1.5/tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+          "work/models/bge-small-en-v1.5/tokenizer_config.json": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3",
+          "work/models/bge-small-en-v1.5/special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+          "work/models/bge-small-en-v1.5/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+          "work/models/bge-small-en-v1.5/config.json": "094f8e891b932f2000c92cfc663bac4c62069f5d8af5b5278c4306aef3084750"
+        },
+        "evaluation_implementation_sha256": {
+          "product_ranking.py": "c90136b725c823baa2167dd64724c4c086fcd20d776849c216dc33c7344a2dbb",
+          "retrieval_models.py": "22c46b374f7044d8335f9cefeef554b9b4d8d4f82bc343b7293ccc3015d16c3d",
+          "retrieval_data.py": "9c09d5ad6ae9b93c92149edb8ced2c8cd10b6faf4cc1512c805d5cc64259c59a",
+          "train_retrieval.py": "a563dd66dd5bd8aa3638ff291f4c03fe2be4e15ad31a0c2e7ac684e95bf30593",
+          "training_state.py": "2db00d29a8cbf784a33f7723e66490c37d746d36c944c8252cd96e6767b2e189"
+        },
+        "implementation_changed_since_selection_record": false
+      },
+      "process_started_at_utc": "2026-12-06T21:32:01.746411+00:00",
+      "log": "work/bge-en-random-neg-esci-us-s44-v3-heldout.log",
+      "process_finished_at_utc": "2026-12-06T21:32:32.784542+00:00",
+      "elapsed_seconds": 31.03277180000441,
+      "return_code": 0,
+      "result_sha256": "34054ebd98dbedf45e7130795761a313c7bcfd31e53003077c8bc0d505af1e49",
+      "predictions_sha256": "b4b3c73f8702572e55183c8db67a1f06fa9a6ccd878395b3ec3f06e2f62eb97d"
+    },
+    {
+      "run_id": "scratch-modern-esci-us-s42",
+      "config": "configs/scratch-modern-esci-us-s42.json",
+      "config_sha256": "fe8761fa2d67c20e2c9c22179fa61c3a5ba1dbbed166705253b66e5b87776b54",
+      "output_dir": "artifacts/scratch-modern-esci-us-s42",
+      "status": "completed",
+      "selection_provenance": {
+        "selection_record_sha256": "1ccc57140263458385f78a600a4c2d32a8cc12ae4f82aa1e14ae6974891a8d2d",
+        "checkpoint_sha256": "69cc78aeedd7c0c21d4b05840e2138ec17346d31a802b844b9488d98402375b2",
+        "input_encoder_files_sha256": {
+          "artifacts/scratch-modern-esci-us-s42/tokenizer.json": "9adad9580c1f75395560e822e0e06bc6a261128ea825f5060384a0fe47ca905a"
+        },
+        "evaluation_implementation_sha256": {
+          "product_ranking.py": "c90136b725c823baa2167dd64724c4c086fcd20d776849c216dc33c7344a2dbb",
+          "retrieval_models.py": "22c46b374f7044d8335f9cefeef554b9b4d8d4f82bc343b7293ccc3015d16c3d",
+          "retrieval_data.py": "9c09d5ad6ae9b93c92149edb8ced2c8cd10b6faf4cc1512c805d5cc64259c59a",
+          "train_retrieval.py": "a563dd66dd5bd8aa3638ff291f4c03fe2be4e15ad31a0c2e7ac684e95bf30593",
+          "training_state.py": "2db00d29a8cbf784a33f7723e66490c37d746d36c944c8252cd96e6767b2e189"
+        },
+        "implementation_changed_since_selection_record": true
+      },
+      "process_started_at_utc": "2026-12-06T21:32:32.794321+00:00",
+      "log": "work/scratch-modern-esci-us-s42-v3-heldout.log",
+      "process_finished_at_utc": "2026-12-06T21:33:01.066497+00:00",
+      "elapsed_seconds": 28.268303399992874,
+      "return_code": 0,
+      "result_sha256": "6095ce1f643c716f9c41e73e045f5431597aef735748d63dfc17e238614db6e8",
+      "predictions_sha256": "0bd65fa81db0b8e9d276e31f9fd4751ea0f0561daeb95c24b74341f15d1a659b"
+    },
+    {
+      "run_id": "scratch-modern-esci-us-s43",
+      "config": "configs/scratch-modern-esci-us-s43.json",
+      "config_sha256": "7d3889ff2e3287651ba87af9633525404b6299bce4cfef521364b8ca01414a9d",
+      "output_dir": "artifacts/scratch-modern-esci-us-s43",
+      "status": "completed",
+      "selection_provenance": {
+        "selection_record_sha256": "a4d3017ff785ac260c0bb01e80e564986a2058a2c07271f18f3a897747dc48f1",
+        "checkpoint_sha256": "535330bfe0485033cbc3a36bc270fcb44db8ce8e51a65202f6528b720997b06f",
+        "input_encoder_files_sha256": {
+          "artifacts/scratch-modern-esci-us-s43/tokenizer.json": "9adad9580c1f75395560e822e0e06bc6a261128ea825f5060384a0fe47ca905a"
+        },
+        "evaluation_implementation_sha256": {
+          "product_ranking.py": "c90136b725c823baa2167dd64724c4c086fcd20d776849c216dc33c7344a2dbb",
+          "retrieval_models.py": "22c46b374f7044d8335f9cefeef554b9b4d8d4f82bc343b7293ccc3015d16c3d",
+          "retrieval_data.py": "9c09d5ad6ae9b93c92149edb8ced2c8cd10b6faf4cc1512c805d5cc64259c59a",
+          "train_retrieval.py": "a563dd66dd5bd8aa3638ff291f4c03fe2be4e15ad31a0c2e7ac684e95bf30593",
+          "training_state.py": "2db00d29a8cbf784a33f7723e66490c37d746d36c944c8252cd96e6767b2e189"
+        },
+        "implementation_changed_since_selection_record": false
+      },
+      "process_started_at_utc": "2026-12-06T21:33:01.076092+00:00",
+      "log": "work/scratch-modern-esci-us-s43-v3-heldout.log",
+      "process_finished_at_utc": "2026-12-06T21:33:28.837054+00:00",
+      "elapsed_seconds": 27.755636400019284,
+      "return_code": 0,
+      "result_sha256": "e54ad50357de8c5dd094ab2a7fb9bb97ecfe7f1f6ea99762993734d9e52fb451",
+      "predictions_sha256": "e4174861f5881e786200980bfda4862466e6127205f69b6d228fc3066d72ea2c"
+    },
+    {
+      "run_id": "scratch-modern-esci-us-s44",
+      "config": "configs/scratch-modern-esci-us-s44.json",
+      "config_sha256": "8eaae5081e87487bae27fb3f75e045ca5c7e3eee9d62db3c561b75466d90a6dc",
+      "output_dir": "artifacts/scratch-modern-esci-us-s44",
+      "status": "completed",
+      "selection_provenance": {
+        "selection_record_sha256": "b90c6e7fd860ef9ebaa1cd95c30cf503e663ae645861e61cfe9a89db219f67af",
+        "checkpoint_sha256": "f2ed9d82a67543931280e11470874a8e67da0da41bf3eb491ad3eccb1dc4b9d7",
+        "input_encoder_files_sha256": {
+          "artifacts/scratch-modern-esci-us-s44/tokenizer.json": "9adad9580c1f75395560e822e0e06bc6a261128ea825f5060384a0fe47ca905a"
+        },
+        "evaluation_implementation_sha256": {
+          "product_ranking.py": "c90136b725c823baa2167dd64724c4c086fcd20d776849c216dc33c7344a2dbb",
+          "retrieval_models.py": "22c46b374f7044d8335f9cefeef554b9b4d8d4f82bc343b7293ccc3015d16c3d",
+          "retrieval_data.py": "9c09d5ad6ae9b93c92149edb8ced2c8cd10b6faf4cc1512c805d5cc64259c59a",
+          "train_retrieval.py": "a563dd66dd5bd8aa3638ff291f4c03fe2be4e15ad31a0c2e7ac684e95bf30593",
+          "training_state.py": "2db00d29a8cbf784a33f7723e66490c37d746d36c944c8252cd96e6767b2e189"
+        },
+        "implementation_changed_since_selection_record": false
+      },
+      "process_started_at_utc": "2026-12-06T21:33:28.847209+00:00",
+      "log": "work/scratch-modern-esci-us-s44-v3-heldout.log",
+      "process_finished_at_utc": "2026-12-06T21:33:56.386588+00:00",
+      "elapsed_seconds": 27.534656100004213,
+      "return_code": 0,
+      "result_sha256": "004e42c4afae95e92c1d2ea6774cd908e4e2fd424bc0fcc77c3d4669e2dac632",
+      "predictions_sha256": "87b6a18b41701ad4915b6786147d3e1e0589b4256693a36fc3836f4408727090"
+    }
+  ],
+  "batch_started_at_utc": "2026-12-06T21:28:26.484218+00:00",
+  "completed_at_utc": "2026-12-06T21:33:56.395724+00:00"
+}

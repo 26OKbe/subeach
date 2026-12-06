@@ -1,0 +1,8 @@
+{
+  "type": "train-only-byte-bpe",
+  "reused_train_only_tokenizer": "artifacts/scratch-modern-esci-us-s42/tokenizer.json",
+  "tokenizer_sha256": "9adad9580c1f75395560e822e0e06bc6a261128ea825f5060384a0fe47ca905a",
+  "vocab_size": 8000,
+  "validation_queries_used": false,
+  "test_queries_used": false
+}

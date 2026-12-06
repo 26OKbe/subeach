@@ -1,0 +1,46 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-12-06T21:36:26.030Z",
+  "baseURL": "https://faq.43.165.172.6.sslip.io",
+  "checks": [
+    "production-summary-metrics-raw-runs-initialization-label-no-overflow-1440px",
+    "production-summary-metrics-raw-runs-initialization-label-no-overflow-390px"
+  ],
+  "snapshots": [
+    {
+      "width": 1440,
+      "dataset": "esci-us-multiseed",
+      "runs": 11,
+      "methods": 5,
+      "responseSha256": "25a2f4c1cde9a2b2e71bed929efe2f3453eabb57f4944758e23a5c8ba25f13ec",
+      "screenshot": "outputs/subeach_公网开发汇总.png"
+    },
+    {
+      "width": 1440,
+      "dataset": "esci-us-multiseed-test",
+      "runs": 11,
+      "methods": 5,
+      "responseSha256": "cb1d84daddf402f7a6242d3e8a01644964d5db0ee86baa8066f05457c98309be",
+      "screenshot": "outputs/subeach_公网测试汇总.png"
+    },
+    {
+      "width": 390,
+      "dataset": "esci-us-multiseed",
+      "runs": 11,
+      "methods": 5,
+      "responseSha256": "25a2f4c1cde9a2b2e71bed929efe2f3453eabb57f4944758e23a5c8ba25f13ec",
+      "screenshot": "outputs/subeach_公网开发汇总_手机.png"
+    },
+    {
+      "width": 390,
+      "dataset": "esci-us-multiseed-test",
+      "runs": 11,
+      "methods": 5,
+      "responseSha256": "cb1d84daddf402f7a6242d3e8a01644964d5db0ee86baa8066f05457c98309be",
+      "screenshot": "outputs/subeach_公网测试汇总_手机.png"
+    }
+  ],
+  "pageErrors": [],
+  "error": null,
+  "scope": "Actual public API and browser; no intercepted responses or model inference."
+}

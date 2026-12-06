@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "note": "Hard trace is reconstructed from the executed sampler algorithm, fixed seed, data order, and complete eligible-query set; it was not recorded at hard run startup. Random trace is recorded during actual training.",
+  "data_sha256": {
+    "queries.jsonl": "7b839b48985190d94885f295b2213da2aef70069e9c55fcd82c61a5f86e67215",
+    "corpus.jsonl": "35cb49801b7e5b75b7a1ec67df6ac4201b649eb291dfd9bb87b40409b67548f0"
+  },
+  "epochs": [
+    {
+      "epoch": 1,
+      "hard_replayed_trace_sha256": "faef3be9280c10063bd34f9ccf16e36d3996d35928e8cfb0a6e060e7f5a532e9",
+      "random_runtime_trace_sha256": "faef3be9280c10063bd34f9ccf16e36d3996d35928e8cfb0a6e060e7f5a532e9",
+      "matches": true
+    },
+    {
+      "epoch": 2,
+      "hard_replayed_trace_sha256": "6471782a8d3d461b590f37ae9cdc0ac6a02a1fd68abbc1294cecb7cd2aa7b0ab",
+      "random_runtime_trace_sha256": "6471782a8d3d461b590f37ae9cdc0ac6a02a1fd68abbc1294cecb7cd2aa7b0ab",
+      "matches": true
+    }
+  ]
+}

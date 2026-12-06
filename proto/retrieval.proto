@@ -1,0 +1,17 @@
+syntax = "proto3";
+package faq.inference.v1;
+option java_multiple_files = true;
+option java_package = "edu.course.faq.inference.v1";
+
+// Contract only; the neural worker is not yet implemented or deployed.
+service RetrievalInference {
+  rpc Encode(EncodeRequest) returns (EncodeResponse);
+  rpc Rerank(RerankRequest) returns (RerankResponse);
+}
+message EncodeRequest { string request_id = 1; string model_version = 2; repeated string texts = 3; bool is_query = 4; }
+message Vector { repeated float values = 1; }
+message EncodeResponse { string model_version = 1; repeated Vector vectors = 2; uint32 dimension = 3; }
+message Candidate { string faq_id = 1; string text = 2; }
+message RerankRequest { string request_id = 1; string model_version = 2; string query = 3; repeated Candidate candidates = 4; }
+message RankedCandidate { string faq_id = 1; float score = 2; }
+message RerankResponse { string model_version = 1; repeated RankedCandidate candidates = 2; }

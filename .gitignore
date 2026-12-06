@@ -1,0 +1,44 @@
+# Local scratch, connection records, caches, and secrets
+work/
+.env
+.env.*
+!.env.example
+*.local.json
+*.local.yml
+*.local.yaml
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+known_hosts*
+
+# Dependencies and build output
+node_modules/
+dist/
+target/
+*.tsbuildinfo
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Large local model artifacts and runtime files
+*.safetensors
+*.onnx
+*.onnx_data
+*.pt
+*.pth
+checkpoints/
+*.log
+artifacts/
+data/raw/
+data/processed/
+outputs/

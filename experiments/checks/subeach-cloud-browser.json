@@ -1,0 +1,42 @@
+{
+  "status": "passed",
+  "baseURL": "https://faq.43.165.172.6.sslip.io",
+  "checkedAt": "2026-12-06T21:03:29.894Z",
+  "checks": [
+    "production-brand-title-two-generated-assets-and-short-about",
+    "production-neural-faq-clarification-answer-and-secure-cookie",
+    "browser-local-todo-and-real-attention-badge",
+    "production-two-model-faq-comparison",
+    "production-real-product-two-model-ranking-and-source",
+    "production-separate-faq-and-five-run-product-development-results",
+    "production-mobile-390px-assets-and-no-overflow",
+    "explicit-ui-only-html503-safe-message-and-real-retry-without-duplicate"
+  ],
+  "screenshots": [
+    "outputs/subeach_公网首页.png",
+    "outputs/subeach_公网关于.png",
+    "outputs/subeach_公网问答与澄清.png",
+    "outputs/subeach_公网待办提醒.png",
+    "outputs/subeach_公网待办.png",
+    "outputs/subeach_公网FAQ对照.png",
+    "outputs/subeach_公网商品对照.png",
+    "outputs/subeach_公网商品来源.png",
+    "outputs/subeach_公网FAQ实验.png",
+    "outputs/subeach_公网商品实验.png",
+    "outputs/subeach_公网手机.png",
+    "outputs/subeach_公网界面_测试注入503.png"
+  ],
+  "pageErrors": [],
+  "observations": [
+    {
+      "scenario": "explicit-browser-only-503-injection",
+      "injectedResponses": 1,
+      "recovery": "actual HTTPS backend answer",
+      "duplicateUserMessages": false,
+      "affectsServer": false
+    }
+  ],
+  "desktopVideo": "outputs/subeach_公网演示.webm",
+  "scope": "Real production browser functional recording; separate explicit browser-only fault-injection recovery check. No cloud performance or new model-quality benchmark.",
+  "error": null
+}

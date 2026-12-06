@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "task": "product-search",
+  "knowledge_format": "products-jsonl",
+  "knowledge_path": "data/processed/esci-us-products-v1/products.demo.jsonl",
+  "knowledge_sha256": "030bf1d556a374309df65e0ff4e7a14c52783d69d1de858e2591889ddd4786b9",
+  "items": [
+    {
+      "id": "bge-en-frozen-esci-us-s42",
+      "label": "BGE 英文 · 预训练冻结",
+      "status": "offline-product-ready",
+      "modelVersion": "bge-en-frozen-esci-us-s42",
+      "stage": "product-search-development",
+      "calibrated": false,
+      "artifact_dir": "artifacts/bge-en-frozen-esci-us-s42",
+      "config_path": "artifacts/bge-en-frozen-esci-us-s42/config.json",
+      "selected_epoch": 0,
+      "checkpoint_sha256": "c18735efe0a424e8c4d05e596f4d6d846a46f90fe274523b4f5adc2d7c72f571"
+    },
+    {
+      "id": "bge-en-finetune-esci-us-s42",
+      "label": "BGE 英文 · 商品难负例适配",
+      "status": "offline-product-ready",
+      "modelVersion": "bge-en-finetune-esci-us-s42",
+      "stage": "product-search-development",
+      "calibrated": false,
+      "artifact_dir": "artifacts/bge-en-finetune-esci-us-s42",
+      "config_path": "artifacts/bge-en-finetune-esci-us-s42/config.json",
+      "selected_epoch": 2,
+      "checkpoint_sha256": "d298e9f9be0370ef4f5e22a713a193e4567032ce56229fabe17c49a3fc2baff8"
+    },
+    {
+      "id": "scratch-modern-esci-us-s42",
+      "label": "从零训练 · 现代 Transformer 商品检索",
+      "status": "offline-product-ready",
+      "modelVersion": "scratch-modern-esci-us-s42",
+      "stage": "product-search-development",
+      "calibrated": false,
+      "artifact_dir": "artifacts/scratch-modern-esci-us-s42",
+      "config_path": "artifacts/scratch-modern-esci-us-s42/config.json",
+      "selected_epoch": 3,
+      "checkpoint_sha256": "69cc78aeedd7c0c21d4b05840e2138ec17346d31a802b844b9488d98402375b2"
+    }
+  ]
+}

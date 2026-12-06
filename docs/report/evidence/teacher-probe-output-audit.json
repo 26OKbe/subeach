@@ -1,0 +1,69 @@
+{
+  "scope": "Independent arithmetic/source audit of train-only resource probes; not heldout benchmark or student distillation",
+  "probes": [
+    {
+      "run_id": "qwen3-reranker-esci-train-feasibility-v1",
+      "checks": {
+        "complete_status": true,
+        "reproduced_train_sample": true,
+        "same_pairs_and_labels_in_order": true,
+        "unique_pairs": true,
+        "all_finite": true,
+        "prediction_hash": true,
+        "pairwise_recomputed": true,
+        "eligible_queries_recomputed": true,
+        "throughput_arithmetic": true,
+        "within_declared_wall_budget": true,
+        "declared_no_test_access": true
+      },
+      "passed": true,
+      "batch_size": 2,
+      "judged_pairs": 2812,
+      "eligible_queries": 128,
+      "mean_query_pairwise_E_over_I": 0.7798478500768455,
+      "pairs_per_second": 32.63240959939808,
+      "gpu_slot_wall_seconds": 101.03200000000652,
+      "peak_gpu_allocated_mib": 1170.1123046875,
+      "approximate_full_train_EI_scoring_minutes": 31.565244879097122,
+      "result_sha256": "22550e0f7eb462861dd98dad7a66951a2bda35cccf3a9a9dd7e04e2bb910e45f",
+      "config_sha256": "41f37899ea962f5683248e8d2f8641efb0004cad35dfe67fb337a6bbc684acee"
+    },
+    {
+      "run_id": "qwen3-reranker-esci-train-feasibility-batch8",
+      "checks": {
+        "complete_status": true,
+        "reproduced_train_sample": true,
+        "same_pairs_and_labels_in_order": true,
+        "unique_pairs": true,
+        "all_finite": true,
+        "prediction_hash": true,
+        "pairwise_recomputed": true,
+        "eligible_queries_recomputed": true,
+        "throughput_arithmetic": true,
+        "within_declared_wall_budget": true,
+        "declared_no_test_access": true
+      },
+      "passed": true,
+      "batch_size": 8,
+      "judged_pairs": 2812,
+      "eligible_queries": 128,
+      "mean_query_pairwise_E_over_I": 0.779805018388249,
+      "pairs_per_second": 31.271894218257522,
+      "gpu_slot_wall_seconds": 108.21799999999348,
+      "peak_gpu_allocated_mib": 1241.4931640625,
+      "approximate_full_train_EI_scoring_minutes": 32.93852277738341,
+      "result_sha256": "990fb99f00d183209a418391daa2f9f619d2e1f5e0f0247201bb35dff06e822f",
+      "config_sha256": "b76fc684af10ec94363f52cdaaf08ab51b16de6ce0522318d1889e45e65828c9"
+    }
+  ],
+  "passed": true,
+  "train_EI_pairs": 61803,
+  "combined_gpu_slot_wall_seconds": 209.25,
+  "batch_score_consistency": {
+    "same_pair_set": true,
+    "mean_absolute_logit_difference": 0.010082347972972973,
+    "max_absolute_logit_difference": 0.0625,
+    "note": "FP16 batching can change numeric scores; no claim of bitwise equivalence. Neither probe is selected as a confirmatory model."
+  },
+  "resource_caveat": "Full-train duration is extrapolated, not measured. It excludes student training and assumes the same length, prompt, hardware and batch behavior. Pairwise E/I consistency is computed on sampled train queries, not accuracy or generalization."
+}

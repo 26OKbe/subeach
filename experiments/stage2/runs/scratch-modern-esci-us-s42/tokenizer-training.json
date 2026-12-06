@@ -1,0 +1,9 @@
+{
+  "type": "train-only-byte-bpe",
+  "vocab_size": 8000,
+  "train_queries": 4096,
+  "train_documents": 84818,
+  "validation_queries_used": false,
+  "test_queries_used": false,
+  "tokenizer_sha256": "9adad9580c1f75395560e822e0e06bc6a261128ea825f5060384a0fe47ca905a"
+}

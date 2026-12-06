@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "scratch-modern-webfaq-probe-s42",
+      "label": "随机初始化 · 现代 Transformer（训练未改善，回退）",
+      "status": "offline-probe-ready",
+      "modelVersion": "scratch-modern-webfaq-probe-s42",
+      "stage": "general-faq-probe",
+      "calibrated": false,
+      "artifact_dir": "artifacts/scratch-modern-webfaq-probe-s42",
+      "config_path": "artifacts/scratch-modern-webfaq-probe-s42/config.json",
+      "selected_epoch": 0,
+      "selected_checkpoint_kind": "random-initialization",
+      "index_schema": "online-demo-question-alias-v1"
+    },
+    {
+      "id": "bge-frozen-webfaq-probe-s42",
+      "label": "BGE 预训练冻结（通用 FAQ 探针）",
+      "status": "offline-probe-ready",
+      "modelVersion": "bge-frozen-webfaq-probe-s42",
+      "stage": "general-faq-probe",
+      "calibrated": false,
+      "artifact_dir": "artifacts/bge-frozen-webfaq-probe-s42",
+      "config_path": "artifacts/bge-frozen-webfaq-probe-s42/config.json",
+      "selected_epoch": 0,
+      "selected_checkpoint_kind": "pretrained-frozen",
+      "index_schema": "online-demo-question-alias-v1"
+    },
+    {
+      "id": "bge-finetune-webfaq-probe-s42",
+      "label": "BGE 全参数微调（通用 FAQ 探针）",
+      "status": "offline-probe-ready",
+      "modelVersion": "bge-finetune-webfaq-probe-s42",
+      "stage": "general-faq-probe",
+      "calibrated": false,
+      "artifact_dir": "artifacts/bge-finetune-webfaq-probe-s42",
+      "config_path": "artifacts/bge-finetune-webfaq-probe-s42/config.json",
+      "selected_epoch": 2,
+      "selected_checkpoint_kind": "trained",
+      "index_schema": "online-demo-question-alias-v1"
+    },
+    {
+      "id": "scratch-modern-webfaq-probe-s42-lr3e5",
+      "label": "从零训练 · 现代小 Transformer 低学习率（通用 FAQ 探针）",
+      "status": "offline-probe-ready",
+      "modelVersion": "scratch-modern-webfaq-probe-s42-lr3e5",
+      "stage": "general-faq-probe",
+      "calibrated": false,
+      "artifact_dir": "artifacts/scratch-modern-webfaq-probe-s42-lr3e5",
+      "config_path": "artifacts/scratch-modern-webfaq-probe-s42-lr3e5/config.json",
+      "selected_epoch": 4,
+      "selected_checkpoint_kind": "trained",
+      "index_schema": "online-demo-question-alias-v1"
+    },
+    {
+      "id": "scratch-modern-trained-last-s42",
+      "label": "从零训练 · 现代 Transformer 3轮后（退化探针）",
+      "status": "offline-probe-ready",
+      "modelVersion": "scratch-modern-trained-last-s42",
+      "stage": "general-faq-probe",
+      "calibrated": false,
+      "artifact_dir": "artifacts/scratch-modern-trained-last-s42",
+      "config_path": "artifacts/scratch-modern-trained-last-s42/config.json",
+      "selected_epoch": 3,
+      "selected_checkpoint_kind": "trained-last",
+      "index_schema": "online-demo-question-alias-v1"
+    }
+  ]
+}

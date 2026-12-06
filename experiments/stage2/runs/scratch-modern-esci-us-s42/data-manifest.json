@@ -1,0 +1,135 @@
+{
+  "dataset_kind": "real-product-english-candidate-ranking-development",
+  "dataset_id": "amazon-science/esci-data",
+  "revision": "7916cdf6ab75a462e77f20ab40428a10923998d5",
+  "language": "en",
+  "locale": "us",
+  "license": "Apache-2.0",
+  "license_url": "https://github.com/amazon-science/esci-data/blob/7916cdf6ab75a462e77f20ab40428a10923998d5/LICENSE",
+  "notice_url": "https://github.com/amazon-science/esci-data/blob/7916cdf6ab75a462e77f20ab40428a10923998d5/NOTICE",
+  "prepared_at": "2026-12-06T19:04:38.698999+00:00",
+  "seed": 20261207,
+  "sources": [
+    {
+      "url": "https://media.githubusercontent.com/media/amazon-science/esci-data/7916cdf6ab75a462e77f20ab40428a10923998d5/shopping_queries_dataset/shopping_queries_dataset_examples.parquet",
+      "path": "data/raw/amazon-esci/7916cdf6ab75a462e77f20ab40428a10923998d5/shopping_queries_dataset_examples.parquet",
+      "sha256": "4a735b693b4a424a6fc67f5be6e4c811495c488bbf66d02a602d308b2744263a",
+      "bytes": 51286808
+    },
+    {
+      "url": "https://media.githubusercontent.com/media/amazon-science/esci-data/7916cdf6ab75a462e77f20ab40428a10923998d5/shopping_queries_dataset/shopping_queries_dataset_products.parquet",
+      "path": "data/raw/amazon-esci/7916cdf6ab75a462e77f20ab40428a10923998d5/shopping_queries_dataset_products.parquet",
+      "sha256": "25124442d064d64b26f74082d6fa09438d679efc0c183cf28d19064a2b65a265",
+      "bytes": 1108857465
+    }
+  ],
+  "output_sha256": {
+    "queries.jsonl": "7b839b48985190d94885f295b2213da2aef70069e9c55fcd82c61a5f86e67215",
+    "corpus.jsonl": "35cb49801b7e5b75b7a1ec67df6ac4201b649eb291dfd9bb87b40409b67548f0"
+  },
+  "additional_sha256": {
+    "queries-test.sealed.jsonl": "d8ecfbc8ccf1924427ec8dfc84d74f2ae9f5b9bfcad0a82c4ff70af8bf17dffb",
+    "products.demo.jsonl": "030bf1d556a374309df65e0ff4e7a14c52783d69d1de858e2591889ddd4786b9",
+    "LICENSE": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+    "NOTICE": "d4290ed64c2edd0fce1d84e3f9dfb2881240fe534def76b8cd29ed6af683e287"
+  },
+  "counts": {
+    "official_train_us_small_pairs": 419653,
+    "source_product_rows": 1814924,
+    "normalized_query_groups": 20884,
+    "query_label_conflict_groups": 3,
+    "eligible_groups": 20881,
+    "reserve_groups": 9216,
+    "missing_product_groups": 0,
+    "identical_input_conflict_groups": 61,
+    "train_without_e_and_i_filtered_in_reserve": 3727,
+    "train": 4096,
+    "validation": 256,
+    "sealed_test": 256,
+    "candidate_corpus": 93886,
+    "demo_products": 500,
+    "no_exact_queries": {
+      "train": 0,
+      "validation": 0,
+      "test": 0
+    },
+    "label_counts": {
+      "train": {
+        "I": 24898,
+        "E": 36905,
+        "C": 3845,
+        "S": 25778
+      },
+      "validation": {
+        "E": 2161,
+        "S": 1743,
+        "I": 892,
+        "C": 213
+      },
+      "test": {
+        "C": 210,
+        "S": 1849,
+        "E": 2236,
+        "I": 879
+      }
+    },
+    "candidates_per_query": {
+      "train": {
+        "min": 8,
+        "mean": 22.32080078125,
+        "median": 16.0,
+        "max": 109,
+        "over_40": 142
+      },
+      "validation": {
+        "min": 8,
+        "mean": 19.56640625,
+        "median": 16.0,
+        "max": 48,
+        "over_40": 6
+      },
+      "test": {
+        "min": 10,
+        "mean": 20.2109375,
+        "median": 16.0,
+        "max": 41,
+        "over_40": 5
+      }
+    },
+    "merged_source_query_groups": {
+      "train": 1,
+      "validation": 0,
+      "test": 0
+    }
+  },
+  "overlap": {
+    "train_validation_query_groups": 0,
+    "train_test_query_groups": 0,
+    "validation_test_query_groups": 0,
+    "train_validation_products": 527,
+    "train_test_products": 540,
+    "warm_product_note": "Shared catalog products are allowed; this is new-query/warm-product evaluation, not unseen-product generalization."
+  },
+  "split_protocol": "Official US small_version=1 train only; normalized query groups disjoint. Local validation and sealed holdout chosen before filtering train to E+I queries. No official test labels used for training, mining or selection.",
+  "task_protocol": "Rank each query's complete released labeled candidate list, NOT the union corpus. Official label gains E=1,S=0.1,C=0.01,I=0; report linear-gain nDCG@10. Exact Recall/MRR use E-positive subset and publish its denominator. No-E queries remain in graded metrics.",
+  "training_negative_constraint": "Only a query's publisher-labeled I candidates are negatives. E positives all preserved; S/C and unknown cross-query docs are not negative examples. Product catalog metadata alone is not a QA label.",
+  "transformations": [
+    "US English original texts retained",
+    "HTML tags removed, HTML entities unescaped, whitespace normalized",
+    "Query grouping uses NFKC/casefold/alphanumeric tokens with token boundaries retained; original query text retained",
+    "Same normalized query group merges source qids and unions their labeled candidates; resulting candidate lists can exceed the original query maximum",
+    "Same normalized product input with conflicting labels causes entire query group exclusion",
+    "No synthetic question generation, translation, prices, stock, images, reviews or personal user IDs added"
+  ],
+  "limitations": [
+    "Development subset, not full official ESCI leaderboard benchmark",
+    "Real product search relevance, not customer-service answer correctness",
+    "English evaluation independent of Chinese FAQ",
+    "Historical product metadata, no current price/inventory verification",
+    "Product variants and semantic query near-duplicates are not fully eliminated",
+    "Publisher manual annotations not independently human-reviewed by this project",
+    "Official examples raw file includes train and test; processing predicate uses only train",
+    "Local sealed holdout must remain unopened by training until model selection freezes"
+  ],
+  "demo_selection": "Seeded uniform sample of up to 500 training-candidate products; independent of model scores and evaluation queries."
+}

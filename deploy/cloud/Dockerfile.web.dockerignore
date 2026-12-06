@@ -1,0 +1,8 @@
+**
+!frontend/
+!frontend/dist/
+!frontend/dist/**
+!deploy/
+!deploy/cloud/
+!deploy/cloud/Dockerfile.web
+!deploy/cloud/nginx.conf

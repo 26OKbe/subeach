@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "purpose": "Resource-limited cloud selection: one real FAQ model and one real product model. Full benchmark remains separate.",
+  "knowledge": {
+    "faq": {
+      "path": "data/faq.seed.json",
+      "format": "faq-json",
+      "sha256": "4ead323cfb9095e557c475db1bb63f3c986e6fe3afdd179038dcf7abc317164d"
+    },
+    "product": {
+      "path": "data/processed/esci-us-products-v1/products.demo.jsonl",
+      "format": "products-jsonl",
+      "sha256": "030bf1d556a374309df65e0ff4e7a14c52783d69d1de858e2591889ddd4786b9"
+    }
+  },
+  "items": [
+    {
+      "domain": "faq",
+      "id": "bge-finetune-webfaq-expanded-s42",
+      "label": "BGE 中文 · 扩量 FAQ 适配",
+      "modelVersion": "bge-finetune-webfaq-expanded-s42",
+      "stage": "webfaq-expanded-development",
+      "calibrated": false,
+      "artifact_dir": "artifacts/bge-finetune-webfaq-expanded-s42",
+      "checkpoint_sha256": "d4057e77c7d4bc50f76faa4ae2e9b20f65be9f67abbde300f6724acd6da75ce9"
+    },
+    {
+      "domain": "product",
+      "id": "bge-en-finetune-esci-us-s42",
+      "label": "BGE 英文 · 商品难负例适配",
+      "modelVersion": "bge-en-finetune-esci-us-s42",
+      "stage": "product-search-development",
+      "calibrated": false,
+      "artifact_dir": "artifacts/bge-en-finetune-esci-us-s42",
+      "checkpoint_sha256": "d298e9f9be0370ef4f5e22a713a193e4567032ce56229fabe17c49a3fc2baff8"
+    }
+  ]
+}

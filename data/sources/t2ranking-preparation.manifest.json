@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "status": "training-side-format-probe-only-not-training-ready",
+  "checked_at_utc": "2026-12-06T20:30:03.833953+00:00",
+  "repository": "THUIR/T2Ranking",
+  "revision": "2a369a430a70979223f1b9a41b1919774d46b432",
+  "source_url": "https://huggingface.co/datasets/THUIR/T2Ranking",
+  "official_code_url": "https://github.com/THUIR/T2Ranking",
+  "paper_url": "https://arxiv.org/abs/2304.03679",
+  "declared_license": "apache-2.0",
+  "license_scope": "Dataset card body and paper explicitly license the dataset",
+  "gated": false,
+  "download_budget_bytes": 100000000,
+  "selected_file_bytes": 50952290,
+  "metadata_bytes": 5074,
+  "received_bytes_this_run": 50957364,
+  "downloaded_files": [
+    {
+      "file": "README.md",
+      "url": "https://huggingface.co/datasets/THUIR/T2Ranking/resolve/2a369a430a70979223f1b9a41b1919774d46b432/README.md",
+      "local_path": "data/raw/t2ranking/2a369a430a70979223f1b9a41b1919774d46b432/README.md",
+      "bytes": 8702,
+      "sha256": "b80fc3bb3aa6195f5bba9b789c89bcdb9408b284836f94fa71e1c810564ef18c",
+      "publisher_git_blob_id": "a1a694f91ad34a5244bc519791e245d1f5dfd807",
+      "publisher_lfs_sha256": null,
+      "publisher_hash_verified": true,
+      "cached": false
+    },
+    {
+      "file": "T2Ranking.py",
+      "url": "https://huggingface.co/datasets/THUIR/T2Ranking/resolve/2a369a430a70979223f1b9a41b1919774d46b432/T2Ranking.py",
+      "local_path": "data/raw/t2ranking/2a369a430a70979223f1b9a41b1919774d46b432/T2Ranking.py",
+      "bytes": 5805,
+      "sha256": "b888b03c14f86e19a77b9e6df73b7174617bc41b54dfdcee7e64ba288b313ead",
+      "publisher_git_blob_id": "dac7d5583c30b43c43c6072e937424974010443a",
+      "publisher_lfs_sha256": null,
+      "publisher_hash_verified": true,
+      "cached": false
+    },
+    {
+      "file": "data/queries.train.tsv",
+      "url": "https://huggingface.co/datasets/THUIR/T2Ranking/resolve/2a369a430a70979223f1b9a41b1919774d46b432/data/queries.train.tsv",
+      "local_path": "data/raw/t2ranking/2a369a430a70979223f1b9a41b1919774d46b432/data/queries.train.tsv",
+      "bytes": 10210389,
+      "sha256": "b9328c8a0be4980cb8860819285ff3da8c6976f5089e0a606ff003165c4b2c0e",
+      "publisher_git_blob_id": "875283a41ca1e847aa5b90578a63c9aa395c9e0d",
+      "publisher_lfs_sha256": null,
+      "publisher_hash_verified": true,
+      "cached": false
+    },
+    {
+      "file": "data/qrels.train.tsv",
+      "url": "https://huggingface.co/datasets/THUIR/T2Ranking/resolve/2a369a430a70979223f1b9a41b1919774d46b432/data/qrels.train.tsv",
+      "local_path": "data/raw/t2ranking/2a369a430a70979223f1b9a41b1919774d46b432/data/qrels.train.tsv",
+      "bytes": 29881875,
+      "sha256": "5da21371d1f2fa2700bc74a4fdc69b2389b5f304e864a42ac2fe555cad87c77e",
+      "publisher_git_blob_id": "ef79015a9edf0379bf9c594940d30af17a48c507",
+      "publisher_lfs_sha256": "5da21371d1f2fa2700bc74a4fdc69b2389b5f304e864a42ac2fe555cad87c77e",
+      "publisher_hash_verified": true,
+      "cached": false
+    },
+    {
+      "file": "data/qrels.retrieval.train.tsv",
+      "url": "https://huggingface.co/datasets/THUIR/T2Ranking/resolve/2a369a430a70979223f1b9a41b1919774d46b432/data/qrels.retrieval.train.tsv",
+      "local_path": "data/raw/t2ranking/2a369a430a70979223f1b9a41b1919774d46b432/data/qrels.retrieval.train.tsv",
+      "bytes": 10845519,
+      "sha256": "4a2c224021a39637873a2cd69d90a9e41cb117d0560e940399439dcc6af61cfa",
+      "publisher_git_blob_id": "4d65d37ff1ff96ade240557be529db032358a3de",
+      "publisher_lfs_sha256": "4a2c224021a39637873a2cd69d90a9e41cb117d0560e940399439dcc6af61cfa",
+      "publisher_hash_verified": true,
+      "cached": false
+    }
+  ],
+  "not_downloaded_files_metadata_only": [
+    {
+      "file": ".gitattributes",
+      "bytes": 3301,
+      "publisher_git_blob_id": "94afe4525ea903c717c1afd3d8c12f511faa673e",
+      "publisher_lfs_sha256": null,
+      "downloaded": false
+    },
+    {
+      "file": "data/collection.tsv",
+      "bytes": 3659243528,
+      "publisher_git_blob_id": "34a1782fd013d6c0284e12c0299c4cff3692c08b",
+      "publisher_lfs_sha256": "07b84e543e9ba696124a727c00629d5bce586631648c436c98dd6e9b146da212",
+      "downloaded": false
+    },
+    {
+      "file": "data/cross-encoder.p",
+      "bytes": 409162317,
+      "publisher_git_blob_id": "8bd53d5b86932b8980a6afc874473d54b575cba3",
+      "publisher_lfs_sha256": "624e405c30f426fce653013535042d0853dea7dbed10f67b4fb6273643bac7a9",
+      "downloaded": false
+    },
+    {
+      "file": "data/dev.bm25.tsv",
+      "bytes": 420934159,
+      "publisher_git_blob_id": "615fd5c0cdea5a1385f5fc231bad3baddcd29004",
+      "publisher_lfs_sha256": "c41e54acfafd54595dc805253a3646399e0cfa9c25e747c888d806c4955c55db",
+      "downloaded": false
+    },
+    {
+      "file": "data/dev.dpr.tsv",
+      "bytes": 660667070,
+      "publisher_git_blob_id": "8e0f55304d6a0dad1ca92383eeb341d0f78aeabd",
+      "publisher_lfs_sha256": "a03d9ad43e7b2977d53b07a77ee2cc42b5954fabba991f10c33232d190acfc67",
+      "downloaded": false
+    },
+    {
+      "file": "data/dual-encoder-trained-with-bm25-negatives.p",
+      "bytes": 813564671,
+      "publisher_git_blob_id": "ec6851e3c903510ef11a36455eef48a5d44405d6",
+      "publisher_lfs_sha256": "339893b34073cdf92b0f17edacdd439821b60e4e14d16a88ff1c81e626657b9b",
+      "downloaded": false
+    },
+    {
+      "file": "data/dual-encoder-trained-with-hard-negatives.p",
+      "bytes": 813564671,
+      "publisher_git_blob_id": "72db94e468ee238d9afee9d2ff6494945a4a2131",
+      "publisher_lfs_sha256": "91d73cf0fe25c1d6667e1ed844851c9fdf2646c9f315e294a4ced94804003520",
+      "downloaded": false
+    },
+    {
+      "file": "data/qrels.dev.tsv",
+      "bytes": 6537957,
+      "publisher_git_blob_id": "491010a4b92acffe6e8284c173e7b21f94097590",
+      "publisher_lfs_sha256": null,
+      "downloaded": false
+    },
+    {
+      "file": "data/qrels.retrieval.dev.tsv",
+      "bytes": 1468343,
+      "publisher_git_blob_id": "b3949e8936bc023ee0b4e7fe928896b3d80d0da8",
+      "publisher_lfs_sha256": null,
+      "downloaded": false
+    },
+    {
+      "file": "data/queries.dev.tsv",
+      "bytes": 939767,
+      "publisher_git_blob_id": "2c8b896b78430f9ecaaa2f2d34766a5fc7dd0636",
+      "publisher_lfs_sha256": null,
+      "downloaded": false
+    },
+    {
+      "file": "data/queries.test.tsv",
+      "bytes": 953406,
+      "publisher_git_blob_id": "48c681cb4d904e736ef91bdfd87766b3c88b5c55",
+      "publisher_lfs_sha256": null,
+      "downloaded": false
+    },
+    {
+      "file": "data/test.bm25.tsv",
+      "bytes": 432066971,
+      "publisher_git_blob_id": "5fdbb69bc331e93c6888af9a954e649730c6722f",
+      "publisher_lfs_sha256": "c4f4ee6d37def0ad96e4e0ec6677953af269549d739b12e8ebdcf29d0066ad45",
+      "downloaded": false
+    },
+    {
+      "file": "data/train.bm25.tsv",
+      "bytes": 3650744848,
+      "publisher_git_blob_id": "349c2f9991cef95a44ecb4eaeb8b2bf5f800c94a",
+      "publisher_lfs_sha256": "81b9a4da076d517eb904338a20c6099dd1ce73874e65e4a65a7a2e253605ddbd",
+      "downloaded": false
+    },
+    {
+      "file": "data/train.mined.tsv",
+      "bytes": 5584965614,
+      "publisher_git_blob_id": "e14a039152c24435e71b3d6305d5275579c8d1b1",
+      "publisher_lfs_sha256": "5b9ae93b7ab30050d1bdf0f37f3bc0d02d0b7e0289eecf92e41a203ef3063f03",
+      "downloaded": false
+    }
+  ],
+  "dev_content_downloaded": false,
+  "test_content_downloaded": false,
+  "passages_downloaded": false,
+  "training_launched": false,
+  "official_test_qrels_present_in_file_listing": false,
+  "pretraining_exposure": "T2Ranking is a documented bge-large-zh-v1.5 training source; exact small-student/teacher split exposure remains unknown",
+  "pending": [
+    "Passage acquisition and content hashes",
+    "Source/near-duplicate grouping and privacy checks",
+    "Frozen train/development/confirmation split manifests",
+    "Teacher and student revision/input/score verification",
+    "Training, frozen evaluation and confidence intervals"
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "scratch-modern-webfaq-expanded-s42",
+      "label": "scratch-modern-webfaq-expanded-s42",
+      "status": "offline-probe-ready",
+      "modelVersion": "scratch-modern-webfaq-expanded-s42",
+      "stage": "general-faq-expanded-development",
+      "calibrated": false,
+      "artifact_dir": "artifacts/scratch-modern-webfaq-expanded-s42",
+      "config_path": "artifacts/scratch-modern-webfaq-expanded-s42/config.json",
+      "selected_epoch": 3
+    },
+    {
+      "id": "bge-frozen-webfaq-expanded-s42",
+      "label": "bge-frozen-webfaq-expanded-s42",
+      "status": "offline-probe-ready",
+      "modelVersion": "bge-frozen-webfaq-expanded-s42",
+      "stage": "general-faq-expanded-development",
+      "calibrated": false,
+      "artifact_dir": "artifacts/bge-frozen-webfaq-expanded-s42",
+      "config_path": "artifacts/bge-frozen-webfaq-expanded-s42/config.json",
+      "selected_epoch": 0
+    },
+    {
+      "id": "bge-finetune-webfaq-expanded-s42",
+      "label": "bge-finetune-webfaq-expanded-s42",
+      "status": "offline-probe-ready",
+      "modelVersion": "bge-finetune-webfaq-expanded-s42",
+      "stage": "general-faq-expanded-development",
+      "calibrated": false,
+      "artifact_dir": "artifacts/bge-finetune-webfaq-expanded-s42",
+      "config_path": "artifacts/bge-finetune-webfaq-expanded-s42/config.json",
+      "selected_epoch": 2
+    }
+  ]
+}

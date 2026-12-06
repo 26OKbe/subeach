@@ -1,0 +1,122 @@
+# subeach · 电商客服问答
+
+代码与最终模型训练目录：`E:\Projects\ecommerce-faq`。
+
+本项目用于深度学习课程。已实现Vue / Java聊天闭环、待办提醒、多模型对照、真实商品检索和分数据集实验看板。中文FAQ扩量与Amazon ESCI真实商品三种子实验已完成；ESCI包含9次训练及2个基线，共11路开发与本地留出测试，实际预测已经独立复算。**中文FAQ、英文商品排序与演示政策分别评测；教师仅完成资源探针，蒸馏学生、校准和真实商家政策审核尚未完成。**
+
+云端演示：[subeach](https://faq.43.165.172.6.sslip.io)。受云端资源约束，每任务上线1个微调模型与BM25；开发机每任务可选择3个神经模型与BM25。部署及更新证据见 `docs/cloud-deployment.md`。
+
+## 当前可运行内容
+
+- 当前界面参考 QQ 桌面客户端，组件拆分参考腾讯 TUIKit；前两轮方案已被用户要求调整，保留为历史评审图。
+- `/`：真实后端接口模式；`/?preview=1`：清楚标注的示例对话；`/?preview=1&empty=1`：带生图插画的聊天空状态。
+- 问答、来源查看、退款状态追问、域外问题拒答、会话重置、知识列表与搜索。
+- 聊天顶部选择实际就绪的模型；同题对照支持 2–4 个模型，失败时显示对应错误，不自动回退冒充原模型。
+- 中文聊天使用BM25与本轮3个神经模型：BGE中文冻结、BGE全参数FAQ适配、从零现代Transformer。首轮5个神经检查点与失败记录保留在旧registry和benchmark。
+- 商品页展示500件可追溯的历史商品，支持关键词搜索、来源详情和已就绪商品模型的同题排序对比；不虚构价格、库存或政策。
+- 字号固定为 12/14/16/20px，字重 400/500/600；待办支持优先级、日期、完成／删除及本机保存。红点只跟随未读或待处理状态。
+- 实验中心读取真实 JSON。WebFAQ 开发集检索指标与本机在线延迟分开，未测数据留空。
+- 12 条课程演示商店 FAQ 仅用于工程联调，不是最终训练集或真实商家政策。
+
+## 本地运行
+
+已验证环境：Windows，Node 24；Java 24 编译并运行，构建目标 Java 21；Maven 3.9.11；Python 3.12。云端实际使用 Java 21 JRE 与 CPU-only PyTorch。
+
+分别打开PowerShell窗口，在工程根目录执行：
+
+```powershell
+.\deploy\dev.ps1 -Task backend
+```
+
+```powershell
+.\deploy\dev.ps1 -Task frontend
+```
+
+```powershell
+.\deploy\dev.ps1 -Task worker
+```
+
+商品模型训练完成并生成registry后，再运行 ` .\deploy\dev.ps1 -Task product-worker`。前端 `http://127.0.0.1:5173`；后端 `http://127.0.0.1:8088`；中文CPU worker `127.0.0.1:8091`，商品CPU worker `127.0.0.1:8092`。这些服务仅监听本机。神经模型需要 `.venv` 和E盘训练产物，复现见 `ml/README.md`；无worker时BM25可独立使用。脚本将缓存和临时文件指向E盘工程，Maven使用工程内仓库。
+
+## 验证
+
+```powershell
+.\deploy\dev.ps1 -Task test
+```
+
+后端集成测试覆盖正确检索及来源、退款澄清、跨会话访问拒绝、无答案、未部署模型和空输入。浏览器联调结果见 `experiments/checks/browser.json`；该文件记录工程检查，不是模型效果报告。
+
+前端检查（先启动上述两个服务；浏览器测试默认使用本机 Chrome，可用 `FAQ_BROWSER_CHANNEL=msedge` 切换到 Edge）：
+
+```powershell
+. .\deploy\local-env.ps1
+Set-Location frontend
+npm ci
+npm run lint
+npm run format:check
+npm run build
+npm run test:e2e
+npm run test:workbench
+npm run test:products
+npm run test:feedback
+npm run test:experiment-summary
+```
+
+浏览器检查覆盖中文输入法、表情、检索来源、退款追问、拒答、模型可用状态、真实实验结果、待办持久化、未读／逾期状态和手机宽度。可用 `FAQ_TEST_URL` 指定另一本地入口；不会触发训练。
+
+数据审查入口使用Python标准库；完整模型测试另外需要`ml/requirements.txt`中的PyTorch等训练依赖，请在项目训练环境运行：
+
+```powershell
+python -m unittest discover -s ml/tests -v
+python -m ml.faq_ml.data_audit data/processed/questions.jsonl --output experiments/data-audit.json
+```
+
+第二条命令需要先构建正式数据。它检查来源组跨分区、标准化重复问题、必填来源字段及测试集审核标记；不能替代语义近重复审查。不要为通过检查而虚填 `human-reviewed`。
+
+## 真实阶段边界
+
+- 首轮 WebFAQ 探针为 1,024 训练、128 开发验证、3,000 固定答案候选，未使用官方 test。真实结果与失败运行见 `experiments/probe-summary.md`；不能作为最终电商成绩。
+- 从零路线是现代Transformer检索编码器，包含RoPE/RMSNorm/SwiGLU/GQA，不直接生成语言。首轮18.55M、扩量中文19.50M、商品BPE版21.01M；中文BGE23.95M、英文BGE33.36M。词表、结构与训练预算不同，完整方案差异不能全部归因于预训练。已完成公开FAQ与商品相关性适配，尚未完成真实商家政策审核与正式业务校准。
+- 当前退款澄清是开发规则，统一 BM25 相关性门槛尚未经正式验证集校准；不将 cosine 分数称为正确概率。
+- 业务数据当前来自只读 JSON，会话由服务端管理并隔离，尚无 PostgreSQL 持久化或管理写入端点。
+- Qdrant、gRPC、Qwen LoRA、蒸馏与校准仍待实施。ESCI的256条本地留出测试已一次性评测完成，不是官方test或完整客服业务测试。当前研究worker使用内部HTTP；`proto/retrieval.proto`是规划契约，`configs/qwen-lora.initial.json`是未执行的候选设置。
+- 目前不接入真实订单、物流、退款和人工工单系统。
+- Git 已在本地初始化，未配置远程仓库；最终报告的仓库链接待真实创建后填写。
+
+## 云端与报告
+
+服务器已完成SSH指纹核验、独立容器部署和公网HTTPS验证，详见 `docs/server-audit.md`、`docs/cloud-deployment.md`。本项目使用独立目录、内存/CPU限额及反向代理路由；已有业务不重建。连接记录在Git忽略的 `work/deploy/connection.local.json`，私钥始终引用原文件。
+
+最终报告使用用户提供的 USTC LaTeX 项目模板：<https://latex.ustc.edu.cn/project/6ae7162cb4e1f50ff89146e1>。当前无法读取模板内容，不能以调研稿替代最终套版。
+
+本阶段已生成`subeach_真实商品三种子实验报告（内容稿）.pdf/.docx`及43秒公网实录，交付索引为`outputs/subeach_演示与实验.html`。PDF实际21页已逐页检查，115项格式化数值与独立复算一致；Word仅完成结构和内容检查，未验证Office分页。源码包不包含交付媒体、大型数据或权重，报告重建输入见`docs/report/README.md`。`.gitattributes`关闭隐式换行转换，保持配置与实验归档的实际SHA身份；代码格式由显式格式化工具管理。
+
+开发、数据与部署规范见 `AGENTS.md`。代码与模型文件保留在 E 盘；聊天目录的 outputs 仅保存用户可查看的交付副本。
+
+## 前端组织
+
+`App.vue` 只组装页面。组件按 `layout/NavigationRail`、`conversation/ConversationList`、`chat/ChatHeader`、`chat/MessageList`、`chat/MessageInput`、`chat/ConversationDetails`、`knowledge/SourceDialog` 分工；`composables/useFaqChat.ts` 管理问答状态，`api/client.ts` 负责通信。借鉴腾讯 TUIKit 的职责划分，未复制其源码或接入商业 SDK。
+
+正文使用 14px 的 Microsoft YaHei UI / Microsoft YaHei / PingFang SC 系统字体栈。中文输入法确认候选时不发送消息；Enter 发送、Shift+Enter 换行。表情、来源弹窗和资料栏有实际交互。
+
+新增 `components/tasks/TaskBoard`、`components/models/ModelComparison`、`components/models/ExperimentPanel`，分别处理待办、同题对照与离线结果。字体与提醒规则见 `docs/design/typography-and-states.md`。
+
+全页面的加载、成功、分级错误与重试统一使用 `components/feedback/` 和 `composables/useFeedback.ts`。行为约定、恢复边界和实际回归记录见 `docs/design/operation-feedback.md`；`test:feedback` 使用标注为测试用途的网络／存储夹具，不输出模型评价指标。
+
+## 数据、论文与评分证据
+
+- `docs/research/data-and-rubric.md`：来源许可、预处理、划分、验收目标与最早七项评分标准。
+- `docs/research/training-papers.md`：现代小模型路线、参考论文及可消融的领域改进。
+- `docs/research/training-review.md`：独立审查、截断统计、数据与恢复一致性、训练失败记录。
+- `experiments/benchmarks/latest.json`：统一 3,000 候选上的开发集探针；线上 Lucene 与离线字符 BM25 不混同。
+- `experiments/benchmarks/online-latency.json`：独立的本机 CPU 端到端延迟测量；不代表云服务器性能。
+- `docs/research/real-product-data.md`：ESCI官方来源、Apache-2.0许可、固定revision/hash、query隔离和warm-product边界。
+- `docs/research/continued-experiment-review.md`：扩量数据、英BGE维度／分词一致性、冻结及独立指标审计。
+- `experiments/benchmarks/collections/webfaq-stage2.json`：8192训练／512验证／12000候选，排除旧探针全部重复组件；不能直接与旧探针分数相减。
+- `experiments/benchmarks/collections/esci-us-stage1.json`：4096训练／256验证／93886商品的历史seed42开发结果；逐查询完整已判候选，E多正例、S/C屏蔽为负例。另256本地留出查询已在dev选模固定后评测，官方test未使用。
+- `experiments/stage2/esci-evaluation-plan-v3.json`：固定11run，三个可训练方法各seed42/43/44，加BM25与冻结BGE；每run按dev选checkpoint，保留全部seed与初始化回退。评测使用轻量关键身份和防覆盖检查，无人工审查审批要求。
+- `experiments/benchmarks/collections/esci-us-multiseed.json`：实际逐seed行、完成进度与均值/样本标准差；未齐声明seed的总体汇总保持空值。
+- `experiments/benchmarks/collections/esci-us-multiseed-test.json`：11/11路实际本地留出结果。nDCG@10为BM25 0.6946、冻结BGE 0.7056、难负例BGE 0.7058±0.0053、随机负例BGE 0.7225±0.0059、从零方案0.5935±0.0067。±为三seed样本SD；从零方案包含seed43按dev回退初始化。不能据此宣称难负例稳定优于冻结模型，也不能将不同结构/词表/预算的差异全部归因于预训练。
+- `experiments/stage2/esci-v3-test-execution.json`及`experiments/stage2/runs/esci-v3-archive-manifest.json`：实际测试批次时间、逐run结果和小型预测归档身份；没有失败重跑或挑选最高seed。
+- `docs/research/t2ranking-preparation.md`：下一阶段中文蒸馏的数据准备。仅训练侧小文件已取得，尚未形成可训练语料、冻结划分或T2模型结果。
+- `docs/report/`：可提交的Word/PDF内容稿生成器、依赖与独立指标复算入口；不冒充已套用USTC模板。

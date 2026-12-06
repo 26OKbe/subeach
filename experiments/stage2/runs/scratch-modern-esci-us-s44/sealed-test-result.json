@@ -1,0 +1,46 @@
+{
+  "run_id": "scratch-modern-esci-us-s44",
+  "status": "completed-local-heldout",
+  "test_evaluated": true,
+  "metrics": {
+    "ndcg@10": 0.5968336589401582,
+    "ndcg_full": 0.7545964425056304,
+    "exact_hit@1": 0.4765625,
+    "exact_recall@1": 0.06614129725507556,
+    "exact_recall@5": 0.2969913973996573,
+    "exact_mrr@10": 0.6302269345238095,
+    "query_count": 256,
+    "eligible_exact_queries": 256,
+    "without_exact_queries": 0,
+    "evaluation_seconds": 12.70112819998758
+  },
+  "checkpoint_sha256": "f2ed9d82a67543931280e11470874a8e67da0da41bf3eb491ad3eccb1dc4b9d7",
+  "data_sha256": {
+    "queries.jsonl": "7b839b48985190d94885f295b2213da2aef70069e9c55fcd82c61a5f86e67215",
+    "corpus.jsonl": "35cb49801b7e5b75b7a1ec67df6ac4201b649eb291dfd9bb87b40409b67548f0"
+  },
+  "heldout_sha256": "d8ecfbc8ccf1924427ec8dfc84d74f2ae9f5b9bfcad0a82c4ff70af8bf17dffb",
+  "official_test_used": false,
+  "candidate_protocol": "per-query-judged-full-list",
+  "linear_gains": {
+    "E": 1.0,
+    "S": 0.1,
+    "C": 0.01,
+    "I": 0.0
+  },
+  "evaluation_provenance": {
+    "selection_record_sha256": "b90c6e7fd860ef9ebaa1cd95c30cf503e663ae645861e61cfe9a89db219f67af",
+    "checkpoint_sha256": "f2ed9d82a67543931280e11470874a8e67da0da41bf3eb491ad3eccb1dc4b9d7",
+    "input_encoder_files_sha256": {
+      "artifacts/scratch-modern-esci-us-s44/tokenizer.json": "9adad9580c1f75395560e822e0e06bc6a261128ea825f5060384a0fe47ca905a"
+    },
+    "evaluation_implementation_sha256": {
+      "product_ranking.py": "c90136b725c823baa2167dd64724c4c086fcd20d776849c216dc33c7344a2dbb",
+      "retrieval_models.py": "22c46b374f7044d8335f9cefeef554b9b4d8d4f82bc343b7293ccc3015d16c3d",
+      "retrieval_data.py": "9c09d5ad6ae9b93c92149edb8ced2c8cd10b6faf4cc1512c805d5cc64259c59a",
+      "train_retrieval.py": "a563dd66dd5bd8aa3638ff291f4c03fe2be4e15ad31a0c2e7ac684e95bf30593",
+      "training_state.py": "2db00d29a8cbf784a33f7723e66490c37d746d36c944c8252cd96e6767b2e189"
+    },
+    "implementation_changed_since_selection_record": false
+  }
+}

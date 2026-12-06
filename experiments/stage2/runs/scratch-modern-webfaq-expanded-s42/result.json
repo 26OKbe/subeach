@@ -1,0 +1,93 @@
+{
+  "run_id": "scratch-modern-webfaq-expanded-s42",
+  "status": "completed-probe",
+  "completed_at": "2026-12-06T19:04:15.174688+00:00",
+  "scope": "Expanded WebFAQ development evaluation; 8192train/512validation/12000corpus; excludes old probe; not test or ecommerce-only",
+  "training_mode": "random-initialization-full-training",
+  "parameters": 19502592,
+  "trainable_parameters": 19502592,
+  "train_examples": 8192,
+  "validation_examples": 512,
+  "corpus_documents": 12000,
+  "initial_validation": {
+    "recall@1": 0.16015625,
+    "recall@5": 0.2109375,
+    "recall@10": 0.23046875,
+    "mrr@10": 0.18451683407738095,
+    "ndcg@10": 0.19566440885065903,
+    "evaluation_seconds": 25.932693700000527
+  },
+  "selected_validation": {
+    "recall@1": 0.41015625,
+    "recall@5": 0.541015625,
+    "recall@10": 0.587890625,
+    "mrr@10": 0.466845703125,
+    "ndcg@10": 0.4958553676163564,
+    "evaluation_seconds": 28.081776799997897
+  },
+  "selection": "best validation MRR@10 including epoch zero",
+  "history": [
+    {
+      "epoch": 1,
+      "mean_train_loss": 0.9647224053624086,
+      "training_seconds": 72.79671759999474,
+      "training_examples_per_second": 112.5325463850391,
+      "epoch_seconds": 98.8810555999953,
+      "validation": {
+        "recall@1": 0.38671875,
+        "recall@5": 0.484375,
+        "recall@10": 0.537109375,
+        "mrr@10": 0.4321916852678571,
+        "ndcg@10": 0.45705440676098724,
+        "evaluation_seconds": 25.737183799996274
+      },
+      "selected": true
+    },
+    {
+      "epoch": 2,
+      "mean_train_loss": 0.23084713509888388,
+      "training_seconds": 80.9930083000072,
+      "training_examples_per_second": 101.144532990501,
+      "epoch_seconds": 107.63023409999732,
+      "validation": {
+        "recall@1": 0.373046875,
+        "recall@5": 0.50390625,
+        "recall@10": 0.55859375,
+        "mrr@10": 0.4290449838789683,
+        "ndcg@10": 0.4598947732495405,
+        "evaluation_seconds": 26.636802100008936
+      },
+      "selected": false
+    },
+    {
+      "epoch": 3,
+      "mean_train_loss": 0.07593050319701433,
+      "training_seconds": 75.52267849999771,
+      "training_examples_per_second": 108.47072909364898,
+      "epoch_seconds": 103.72694929999125,
+      "validation": {
+        "recall@1": 0.41015625,
+        "recall@5": 0.541015625,
+        "recall@10": 0.587890625,
+        "mrr@10": 0.466845703125,
+        "ndcg@10": 0.4958553676163564,
+        "evaluation_seconds": 27.85280330000387
+      },
+      "selected": true
+    }
+  ],
+  "elapsed_seconds": 368.0782571000018,
+  "peak_gpu_allocated_mib": 1858.40625,
+  "hardware": {
+    "platform": "Windows-11-10.0.22631-SP0",
+    "python": "3.12.16",
+    "torch": "2.7.1+cu126",
+    "cuda_version": "12.6",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "test_evaluated": false,
+  "data_sha256": {
+    "queries.jsonl": "ede960ce76f98016e03a9a23c88d535a019c8a02b1f1779c5e756a573aa330bc",
+    "corpus.jsonl": "58c73361c6a962d23933a794e3f1c4fbe22f328474fcf8f8f56ef2f4472ed602"
+  }
+}

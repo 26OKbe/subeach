@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-12-06T20:46:32.740Z",
+  "checks": [
+    "answer-to-todo-and-read-clears-badge",
+    "todo-persistence-overdue-completion-deletion",
+    "real-response-unread-dot-and-read-clear",
+    "comparison-uses-actual-ready-models",
+    "actual-neural-selection-and-comparison-versions",
+    "separate-real-online-latency-table",
+    "mobile-todo-no-overflow"
+  ],
+  "pageErrors": [],
+  "scope": "engineering checks, not model metrics"
+}

@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-12-06T20:46:24.630Z",
+  "checks": [
+    "ime-enter-not-submitted",
+    "emoji-insertion",
+    "shipping-evidence",
+    "source-dialog-keyboard",
+    "refund-clarification",
+    "unsupported-question-refused",
+    "details-toggle",
+    "honest-experiment-status",
+    "mobile-no-overflow"
+  ],
+  "pageErrors": [],
+  "scope": "engineering checks, not model evaluation"
+}

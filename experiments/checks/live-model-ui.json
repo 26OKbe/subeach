@@ -1,0 +1,11 @@
+{
+  "status": "passed",
+  "checkedAt": "2026-12-06T18:27:00.750Z",
+  "checks": [
+    "neural-selection-and-clarification",
+    "four-actual-model-results",
+    "six-real-offline-benchmark-runs"
+  ],
+  "pageErrors": [],
+  "scope": "live engineering demonstration, not final model evaluation"
+}

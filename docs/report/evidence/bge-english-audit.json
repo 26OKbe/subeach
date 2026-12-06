@@ -1,0 +1,33 @@
+{
+  "checks": {
+    "frozen_ft_same_dataset": true,
+    "frozen_ft_same_model_id": true,
+    "frozen_ft_same_revision": true,
+    "frozen_ft_same_local_backbone": true,
+    "frozen_ft_same_query_instruction": true,
+    "frozen_ft_same_max_length": true,
+    "frozen_ft_same_candidate_protocol": true,
+    "frozen_ft_same_metric": true,
+    "local_weights_declared_revision_matches_config": true,
+    "all_download_file_hashes_match": true,
+    "embedding_dimension_384": true,
+    "query_is_instruction_cls_l2": true,
+    "both_query_document_l2": true,
+    "tokenizer_cls_id_at_first_position": true,
+    "query_document_instruction_different": true
+  },
+  "passed": true,
+  "model_id": "BAAI/bge-small-en-v1.5",
+  "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+  "embedding_dimension": 384,
+  "parameter_count": 33360000,
+  "tokenizer_class": "BertTokenizerFast",
+  "cls_token_id": 101,
+  "query_instruction": "Represent this sentence for searching relevant passages: ",
+  "max_length": 192,
+  "pooling": "first token CLS",
+  "normalization": "L2 query and document",
+  "device": "cpu",
+  "threads": 2,
+  "scope": "One fresh pretrained model; frozen/FT input configuration identity. No fine-tuned checkpoint equivalence claim; no test evaluation."
+}

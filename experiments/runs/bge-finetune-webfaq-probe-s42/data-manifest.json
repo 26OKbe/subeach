@@ -1,0 +1,64 @@
+{
+  "dataset_kind": "public-general-faq-probe",
+  "dataset_id": "PaDaS-Lab/webfaq-retrieval",
+  "revision": "1abff20b9ea37abeec151bd8bcfa78c31a48f9fb",
+  "prepared_at": "2026-12-06T17:58:21.713866+00:00",
+  "seed": 20261207,
+  "license": "CC-BY-4.0 (collection); original website terms also apply",
+  "license_url": "https://huggingface.co/datasets/PaDaS-Lab/webfaq-retrieval#license",
+  "sources": [
+    {
+      "path": "data/raw/webfaq-retrieval/1abff20b9ea37abeec151bd8bcfa78c31a48f9fb/README.md",
+      "url": "https://huggingface.co/datasets/PaDaS-Lab/webfaq-retrieval/resolve/1abff20b9ea37abeec151bd8bcfa78c31a48f9fb/README.md",
+      "sha256": "0c254e7f764673c07cdcb81c58d721264df09f25ebda791381de49cd18be465c",
+      "bytes": 76758
+    },
+    {
+      "path": "data/raw/webfaq-retrieval/1abff20b9ea37abeec151bd8bcfa78c31a48f9fb/zho/corpus.jsonl",
+      "url": "https://huggingface.co/datasets/PaDaS-Lab/webfaq-retrieval/resolve/1abff20b9ea37abeec151bd8bcfa78c31a48f9fb/zho/corpus.jsonl",
+      "sha256": "b765c8e8fed0e98ed22a31fb2626d1ba321211e924a4c9bd8f52a943ea61beb7",
+      "bytes": 79790293
+    },
+    {
+      "path": "data/raw/webfaq-retrieval/1abff20b9ea37abeec151bd8bcfa78c31a48f9fb/zho/queries-train.jsonl",
+      "url": "https://huggingface.co/datasets/PaDaS-Lab/webfaq-retrieval/resolve/1abff20b9ea37abeec151bd8bcfa78c31a48f9fb/zho/queries-train.jsonl",
+      "sha256": "9b2e24d8714dc20bc8b32ad8391dff3582858feff6ab055d19a0bf61e5e10e32",
+      "bytes": 14554815
+    },
+    {
+      "path": "data/raw/webfaq-retrieval/1abff20b9ea37abeec151bd8bcfa78c31a48f9fb/zho/qrels-train.jsonl",
+      "url": "https://huggingface.co/datasets/PaDaS-Lab/webfaq-retrieval/resolve/1abff20b9ea37abeec151bd8bcfa78c31a48f9fb/zho/qrels-train.jsonl",
+      "sha256": "6789d1da802e1febdf11ab9da034e572b3c0dbb3e149f3146c7dc2b34d785e0d",
+      "bytes": 5796595
+    }
+  ],
+  "output_sha256": {
+    "corpus.jsonl": "1c2741e805e2aab00b8cadffb8bc708cf89b424037ce6bed1aeaf367a7a14452",
+    "queries.jsonl": "be332f4dc652516942dff6521178bdfb593c5146ce3ed506af3dace21bccee4c"
+  },
+  "counts": {
+    "source_train_qrels": 122491,
+    "source_corpus": 132491,
+    "eligible_unique_components": 120892,
+    "train": 1024,
+    "validation": 128,
+    "test": 0,
+    "candidate_corpus": 3000
+  },
+  "split_protocol": "Only official training queries/qrels; duplicate question/answer connected components disjoint; one pair per component; deterministic shuffled selection.",
+  "training_negative_constraint": "Only documents positive to local train queries may be mined or used as training negatives; never local validation positives or held-out candidate distractors.",
+  "candidate_protocol": "All models rank all the same 3000 answer-only documents for validation. No query text appended to indexed answers.",
+  "provenance_limit": "The retrieval export has no origin/url. source_group means exact-normalized duplicate component, NOT source website. Semantic near-duplicates may remain.",
+  "limitations": [
+    "General web FAQ, not ecommerce-only",
+    "Not human-reviewed by this project",
+    "Not an official full-corpus benchmark score",
+    "No test set used; validation is development only",
+    "One published positive does not exhaust all possible relevant answers",
+    "132k FAQ pairs do not support claiming a general-purpose LLM trained from scratch"
+  ],
+  "processed_sha256": {
+    "queries.jsonl": "be332f4dc652516942dff6521178bdfb593c5146ce3ed506af3dace21bccee4c",
+    "corpus.jsonl": "1c2741e805e2aab00b8cadffb8bc708cf89b424037ce6bed1aeaf367a7a14452"
+  }
+}

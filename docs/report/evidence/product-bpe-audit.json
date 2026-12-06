@@ -1,0 +1,55 @@
+{
+  "scope": "CPU encoding contract and train-only preparation source/metadata review; fresh random model, no checkpoint test or model selection",
+  "checks": {
+    "declared_train_queries_match": true,
+    "declared_train_documents_match": true,
+    "no_validation_or_test_query_training_declared": true,
+    "tokenizer_hash_matches": true,
+    "vocab_8000": true,
+    "special_ids": true,
+    "actual_special_and_length_contract": true,
+    "literal_pad_keeps_actual_sequence_positions": true,
+    "vectors_normalized_512": true
+  },
+  "passed": true,
+  "parameter_count": 21010944,
+  "tokenizer_sha256": "9adad9580c1f75395560e822e0e06bc6a261128ea825f5060384a0fe47ca905a",
+  "splits": {
+    "train": {
+      "query": {
+        "evaluated": 4096,
+        "sampled": false,
+        "unknown_tokens": 0,
+        "truncated_at_192_including_bos_eos": 0,
+        "truncation_fraction": 0.0,
+        "mean_tokens_including_bos_eos": 8.77001953125
+      },
+      "document": {
+        "evaluated": 1024,
+        "sampled": true,
+        "unknown_tokens": 0,
+        "truncated_at_192_including_bos_eos": 596,
+        "truncation_fraction": 0.58203125,
+        "mean_tokens_including_bos_eos": 305.73046875
+      }
+    },
+    "validation": {
+      "query": {
+        "evaluated": 256,
+        "sampled": false,
+        "unknown_tokens": 0,
+        "truncated_at_192_including_bos_eos": 0,
+        "truncation_fraction": 0.0,
+        "mean_tokens_including_bos_eos": 8.7578125
+      },
+      "document": {
+        "evaluated": 4993,
+        "sampled": false,
+        "unknown_tokens": 0,
+        "truncated_at_192_including_bos_eos": 2978,
+        "truncation_fraction": 0.5964350090126177,
+        "mean_tokens_including_bos_eos": 319.1069497296215
+      }
+    }
+  }
+}

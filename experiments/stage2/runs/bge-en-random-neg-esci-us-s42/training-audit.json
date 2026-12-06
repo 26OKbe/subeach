@@ -1,0 +1,9 @@
+{
+  "train_queries": 4096,
+  "eligible_queries": 4096,
+  "truncated_E_I_collisions_removed": 1,
+  "loss": "Per-query multi-positive InfoNCE; only sampled judged E/I eligible; S/C and unjudged masked",
+  "sampling": "judged-random",
+  "positive_cap": 4,
+  "negative_cap": 4
+}

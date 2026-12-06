@@ -1,0 +1,4 @@
+services:
+  web:
+    image: sha256:fdabf0cf0d476e6f90a9363ba2317ef2002b609486482e9debdfdbb2a0fc5ade
+    restart: unless-stopped

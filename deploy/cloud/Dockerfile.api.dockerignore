@@ -1,0 +1,7 @@
+**
+!backend/
+!backend/target/
+!backend/target/*.jar
+!deploy/
+!deploy/cloud/
+!deploy/cloud/Dockerfile.api

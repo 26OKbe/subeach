@@ -1,0 +1,26 @@
+{
+  "status": "public-https-verified",
+  "url": "https://faq.43.165.172.6.sslip.io",
+  "tls_version": "TLSv1.3",
+  "certificate_validity": {
+    "notBefore": "Dec  6 19:03:43 2026 GMT",
+    "notAfter": "Mar  6 19:03:42 2027 GMT"
+  },
+  "page_http_status": 200,
+  "api_http_status": {
+    "models": 200,
+    "products_models": 200,
+    "faq": 200,
+    "product": 200
+  },
+  "faq_model_ids": [
+    "bm25",
+    "bge-finetune-webfaq-expanded-s42"
+  ],
+  "product_model_ids": [
+    "bm25-product",
+    "bge-en-finetune-esci-us-s42"
+  ],
+  "source_sha256": "d3e8d5a60ffd00f7e0c9905e85a4552e558de56dc7f20611a719dbae80a23d2d",
+  "scope": "Historical HTTPS/API functional verification, not performance benchmark; HTTP bodies, session/request IDs, private connection configuration and credentials omitted."
+}

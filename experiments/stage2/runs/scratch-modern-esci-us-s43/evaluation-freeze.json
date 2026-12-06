@@ -1,0 +1,48 @@
+{
+  "config": {
+    "dataset": "data/processed/esci-us-products-v1",
+    "seed": 43,
+    "device": "cuda",
+    "cpu_threads": 4,
+    "gpu_memory_fraction": 0.42,
+    "max_length": 192,
+    "batch_size": 4,
+    "eval_batch_size": 32,
+    "epochs": 3,
+    "learning_rate": 3e-05,
+    "weight_decay": 0.01,
+    "temperature": 0.05,
+    "negative_sampling": "judged-lexical-hard",
+    "candidate_protocol": "per-query-judged-full-list",
+    "metric": "linear-gain ndcg@10; E=1,S=.1,C=.01,I=0",
+    "stage": "product-search-development",
+    "architecture": "scratch-llama",
+    "training_mode": "random-initialization-full-training",
+    "vocab_limit": 8000,
+    "tokenizer_type": "train-only-byte-bpe",
+    "hidden_size": 512,
+    "intermediate_size": 1408,
+    "layers": 6,
+    "attention_heads": 8,
+    "kv_heads": 2,
+    "run_id": "scratch-modern-esci-us-s43",
+    "label": "Random Llama-style · product retrieval · seed 43",
+    "output_dir": "artifacts/scratch-modern-esci-us-s43",
+    "tokenizer_source": "artifacts/scratch-modern-esci-us-s42/tokenizer.json",
+    "tokenizer_source_sha256": "9adad9580c1f75395560e822e0e06bc6a261128ea825f5060384a0fe47ca905a"
+  },
+  "manifest_sha256": "946c6ca49116701b6dc64d36bafb26eb203b0117492a34b91d8cabd1cf250ff7",
+  "result_sha256": "8dd034c2ed948779a44b2122d68bb7fb384a55d7a291d4c8c586f980ea1194fe",
+  "input_encoder_files_sha256": {
+    "artifacts/scratch-modern-esci-us-s43/tokenizer.json": "9adad9580c1f75395560e822e0e06bc6a261128ea825f5060384a0fe47ca905a"
+  },
+  "implementation_sha256": {
+    "product_ranking.py": "c90136b725c823baa2167dd64724c4c086fcd20d776849c216dc33c7344a2dbb",
+    "retrieval_models.py": "22c46b374f7044d8335f9cefeef554b9b4d8d4f82bc343b7293ccc3015d16c3d",
+    "retrieval_data.py": "9c09d5ad6ae9b93c92149edb8ced2c8cd10b6faf4cc1512c805d5cc64259c59a",
+    "train_retrieval.py": "a563dd66dd5bd8aa3638ff291f4c03fe2be4e15ad31a0c2e7ac684e95bf30593",
+    "training_state.py": "2db00d29a8cbf784a33f7723e66490c37d746d36c944c8252cd96e6767b2e189"
+  },
+  "checkpoint_sha256": "535330bfe0485033cbc3a36bc270fcb44db8ce8e51a65202f6528b720997b06f",
+  "protocol": "local-official-train-query-holdout; judged-candidates; linear E1/S.1/C.01/I0; nDCG@10 primary; no post-test tuning"
+}

@@ -1,0 +1,48 @@
+{
+  "config": {
+    "dataset": "data/processed/esci-us-products-v1",
+    "seed": 44,
+    "device": "cuda",
+    "cpu_threads": 4,
+    "gpu_memory_fraction": 0.42,
+    "max_length": 192,
+    "batch_size": 4,
+    "eval_batch_size": 32,
+    "epochs": 2,
+    "learning_rate": 2e-05,
+    "weight_decay": 0.01,
+    "temperature": 0.05,
+    "negative_sampling": "judged-lexical-hard",
+    "candidate_protocol": "per-query-judged-full-list",
+    "metric": "linear-gain ndcg@10; E=1,S=.1,C=.01,I=0",
+    "stage": "product-search-development",
+    "architecture": "bge",
+    "model_id": "BAAI/bge-small-en-v1.5",
+    "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+    "license": "MIT",
+    "local_backbone": "work/models/bge-small-en-v1.5",
+    "query_instruction": "Represent this sentence for searching relevant passages: ",
+    "training_mode": "pretrained-full-finetuning",
+    "run_id": "bge-en-finetune-esci-us-s44",
+    "label": "BGE-small-en · judged-hard adaptation · seed 44",
+    "output_dir": "artifacts/bge-en-finetune-esci-us-s44"
+  },
+  "manifest_sha256": "946c6ca49116701b6dc64d36bafb26eb203b0117492a34b91d8cabd1cf250ff7",
+  "result_sha256": "5816b0ca7d76f9effffda761010e845b97185c55e47072c87905a6c4c35d74d0",
+  "input_encoder_files_sha256": {
+    "work/models/bge-small-en-v1.5/tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+    "work/models/bge-small-en-v1.5/tokenizer_config.json": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3",
+    "work/models/bge-small-en-v1.5/special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+    "work/models/bge-small-en-v1.5/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+    "work/models/bge-small-en-v1.5/config.json": "094f8e891b932f2000c92cfc663bac4c62069f5d8af5b5278c4306aef3084750"
+  },
+  "implementation_sha256": {
+    "product_ranking.py": "c90136b725c823baa2167dd64724c4c086fcd20d776849c216dc33c7344a2dbb",
+    "retrieval_models.py": "22c46b374f7044d8335f9cefeef554b9b4d8d4f82bc343b7293ccc3015d16c3d",
+    "retrieval_data.py": "9c09d5ad6ae9b93c92149edb8ced2c8cd10b6faf4cc1512c805d5cc64259c59a",
+    "train_retrieval.py": "a563dd66dd5bd8aa3638ff291f4c03fe2be4e15ad31a0c2e7ac684e95bf30593",
+    "training_state.py": "2db00d29a8cbf784a33f7723e66490c37d746d36c944c8252cd96e6767b2e189"
+  },
+  "checkpoint_sha256": "e0d234355b512afe1d7ded0ca4abf37e97e169982a23904a2a5eb6ea5c7ff854",
+  "protocol": "local-official-train-query-holdout; judged-candidates; linear E1/S.1/C.01/I0; nDCG@10 primary; no post-test tuning"
+}

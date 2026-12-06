@@ -1,0 +1,83 @@
+{
+  "dataset": "esci-us-products-v1",
+  "revision": "7916cdf6ab75a462e77f20ab40428a10923998d5",
+  "audit_script": "work/review/audit_esci.py",
+  "checks": {
+    "all_published_output_hashes_match": true,
+    "raw_hashes_match": true,
+    "unique_query_ids": true,
+    "unique_document_ids": true,
+    "no_test_rows_in_trainer_file": true,
+    "all_products_us": true,
+    "all_products_title_and_text_nonempty": true,
+    "decimal_size_not_collapsed": true
+  },
+  "invalid_train_validation_queries": [],
+  "publisher_train_label_mismatches": [],
+  "official_test_labels_used": false,
+  "sealed_test_model_evaluation": false,
+  "sealed_structural_ids_only": {
+    "query_ids": 256,
+    "source_groups": 256
+  },
+  "corpus_documents": 93886,
+  "split_stats": {
+    "train": {
+      "queries": 4096,
+      "products": 84818,
+      "candidate_count": {
+        "min": 8,
+        "mean": 22.32080078125,
+        "median": 16.0,
+        "max": 109,
+        "over_40": 142
+      },
+      "label_counts": {
+        "I": 24898,
+        "E": 36905,
+        "C": 3845,
+        "S": 25778
+      },
+      "no_exact_queries": 0,
+      "multi_exact_queries": 3765,
+      "merged_source_query_groups": 1
+    },
+    "validation": {
+      "queries": 256,
+      "products": 4993,
+      "candidate_count": {
+        "min": 8,
+        "mean": 19.56640625,
+        "median": 16.0,
+        "max": 48,
+        "over_40": 6
+      },
+      "label_counts": {
+        "I": 892,
+        "E": 2161,
+        "S": 1743,
+        "C": 213
+      },
+      "no_exact_queries": 0,
+      "multi_exact_queries": 236,
+      "merged_source_query_groups": 0
+    }
+  },
+  "overlap": {
+    "train_validation_normalized_queries": 0,
+    "train_validation_source_groups": 0,
+    "train_sealed_source_groups": 0,
+    "validation_sealed_source_groups": 0,
+    "train_validation_products": 527,
+    "train_validation_normalized_titles": 557
+  },
+  "catalog_normalized_title_duplicate_groups": 478,
+  "catalog_normalized_title_duplicate_documents": 1072,
+  "missing_brand": 4989,
+  "missing_color": 30831,
+  "missing_description": 45390,
+  "output_sha256": {
+    "queries.jsonl": "7b839b48985190d94885f295b2213da2aef70069e9c55fcd82c61a5f86e67215",
+    "corpus.jsonl": "35cb49801b7e5b75b7a1ec67df6ac4201b649eb291dfd9bb87b40409b67548f0"
+  }
+}

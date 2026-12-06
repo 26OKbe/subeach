@@ -1,0 +1,2272 @@
+{
+  "openapi": "3.1.0",
+  "jsonSchemaDialect": "https://spec.openapis.org/oas/3.1/dialect/base",
+  "info": {
+    "title": "subeach 现有业务 API",
+    "version": "2026-12-07",
+    "description": "静态、按现有Java Controller/DTO与只读运行响应核对的契约。不是新增API或Springdoc端点。默认省略null DTO字段；开放实验字段可缺失/null。Java字符串长度按UTF-16，详见扩展注解。模型和实验ID均来自动态目录。"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8088",
+      "description": "本机业务后端"
+    },
+    {
+      "url": "https://faq.43.165.172.6.sslip.io",
+      "description": "公网/api入口；不含公开Actuator/worker访问"
+    }
+  ],
+  "tags": [
+    {
+      "name": "FAQ"
+    },
+    {
+      "name": "商品"
+    },
+    {
+      "name": "实验"
+    },
+    {
+      "name": "健康"
+    }
+  ],
+  "security": [],
+  "paths": {
+    "/api/v1/chat": {
+      "post": {
+        "operationId": "chat",
+        "summary": "发送或继续 FAQ 会话",
+        "tags": [
+          "FAQ"
+        ],
+        "description": "Cookie 绑定会话；没有 Idempotency-Key 或 requestId 去重接口。网络超时/取消不证明服务器没处理，尤其追问选项不可透明重放。409 需重置会话或重新描述问题。handoff 仅人工渠道提示。",
+        "responses": {
+          "200": {
+            "description": "请求处理完成；请同时检查业务 status/action 或逐项状态。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChatResponse"
+                }
+              }
+            },
+            "headers": {
+              "Set-Cookie": {
+                "description": "由浏览器管理的可选 FAQ_SESSION；HttpOnly、SameSite=Lax，云部署 Secure。不是每次调用都重新设置。",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "输入、分页或业务参数无效。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "会话或澄清失效/已消费/模型切换；重新建立交互，不能当作自动重试成功。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "所选动态模型不合法、未登记或商品模型未就绪。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "公网 Nginx API 限流；JSON message；没有承诺 Retry-After 响应头。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "模型/索引协议无效，或公网反向代理无法连接；不伪装降级成功。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "模型不可用、繁忙、读取失败，或网关不可用。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "模型请求或公网网关超时；不保证状态变更未执行。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "其他框架或网关错误。当前 413、405、415、未处理的 500 等不保证统一 JSON。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          }
+        },
+        "security": [
+          {},
+          {
+            "FaqSessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/session": {
+      "delete": {
+        "operationId": "resetSession",
+        "summary": "失效当前 Cookie 会话",
+        "tags": [
+          "FAQ"
+        ],
+        "description": "清除服务端待处理澄清；客户端应清理旧 sessionId/clarificationId。仅失效当前 HttpSession，不接受任意 sessionId 查询参数。",
+        "responses": {
+          "200": {
+            "description": "请求处理完成；请同时检查业务 status/action 或逐项状态。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionReset"
+                }
+              }
+            },
+            "headers": {
+              "Set-Cookie": {
+                "description": "由浏览器管理的可选 FAQ_SESSION；HttpOnly、SameSite=Lax，云部署 Secure。不是每次调用都重新设置。",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "公网 Nginx API 限流；JSON message；没有承诺 Retry-After 响应头。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "模型/索引协议无效，或公网反向代理无法连接；不伪装降级成功。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "模型不可用、繁忙、读取失败，或网关不可用。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "模型请求或公网网关超时；不保证状态变更未执行。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "其他框架或网关错误。当前 413、405、415、未处理的 500 等不保证统一 JSON。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "security": [
+          {},
+          {
+            "FaqSessionCookie": []
+          }
+        ]
+      }
+    },
+    "/api/v1/knowledge": {
+      "get": {
+        "operationId": "listKnowledge",
+        "summary": "读取演示 FAQ 知识库",
+        "tags": [
+          "FAQ"
+        ],
+        "description": "只读，当前没有编辑/导入/发布管理 API。",
+        "responses": {
+          "200": {
+            "description": "请求处理完成；请同时检查业务 status/action 或逐项状态。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KnowledgeResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "公网 Nginx API 限流；JSON message；没有承诺 Retry-After 响应头。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "模型/索引协议无效，或公网反向代理无法连接；不伪装降级成功。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "模型不可用、繁忙、读取失败，或网关不可用。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "模型请求或公网网关超时；不保证状态变更未执行。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "其他框架或网关错误。当前 413、405、415、未处理的 500 等不保证统一 JSON。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/models": {
+      "get": {
+        "operationId": "listFaqModels",
+        "summary": "读取实时 FAQ 模型清单",
+        "tags": [
+          "FAQ"
+        ],
+        "description": "默认 bm25；worker 不可用时可列预期模型 unavailable。只允许当前任务有效模型；不要缓存为固定枚举。",
+        "responses": {
+          "200": {
+            "description": "请求处理完成；请同时检查业务 status/action 或逐项状态。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FaqModelsResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "公网 Nginx API 限流；JSON message；没有承诺 Retry-After 响应头。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "模型/索引协议无效，或公网反向代理无法连接；不伪装降级成功。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "模型不可用、繁忙、读取失败，或网关不可用。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "模型请求或公网网关超时；不保证状态变更未执行。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "其他框架或网关错误。当前 413、405、415、未处理的 500 等不保证统一 JSON。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/compare": {
+      "post": {
+        "operationId": "compareFaqModels",
+        "summary": "同题对照 1–4 个不同 FAQ 模型",
+        "tags": [
+          "FAQ"
+        ],
+        "description": "合法请求即使部分或全部模型失败仍 HTTP 200，每项 status=ok/error；逐项处理/重试。未知或格式不合法的非空 ID 进入单项 error。无业务 HttpSession；compare-* ID 和澄清只供展示。",
+        "responses": {
+          "200": {
+            "description": "请求处理完成；请同时检查业务 status/action 或逐项状态。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompareResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "输入、分页或业务参数无效。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "公网 Nginx API 限流；JSON message；没有承诺 Retry-After 响应头。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "模型/索引协议无效，或公网反向代理无法连接；不伪装降级成功。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "模型不可用、繁忙、读取失败，或网关不可用。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "模型请求或公网网关超时；不保证状态变更未执行。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "其他框架或网关错误。当前 413、405、415、未处理的 500 等不保证统一 JSON。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompareRequest"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/experiments": {
+      "get": {
+        "operationId": "getExperimentCollection",
+        "summary": "读取一个离线实验集合",
+        "tags": [
+          "实验"
+        ],
+        "description": "collection 默认 webfaq-probe，映射配置的 latest.json（1MiB）；缺失/无效返回 HTTP200 not-run/unavailable。其他集合限4MiB，合法但不存在404，读取/格式失败503。只读，不触发训练/计时，不能传文件路径。",
+        "responses": {
+          "200": {
+            "description": "请求处理完成；请同时检查业务 status/action 或逐项状态。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadOnlyReport"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "输入、分页或业务参数无效。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "未找到指定商品或实验集合。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "公网 Nginx API 限流；JSON message；没有承诺 Retry-After 响应头。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "模型/索引协议无效，或公网反向代理无法连接；不伪装降级成功。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "模型不可用、繁忙、读取失败，或网关不可用。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "模型请求或公网网关超时；不保证状态变更未执行。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "其他框架或网关错误。当前 413、405、415、未处理的 500 等不保证统一 JSON。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "collection",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "webfaq-probe",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,63}$",
+              "maxLength": 64
+            },
+            "description": "从 /experiments/catalog 获取；不是固定枚举。"
+          }
+        ]
+      }
+    },
+    "/api/v1/experiments/catalog": {
+      "get": {
+        "operationId": "listExperimentCollections",
+        "summary": "读取可选择的实验集合目录",
+        "tags": [
+          "实验"
+        ],
+        "description": "默认探针总会列出但不保证已运行；其他损坏/未写完文件不列入。默认项 status 可缺失。",
+        "responses": {
+          "200": {
+            "description": "请求处理完成；请同时检查业务 status/action 或逐项状态。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExperimentCatalog"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "公网 Nginx API 限流；JSON message；没有承诺 Retry-After 响应头。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "模型/索引协议无效，或公网反向代理无法连接；不伪装降级成功。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "模型不可用、繁忙、读取失败，或网关不可用。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "模型请求或公网网关超时；不保证状态变更未执行。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "其他框架或网关错误。当前 413、405、415、未处理的 500 等不保证统一 JSON。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/benchmarks/latency": {
+      "get": {
+        "operationId": "getOnlineLatencyReport",
+        "summary": "读取已有本机线上延迟报告",
+        "tags": [
+          "实验"
+        ],
+        "description": "只读1MiB以内的配置文件，不触发测量。缺失/无效为HTTP200 not-run/unavailable；分位数可null，统计边界和机器由benchmark说明，不自动代表云端性能。",
+        "responses": {
+          "200": {
+            "description": "请求处理完成；请同时检查业务 status/action 或逐项状态。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ReadOnlyReport"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "公网 Nginx API 限流；JSON message；没有承诺 Retry-After 响应头。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "模型/索引协议无效，或公网反向代理无法连接；不伪装降级成功。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "模型不可用、繁忙、读取失败，或网关不可用。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "模型请求或公网网关超时；不保证状态变更未执行。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "其他框架或网关错误。当前 413、405、415、未处理的 500 等不保证统一 JSON。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/products": {
+      "get": {
+        "operationId": "searchProducts",
+        "summary": "浏览或检索历史商品资料",
+        "tags": [
+          "商品"
+        ],
+        "description": "q 为空白时浏览目录，不运行神经推理，但 modelId 仍需有效。非空神经查询仅允许 offset=0，最多12条，resultKind=ranked-candidates 的 total 只是返回候选数。BM25/浏览可分页。所有内容来自历史数据，不补实时价格库存政策。",
+        "responses": {
+          "200": {
+            "description": "请求处理完成；请同时检查业务 status/action 或逐项状态。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductSearchResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "输入、分页或业务参数无效。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "所选动态模型不合法、未登记或商品模型未就绪。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "公网 Nginx API 限流；JSON message；没有承诺 Retry-After 响应头。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "模型/索引协议无效，或公网反向代理无法连接；不伪装降级成功。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "模型不可用、繁忙、读取失败，或网关不可用。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "模型请求或公网网关超时；不保证状态变更未执行。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "其他框架或网关错误。当前 413、405、415、未处理的 500 等不保证统一 JSON。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 200,
+              "description": "默认空串；在长度检查后 strip。 Java 长度上限为 200 个 UTF-16 code units；JSON Schema maxLength 按 Unicode 码点，含补充平面字符时仍以 Java 校验为准。",
+              "x-java-max-utf16-units": 200
+            },
+            "description": "可省略或空白以浏览商品。"
+          },
+          {
+            "name": "modelId",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "default": "bm25-product"
+            },
+            "description": "动态商品模型 ID；空 query 参数采用 Spring defaultValue。未列出的 ID 返回422，不自动替换模型。"
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 4988
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "default": 12,
+              "minimum": 1,
+              "maximum": 12
+            }
+          }
+        ]
+      }
+    },
+    "/api/v1/products/models": {
+      "get": {
+        "operationId": "listProductModels",
+        "summary": "读取独立商品模型清单",
+        "tags": [
+          "商品"
+        ],
+        "description": "与FAQ命名空间独立；只采纳stage以product-search-开头的ready神经模型。worker不可用时仅保留bm25-product，不虚构可用模型。",
+        "responses": {
+          "200": {
+            "description": "请求处理完成；请同时检查业务 status/action 或逐项状态。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProductModelsResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "公网 Nginx API 限流；JSON message；没有承诺 Retry-After 响应头。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "模型/索引协议无效，或公网反向代理无法连接；不伪装降级成功。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "模型不可用、繁忙、读取失败，或网关不可用。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "模型请求或公网网关超时；不保证状态变更未执行。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "其他框架或网关错误。当前 413、405、415、未处理的 500 等不保证统一 JSON。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/products/{id}": {
+      "get": {
+        "operationId": "getProduct",
+        "summary": "读取单个历史商品",
+        "tags": [
+          "商品"
+        ],
+        "description": "id 按路径组件编码；例如商品来源中的 us:...。Controller不对路径ID施加DTO正则，未找到返回404。模型排序返回不在目录内的ID则在搜索接口返回502。",
+        "responses": {
+          "200": {
+            "description": "请求处理完成；请同时检查业务 status/action 或逐项状态。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Product"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "未找到指定商品或实验集合。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "公网 Nginx API 限流；JSON message；没有承诺 Retry-After 响应头。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "模型/索引协议无效，或公网反向代理无法连接；不伪装降级成功。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "模型不可用、繁忙、读取失败，或网关不可用。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "504": {
+            "description": "模型请求或公网网关超时；不保证状态变更未执行。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "其他框架或网关错误。当前 413、405、415、未处理的 500 等不保证统一 JSON。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              },
+              "text/html": {
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "直接使用商品列表返回的ID。"
+          }
+        ]
+      }
+    },
+    "/actuator/health": {
+      "get": {
+        "operationId": "getHealth",
+        "summary": "本机 Java Actuator 健康检查",
+        "tags": [
+          "健康"
+        ],
+        "description": "后端自身路由。当前公网Nginx仅转发/api，不能将公网/actuator/health返回的SPA页面当健康JSON；模型就绪另看模型列表。",
+        "servers": [
+          {
+            "url": "http://127.0.0.1:8088",
+            "description": "当前本机后端；实际PORT/BIND_ADDRESS可由部署配置覆盖"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "后端报告健康。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Actuator 报告不健康。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "框架错误。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ChatRequest": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "maxLength": 500,
+            "description": "每次调用均必填，包括提交澄清选项时。 Java 长度上限为 500 个 UTF-16 code units；JSON Schema maxLength 按 Unicode 码点，含补充平面字符时仍以 Java 校验为准。 @NotBlank：不得为 null、空串或 Java 判定的全空白字符串。",
+            "x-java-max-utf16-units": 500,
+            "minLength": 1,
+            "x-java-not-blank": true
+          },
+          "sessionId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 128,
+            "description": "可省略；仅与当前 Cookie 会话 ID 比较，不授予会话身份。非 null 且不匹配返回 409。 Java 长度上限为 128 个 UTF-16 code units；JSON Schema maxLength 按 Unicode 码点，含补充平面字符时仍以 Java 校验为准。",
+            "x-java-max-utf16-units": 128
+          },
+          "clarificationId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 128,
+            "description": "沿用同一会话和同一模型的待处理追问；过期、已消费或模型变化返回 409。 Java 长度上限为 128 个 UTF-16 code units；JSON Schema maxLength 按 Unicode 码点，含补充平面字符时仍以 Java 校验为准。",
+            "x-java-max-utf16-units": 128
+          },
+          "optionId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 64,
+            "description": "使用 options 返回的 ID。没有 clarificationId 时提交非 null optionId 返回 400。 Java 长度上限为 64 个 UTF-16 code units；JSON Schema maxLength 按 Unicode 码点，含补充平面字符时仍以 Java 校验为准。",
+            "x-java-max-utf16-units": 64
+          },
+          "modelId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 64,
+            "description": "省略或 null 默认 bm25；非 null 值需为合法动态 FAQ ID，否则 422；不可用模型为 503。空字符串不是默认值。 Java 长度上限为 64 个 UTF-16 code units；JSON Schema maxLength 按 Unicode 码点，含补充平面字符时仍以 Java 校验为准。",
+            "x-java-max-utf16-units": 64
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "message"
+        ]
+      },
+      "ChatSource": {
+        "type": "object",
+        "properties": {
+          "faqId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "sourceLabel": {
+            "type": "string"
+          },
+          "sourceType": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "faqId",
+          "title",
+          "sourceLabel",
+          "sourceType",
+          "version"
+        ]
+      },
+      "ClarificationOption": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "id",
+          "label"
+        ]
+      },
+      "ChatResponse": {
+        "type": "object",
+        "properties": {
+          "requestId": {
+            "type": "string"
+          },
+          "sessionId": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "answer",
+              "clarify",
+              "refuse",
+              "handoff"
+            ]
+          },
+          "answer": {
+            "type": "string"
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChatSource"
+            }
+          },
+          "modelVersion": {
+            "type": "string"
+          },
+          "knowledgeVersion": {
+            "type": "string"
+          },
+          "latencyMs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "clarificationId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ClarificationOption"
+            }
+          },
+          "stage": {
+            "type": "string",
+            "description": "BM25 为 development-baseline；FAQ 神经阶段加 -bm25-guard-uncalibrated 后缀，不是回答概率。"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "requestId",
+          "sessionId",
+          "action",
+          "answer",
+          "sources",
+          "modelVersion",
+          "knowledgeVersion",
+          "latencyMs",
+          "options",
+          "stage"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "action": {
+                  "const": "clarify"
+                }
+              },
+              "required": [
+                "action"
+              ]
+            },
+            "then": {
+              "required": [
+                "clarificationId"
+              ],
+              "properties": {
+                "clarificationId": {
+                  "type": "string"
+                },
+                "options": {
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      "CompareRequest": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": "string",
+            "maxLength": 500,
+            "description": " Java 长度上限为 500 个 UTF-16 code units；JSON Schema maxLength 按 Unicode 码点，含补充平面字符时仍以 Java 校验为准。 @NotBlank：不得为 null、空串或 Java 判定的全空白字符串。",
+            "x-java-max-utf16-units": 500,
+            "minLength": 1,
+            "x-java-not-blank": true
+          },
+          "modelIds": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 64,
+              "description": "通过 DTO 长度/空白校验后，未知或 ID 格式不合法均作为单项错误返回。 Java 长度上限为 64 个 UTF-16 code units；JSON Schema maxLength 按 Unicode 码点，含补充平面字符时仍以 Java 校验为准。 @NotBlank：不得为 null、空串或 Java 判定的全空白字符串。",
+              "x-java-max-utf16-units": 64,
+              "minLength": 1,
+              "x-java-not-blank": true
+            },
+            "minItems": 1,
+            "maxItems": 4,
+            "uniqueItems": true
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "message",
+          "modelIds"
+        ]
+      },
+      "CompareItem": {
+        "type": "object",
+        "properties": {
+          "modelId": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "error"
+            ]
+          },
+          "response": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ChatResponse"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "modelId",
+          "label",
+          "status"
+        ],
+        "oneOf": [
+          {
+            "properties": {
+              "status": {
+                "const": "ok"
+              },
+              "response": {
+                "$ref": "#/components/schemas/ChatResponse"
+              }
+            },
+            "required": [
+              "response"
+            ]
+          },
+          {
+            "properties": {
+              "status": {
+                "const": "error"
+              },
+              "error": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "error"
+            ]
+          }
+        ]
+      },
+      "CompareResponse": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CompareItem"
+            },
+            "minItems": 1,
+            "maxItems": 4
+          },
+          "knowledgeVersion": {
+            "type": "string"
+          },
+          "notice": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "items",
+          "knowledgeVersion",
+          "notice"
+        ],
+        "description": "HTTP 200 只表示完成对照编排，单项可 status=error。compare-* 会话和 clarificationId 不可用于业务聊天。"
+      },
+      "SessionReset": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "const": "reset"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "status"
+        ]
+      },
+      "FaqEntry": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "intent": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "category": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "question": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "answer": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sourceType": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sourceLabel": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "version": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "aliases": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true,
+        "description": "直接来自只读 FAQ 文件；当前 seed 内容完整，但 DTO 未对每个可配置字段声明非空。"
+      },
+      "KnowledgeResponse": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FaqEntry"
+            }
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "version": {
+            "type": "string"
+          },
+          "sourceType": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "items",
+          "total",
+          "version",
+          "sourceType"
+        ]
+      },
+      "FaqModel": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+            "maxLength": 64,
+            "description": "动态模型 ID；从对应任务的模型列表获取，不固定为训练 run 枚举。"
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ready",
+              "unavailable"
+            ]
+          },
+          "modelVersion": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "stage": {
+            "type": "string"
+          },
+          "calibrated": {
+            "type": "boolean"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "id",
+          "label",
+          "status",
+          "modelVersion",
+          "stage",
+          "calibrated"
+        ]
+      },
+      "FaqModelsResponse": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FaqModel"
+            }
+          },
+          "stage": {
+            "type": "string"
+          },
+          "formalDomainTrainingCompleted": {
+            "type": "boolean",
+            "description": "FAQ 业务训练/决策范围标记，不代表商品实验是否已完成。"
+          },
+          "neuralModelsLoaded": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "notice": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "items",
+          "stage",
+          "formalDomainTrainingCompleted",
+          "neuralModelsLoaded",
+          "notice"
+        ]
+      },
+      "ProductModel": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+            "maxLength": 64,
+            "description": "动态模型 ID；从对应任务的模型列表获取，不固定为训练 run 枚举。"
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ready"
+            ]
+          },
+          "modelVersion": {
+            "type": "string",
+            "maxLength": 160
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "id",
+          "label",
+          "status",
+          "modelVersion"
+        ]
+      },
+      "ProductModelsResponse": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ProductModel"
+            }
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "items"
+        ]
+      },
+      "Product": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9:_-]{1,160}$",
+            "maxLength": 160
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 2000
+          },
+          "brand": {
+            "type": "string",
+            "maxLength": 1000
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 30000
+          },
+          "locale": {
+            "type": "string",
+            "maxLength": 20
+          },
+          "sourceUrl": {
+            "type": "string",
+            "maxLength": 2000,
+            "description": "允许的 HTTPS 来源地址或空字符串；不能假定字段一定是可点击 URL。"
+          },
+          "sourceDataset": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "datasetRevision": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200
+          },
+          "snapshotNote": {
+            "type": "string",
+            "maxLength": 2000
+          },
+          "attributes": {
+            "type": "object",
+            "maxProperties": 20,
+            "propertyNames": {
+              "maxLength": 100
+            },
+            "additionalProperties": {
+              "type": "string",
+              "maxLength": 4000
+            }
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "id",
+          "title",
+          "brand",
+          "description",
+          "locale",
+          "sourceUrl",
+          "sourceDataset",
+          "datasetRevision",
+          "snapshotNote",
+          "attributes"
+        ],
+        "description": "历史原文事实；缺失可选文本输出空字符串，不补价格/库存/售后。retrievalText 仅用于内部索引，不在这个 DTO 返回。"
+      },
+      "ProductSearchResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ready",
+              "not-loaded"
+            ]
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Product"
+            },
+            "maxItems": 12
+          },
+          "total": {
+            "type": "integer",
+            "minimum": 0,
+            "description": "关键词/浏览时为匹配总量；ranked-candidates 时仅为本次返回的候选条数，不是全库语义命中数。"
+          },
+          "catalogTotal": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 5000
+          },
+          "offset": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 4988
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 12
+          },
+          "searchMethod": {
+            "type": "string"
+          },
+          "modelId": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$",
+            "maxLength": 64,
+            "description": "动态模型 ID；从对应任务的模型列表获取，不固定为训练 run 枚举。"
+          },
+          "modelVersion": {
+            "type": "string"
+          },
+          "resultKind": {
+            "type": "string",
+            "enum": [
+              "matches",
+              "ranked-candidates"
+            ]
+          },
+          "notice": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "status",
+          "items",
+          "total",
+          "catalogTotal",
+          "offset",
+          "limit",
+          "searchMethod",
+          "modelId",
+          "modelVersion",
+          "resultKind",
+          "notice"
+        ]
+      },
+      "ExperimentCatalogItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+          },
+          "label": {
+            "type": "string"
+          },
+          "stage": {
+            "type": "string"
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "默认 webfaq-probe 目录项不提供 status。"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "id",
+          "label",
+          "stage"
+        ]
+      },
+      "ExperimentCatalog": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExperimentCatalogItem"
+            }
+          },
+          "defaultId": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "items",
+          "defaultId"
+        ]
+      },
+      "ExperimentRun": {
+        "type": "object",
+        "properties": {
+          "modelId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "label": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "role": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "device": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "modelVersion": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "selectedCheckpointKind": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "recallAt1": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "recallAt5": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "mrrAt10": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "ndcgAt10": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "exactHitAt1": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "meanQueryLatencyMs": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "trainingSeconds": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "peakGpuAllocatedMiB": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "meanMs": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "p50Ms": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "p95Ms": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "minMs": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "maxMs": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "parameters": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "selectedEpoch": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "seed": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "measuredCount": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "successfulCount": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "errorCount": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "testEvaluated": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true,
+        "description": "开放的原始实验行；所有指标均可缺失/null，未知字段原样保留。不得把 null 显示为 0 或把原始相似度叫准确率。"
+      },
+      "ReadOnlyReport": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "stage": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "dataset": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "benchmark": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "runs": {
+            "type": "array",
+            "items": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/ExperimentRun"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "notice": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "message": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rawSamplesCsv": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "rawSamplesSha256": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "status",
+          "runs"
+        ],
+        "description": "只读文件透传，兼容尚未运行/进行中/空结果；不要求每次都有 dataset、benchmark、stage 或指标。collection 成功文件本身要求 dataset 对象，初始报告与延迟缺失状态不要求。"
+      },
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "message": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "requestId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "timestamp": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "additionalProperties": true,
+        "description": "Java 显式异常通常有 message+requestId；Nginx 429/502/503/504 仅有 message；Spring 框架错误可能为 status/error/path 等。requestId 非必填。"
+      },
+      "HealthResponse": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string"
+          },
+          "components": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "additionalProperties": true
+          },
+          "groups": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": true,
+        "required": [
+          "status"
+        ],
+        "description": "Actuator 存活/健康检查；UP 不证明两个模型均已加载，应另读模型清单。"
+      }
+    },
+    "securitySchemes": {
+      "FaqSessionCookie": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "FAQ_SESSION",
+        "description": "可选、服务器绑定的会话Cookie，不是登录或权限凭据。浏览器同源请求发送；不得以body sessionId代替。"
+      }
+    }
+  },
+  "x-source-files": [
+    "backend/src/main/java/edu/course/faq/api/ApiController.java",
+    "backend/src/main/java/edu/course/faq/product/ProductController.java",
+    "backend/src/main/java/edu/course/faq/chat/ChatRequest.java",
+    "backend/src/main/java/edu/course/faq/chat/CompareRequest.java",
+    "backend/src/main/java/edu/course/faq/api/ExperimentCollections.java",
+    "backend/src/main/java/edu/course/faq/api/ExperimentService.java",
+    "backend/src/main/resources/application.yml",
+    "deploy/cloud/nginx.conf"
+  ]
+}

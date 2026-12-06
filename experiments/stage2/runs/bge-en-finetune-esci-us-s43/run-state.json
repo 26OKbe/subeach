@@ -1,0 +1,12 @@
+{
+  "run_id": "bge-en-finetune-esci-us-s43",
+  "attempt": 1,
+  "started_at": "2026-12-06T20:17:55.669648+00:00",
+  "resumed_from": null,
+  "phase": "development-complete",
+  "status": "completed",
+  "updated_at": "2026-12-06T20:29:17.310161+00:00",
+  "pid": 48116,
+  "epoch": 2,
+  "last_completed_epoch": 2
+}

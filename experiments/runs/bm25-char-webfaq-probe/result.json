@@ -1,0 +1,25 @@
+{
+  "run_id": "bm25-char-webfaq-probe",
+  "status": "completed-probe",
+  "scope": "Public general-FAQ validation probe; character unigram+bigram BM25 reference, not identical to Java Lucene",
+  "training_mode": "no-neural-training",
+  "validation_examples": 128,
+  "corpus_documents": 3000,
+  "selected_validation": {
+    "recall@1": 0.8359375,
+    "recall@5": 0.9453125,
+    "recall@10": 0.9453125,
+    "mrr@10": 0.8764322916666667,
+    "ndcg@10": 0.8935085653978438
+  },
+  "elapsed_seconds": 0.6181052999891108,
+  "test_evaluated": false,
+  "data_sha256": {
+    "queries.jsonl": "be332f4dc652516942dff6521178bdfb593c5146ce3ed506af3dace21bccee4c",
+    "corpus.jsonl": "1c2741e805e2aab00b8cadffb8bc708cf89b424037ce6bed1aeaf367a7a14452"
+  },
+  "hyperparameters": {
+    "k1": 1.2,
+    "b": 0.75
+  }
+}

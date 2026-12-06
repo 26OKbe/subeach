@@ -1,0 +1,7 @@
+{"time": "2026-12-06T21:04:46.198685+00:00", "status": "started", "run_id": "bge-en-random-neg-esci-us-s44", "attempt": 1, "started_at": "2026-12-06T21:04:46.196022+00:00", "resumed_from": null, "phase": "initialization"}
+{"time": "2026-12-06T21:04:46.205773+00:00", "status": "running", "phase": "preparing-data"}
+{"time": "2026-12-06T21:06:00.432906+00:00", "status": "running", "phase": "training", "epoch": 1, "last_completed_epoch": 0}
+{"time": "2026-12-06T21:10:34.935766+00:00", "status": "running", "phase": "epoch-committed", "last_completed_epoch": 1}
+{"time": "2026-12-06T21:10:34.942625+00:00", "status": "running", "phase": "training", "epoch": 2, "last_completed_epoch": 1}
+{"time": "2026-12-06T21:15:11.272981+00:00", "status": "running", "phase": "epoch-committed", "last_completed_epoch": 2}
+{"time": "2026-12-06T21:15:27.678058+00:00", "status": "completed", "phase": "development-complete", "last_completed_epoch": 2}

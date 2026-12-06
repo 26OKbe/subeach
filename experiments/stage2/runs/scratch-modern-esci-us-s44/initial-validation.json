@@ -1,0 +1,12 @@
+{
+  "ndcg@10": 0.5902482050069362,
+  "ndcg_full": 0.7509449155074736,
+  "exact_hit@1": 0.421875,
+  "exact_recall@1": 0.06370512491224013,
+  "exact_recall@5": 0.31333525182672833,
+  "exact_mrr@10": 0.6062127976190477,
+  "query_count": 256,
+  "eligible_exact_queries": 256,
+  "without_exact_queries": 0,
+  "evaluation_seconds": 12.982792099996004
+}

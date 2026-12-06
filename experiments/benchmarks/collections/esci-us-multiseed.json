@@ -1,0 +1,875 @@
+{
+  "id": "esci-us-multiseed",
+  "status": "development-complete",
+  "stage": "product-search-development",
+  "updatedAt": "2026-12-06T21:27:47.961863+00:00",
+  "dataset": {
+    "name": "Amazon ESCI US 三种子对照",
+    "split": "development",
+    "queryCount": 256,
+    "corpusCount": 93886,
+    "trainCount": 4096,
+    "hash": {
+      "queries.jsonl": "7b839b48985190d94885f295b2213da2aef70069e9c55fcd82c61a5f86e67215",
+      "corpus.jsonl": "35cb49801b7e5b75b7a1ec67df6ac4201b649eb291dfd9bb87b40409b67548f0"
+    }
+  },
+  "runs": [
+    {
+      "modelId": "bm25-word-esci-us-s42",
+      "label": "BM25 · English word",
+      "seed": 42,
+      "method": "bm25-word",
+      "recallAt1": 0.09732752293767666,
+      "recallAt5": 0.41010701723426635,
+      "mrrAt10": 0.7083782862103175,
+      "ndcgAt10": 0.6865404248431444,
+      "exactHitAt1": 0.55859375,
+      "ndcgFull": 0.8103373193371685,
+      "eligibleExactQueries": 256,
+      "withoutExactQueries": 0,
+      "parameters": null,
+      "meanQueryLatencyMs": null,
+      "device": "cpu",
+      "trainingSeconds": null,
+      "peakGpuAllocatedMiB": null,
+      "selectedEpoch": 0,
+      "selectedCheckpointKind": "statistical-reference",
+      "initialValidation": null,
+      "lastTrainedValidation": null,
+      "role": "main",
+      "testEvaluated": false,
+      "resultSha256": "2ef05708d0ad990557dd68349ec36f85cd6f4ff992ba8e23d5f66ebd627550c7",
+      "developmentResultSha256": "2ef05708d0ad990557dd68349ec36f85cd6f4ff992ba8e23d5f66ebd627550c7"
+    },
+    {
+      "modelId": "bge-en-frozen-esci-us-s42",
+      "label": "BGE-small-en · frozen",
+      "seed": 42,
+      "method": "bge-en-frozen",
+      "recallAt1": 0.11168404036375565,
+      "recallAt5": 0.43038027715082394,
+      "mrrAt10": 0.7555850074404762,
+      "ndcgAt10": 0.7165184981538981,
+      "exactHitAt1": 0.62109375,
+      "ndcgFull": 0.8312029181769063,
+      "eligibleExactQueries": 256,
+      "withoutExactQueries": 0,
+      "parameters": 33360000,
+      "meanQueryLatencyMs": null,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "trainingSeconds": null,
+      "peakGpuAllocatedMiB": 286.5244140625,
+      "selectedEpoch": 0,
+      "selectedCheckpointKind": "pretrained-frozen",
+      "initialValidation": {
+        "ndcg@10": 0.7165184981538981,
+        "ndcg_full": 0.8312029181769063,
+        "exact_hit@1": 0.62109375,
+        "exact_recall@1": 0.11168404036375565,
+        "exact_recall@5": 0.43038027715082394,
+        "exact_mrr@10": 0.7555850074404762,
+        "query_count": 256,
+        "eligible_exact_queries": 256,
+        "without_exact_queries": 0,
+        "evaluation_seconds": 16.95753909999621
+      },
+      "lastTrainedValidation": null,
+      "role": "main",
+      "testEvaluated": false,
+      "resultSha256": "e8f877042908bb72f7c2323410fa496cb56b1af049c317d573bf4b3afd5e9df7",
+      "developmentResultSha256": "e8f877042908bb72f7c2323410fa496cb56b1af049c317d573bf4b3afd5e9df7"
+    },
+    {
+      "modelId": "bge-en-finetune-esci-us-s42",
+      "label": "BGE-small-en · judged-hard adaptation · seed42",
+      "seed": 42,
+      "method": "bge-en-finetune",
+      "recallAt1": 0.12867252576231739,
+      "recallAt5": 0.4440898773242772,
+      "mrrAt10": 0.8103996155753969,
+      "ndcgAt10": 0.7385337061559032,
+      "exactHitAt1": 0.72265625,
+      "ndcgFull": 0.8487501965566295,
+      "eligibleExactQueries": 256,
+      "withoutExactQueries": 0,
+      "parameters": 33360000,
+      "meanQueryLatencyMs": null,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "trainingSeconds": 619.4352156999958,
+      "peakGpuAllocatedMiB": 2339.330078125,
+      "selectedEpoch": 2,
+      "selectedCheckpointKind": "trained",
+      "initialValidation": {
+        "ndcg@10": 0.7165184981538981,
+        "ndcg_full": 0.8312029181769063,
+        "exact_hit@1": 0.62109375,
+        "exact_recall@1": 0.11168404036375565,
+        "exact_recall@5": 0.43038027715082394,
+        "exact_mrr@10": 0.7555850074404762,
+        "query_count": 256,
+        "eligible_exact_queries": 256,
+        "without_exact_queries": 0,
+        "evaluation_seconds": 17.70332009998674
+      },
+      "lastTrainedValidation": {
+        "ndcg@10": 0.7385337061559032,
+        "ndcg_full": 0.8487501965566295,
+        "exact_hit@1": 0.72265625,
+        "exact_recall@1": 0.12867252576231739,
+        "exact_recall@5": 0.4440898773242772,
+        "exact_mrr@10": 0.8103996155753969,
+        "query_count": 256,
+        "eligible_exact_queries": 256,
+        "without_exact_queries": 0,
+        "evaluation_seconds": 17.129475900001125
+      },
+      "role": "main",
+      "testEvaluated": false,
+      "resultSha256": "7a4b3956c5f91585db6b5f776652adc62bef664c934944c11ee749f6fd79c709",
+      "developmentResultSha256": "7a4b3956c5f91585db6b5f776652adc62bef664c934944c11ee749f6fd79c709"
+    },
+    {
+      "modelId": "bge-en-finetune-esci-us-s43",
+      "label": "BGE-small-en · judged-hard adaptation · seed 43",
+      "seed": 43,
+      "method": "bge-en-finetune",
+      "recallAt1": 0.13614573129963137,
+      "recallAt5": 0.43805846983830554,
+      "mrrAt10": 0.8033172123015873,
+      "ndcgAt10": 0.7406729372208537,
+      "exactHitAt1": 0.7109375,
+      "ndcgFull": 0.8478191469229085,
+      "eligibleExactQueries": 256,
+      "withoutExactQueries": 0,
+      "parameters": 33360000,
+      "meanQueryLatencyMs": null,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "trainingSeconds": 554.6234948000056,
+      "peakGpuAllocatedMiB": 2338.830078125,
+      "selectedEpoch": 1,
+      "selectedCheckpointKind": "trained",
+      "initialValidation": {
+        "ndcg@10": 0.7165184981538981,
+        "ndcg_full": 0.8312029181769063,
+        "exact_hit@1": 0.62109375,
+        "exact_recall@1": 0.11168404036375565,
+        "exact_recall@5": 0.43038027715082394,
+        "exact_mrr@10": 0.7555850074404762,
+        "query_count": 256,
+        "eligible_exact_queries": 256,
+        "without_exact_queries": 0,
+        "evaluation_seconds": 15.503284500009613
+      },
+      "lastTrainedValidation": {
+        "ndcg@10": 0.7373799616838801,
+        "ndcg_full": 0.8486642508682346,
+        "exact_hit@1": 0.734375,
+        "exact_recall@1": 0.13607016284745446,
+        "exact_recall@5": 0.4439770180665917,
+        "exact_mrr@10": 0.818492683531746,
+        "query_count": 256,
+        "eligible_exact_queries": 256,
+        "without_exact_queries": 0,
+        "evaluation_seconds": 15.440316599997459
+      },
+      "role": "main",
+      "testEvaluated": false,
+      "resultSha256": "7930056aef24eee7322139e5ec62ab3bb18a2c5d30cf650d64e89d924a6c758e",
+      "developmentResultSha256": "7930056aef24eee7322139e5ec62ab3bb18a2c5d30cf650d64e89d924a6c758e"
+    },
+    {
+      "modelId": "bge-en-finetune-esci-us-s44",
+      "label": "BGE-small-en · judged-hard adaptation · seed 44",
+      "seed": 44,
+      "method": "bge-en-finetune",
+      "recallAt1": 0.13378644396217307,
+      "recallAt5": 0.44023346846557054,
+      "mrrAt10": 0.8111529637896825,
+      "ndcgAt10": 0.7394583416768101,
+      "exactHitAt1": 0.71875,
+      "ndcgFull": 0.8505224312480949,
+      "eligibleExactQueries": 256,
+      "withoutExactQueries": 0,
+      "parameters": 33360000,
+      "meanQueryLatencyMs": null,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "trainingSeconds": 518.4701690000074,
+      "peakGpuAllocatedMiB": 2339.330078125,
+      "selectedEpoch": 2,
+      "selectedCheckpointKind": "trained",
+      "initialValidation": {
+        "ndcg@10": 0.7165184981538981,
+        "ndcg_full": 0.8312029181769063,
+        "exact_hit@1": 0.62109375,
+        "exact_recall@1": 0.11168404036375565,
+        "exact_recall@5": 0.43038027715082394,
+        "exact_mrr@10": 0.7555850074404762,
+        "query_count": 256,
+        "eligible_exact_queries": 256,
+        "without_exact_queries": 0,
+        "evaluation_seconds": 15.266615100001218
+      },
+      "lastTrainedValidation": {
+        "ndcg@10": 0.7394583416768101,
+        "ndcg_full": 0.8505224312480949,
+        "exact_hit@1": 0.71875,
+        "exact_recall@1": 0.13378644396217307,
+        "exact_recall@5": 0.44023346846557054,
+        "exact_mrr@10": 0.8111529637896825,
+        "query_count": 256,
+        "eligible_exact_queries": 256,
+        "without_exact_queries": 0,
+        "evaluation_seconds": 14.795101499999873
+      },
+      "role": "main",
+      "testEvaluated": false,
+      "resultSha256": "5816b0ca7d76f9effffda761010e845b97185c55e47072c87905a6c4c35d74d0",
+      "developmentResultSha256": "5816b0ca7d76f9effffda761010e845b97185c55e47072c87905a6c4c35d74d0"
+    },
+    {
+      "modelId": "bge-en-random-neg-esci-us-s42",
+      "label": "BGE-small-en · judged-random ablation · seed42",
+      "seed": 42,
+      "method": "bge-en-random-neg",
+      "recallAt1": 0.14017932791135299,
+      "recallAt5": 0.45208215250919215,
+      "mrrAt10": 0.8074048239087301,
+      "ndcgAt10": 0.7442852536067847,
+      "exactHitAt1": 0.72265625,
+      "ndcgFull": 0.8517867224203947,
+      "eligibleExactQueries": 256,
+      "withoutExactQueries": 0,
+      "parameters": 33360000,
+      "meanQueryLatencyMs": null,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "trainingSeconds": 596.7763582000043,
+      "peakGpuAllocatedMiB": 2339.330078125,
+      "selectedEpoch": 1,
+      "selectedCheckpointKind": "trained",
+      "initialValidation": {
+        "ndcg@10": 0.7165184981538981,
+        "ndcg_full": 0.8312029181769063,
+        "exact_hit@1": 0.62109375,
+        "exact_recall@1": 0.11168404036375565,
+        "exact_recall@5": 0.43038027715082394,
+        "exact_mrr@10": 0.7555850074404762,
+        "query_count": 256,
+        "eligible_exact_queries": 256,
+        "without_exact_queries": 0,
+        "evaluation_seconds": 15.716544699971564
+      },
+      "lastTrainedValidation": {
+        "ndcg@10": 0.7425619480568884,
+        "ndcg_full": 0.8517356525459895,
+        "exact_hit@1": 0.71484375,
+        "exact_recall@1": 0.13893041406478288,
+        "exact_recall@5": 0.4486208214465241,
+        "exact_mrr@10": 0.8051339285714285,
+        "query_count": 256,
+        "eligible_exact_queries": 256,
+        "without_exact_queries": 0,
+        "evaluation_seconds": 15.97288529999787
+      },
+      "role": "ablation",
+      "testEvaluated": false,
+      "resultSha256": "c1bd6ecb016f67f3a26ab052f3e134b67f4ea65ccdfbcae3fddf5de2d597caeb",
+      "developmentResultSha256": "c1bd6ecb016f67f3a26ab052f3e134b67f4ea65ccdfbcae3fddf5de2d597caeb"
+    },
+    {
+      "modelId": "bge-en-random-neg-esci-us-s43",
+      "label": "BGE-small-en · judged-random ablation · seed 43",
+      "seed": 43,
+      "method": "bge-en-random-neg",
+      "recallAt1": 0.13733798140042927,
+      "recallAt5": 0.4532687950044284,
+      "mrrAt10": 0.8076001364087302,
+      "ndcgAt10": 0.7463864343977727,
+      "exactHitAt1": 0.71875,
+      "ndcgFull": 0.853504788888568,
+      "eligibleExactQueries": 256,
+      "withoutExactQueries": 0,
+      "parameters": 33360000,
+      "meanQueryLatencyMs": null,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "trainingSeconds": 569.1558588000189,
+      "peakGpuAllocatedMiB": 2338.830078125,
+      "selectedEpoch": 1,
+      "selectedCheckpointKind": "trained",
+      "initialValidation": {
+        "ndcg@10": 0.7165184981538981,
+        "ndcg_full": 0.8312029181769063,
+        "exact_hit@1": 0.62109375,
+        "exact_recall@1": 0.11168404036375565,
+        "exact_recall@5": 0.43038027715082394,
+        "exact_mrr@10": 0.7555850074404762,
+        "query_count": 256,
+        "eligible_exact_queries": 256,
+        "without_exact_queries": 0,
+        "evaluation_seconds": 15.618853299994953
+      },
+      "lastTrainedValidation": {
+        "ndcg@10": 0.735296769181014,
+        "ndcg_full": 0.847421766594039,
+        "exact_hit@1": 0.71484375,
+        "exact_recall@1": 0.13914672336312345,
+        "exact_recall@5": 0.43661361637849694,
+        "exact_mrr@10": 0.8029699900793651,
+        "query_count": 256,
+        "eligible_exact_queries": 256,
+        "without_exact_queries": 0,
+        "evaluation_seconds": 15.44784740000614
+      },
+      "role": "ablation",
+      "testEvaluated": false,
+      "resultSha256": "18c680cd83464c4b4baa7dbb13ae2b38dc6570de1c7b2aa25da49144f5479599",
+      "developmentResultSha256": "18c680cd83464c4b4baa7dbb13ae2b38dc6570de1c7b2aa25da49144f5479599"
+    },
+    {
+      "modelId": "bge-en-random-neg-esci-us-s44",
+      "label": "BGE-small-en · judged-random ablation · seed 44",
+      "seed": 44,
+      "method": "bge-en-random-neg",
+      "recallAt1": 0.1355600392904559,
+      "recallAt5": 0.44644058436164546,
+      "mrrAt10": 0.810994853670635,
+      "ndcgAt10": 0.7425344349024099,
+      "exactHitAt1": 0.73046875,
+      "ndcgFull": 0.850797593087106,
+      "eligibleExactQueries": 256,
+      "withoutExactQueries": 0,
+      "parameters": 33360000,
+      "meanQueryLatencyMs": null,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "trainingSeconds": 515.428161000018,
+      "peakGpuAllocatedMiB": 2339.330078125,
+      "selectedEpoch": 1,
+      "selectedCheckpointKind": "trained",
+      "initialValidation": {
+        "ndcg@10": 0.7165184981538981,
+        "ndcg_full": 0.8312029181769063,
+        "exact_hit@1": 0.62109375,
+        "exact_recall@1": 0.11168404036375565,
+        "exact_recall@5": 0.43038027715082394,
+        "exact_mrr@10": 0.7555850074404762,
+        "query_count": 256,
+        "eligible_exact_queries": 256,
+        "without_exact_queries": 0,
+        "evaluation_seconds": 14.914063600008376
+      },
+      "lastTrainedValidation": {
+        "ndcg@10": 0.7344506828276731,
+        "ndcg_full": 0.8460886540110111,
+        "exact_hit@1": 0.703125,
+        "exact_recall@1": 0.13510700223355857,
+        "exact_recall@5": 0.4342789607255133,
+        "exact_mrr@10": 0.7944118923611111,
+        "query_count": 256,
+        "eligible_exact_queries": 256,
+        "without_exact_queries": 0,
+        "evaluation_seconds": 14.991590299992822
+      },
+      "role": "ablation",
+      "testEvaluated": false,
+      "resultSha256": "d92eb62f7e33cd73a453bcee6d39e609005e791695fe094ba37b23b52af1e9d8",
+      "developmentResultSha256": "d92eb62f7e33cd73a453bcee6d39e609005e791695fe094ba37b23b52af1e9d8"
+    },
+    {
+      "modelId": "scratch-modern-esci-us-s42",
+      "label": "Random Llama-style · product retrieval · seed42",
+      "seed": 42,
+      "method": "scratch-modern",
+      "recallAt1": 0.06624565638737342,
+      "recallAt5": 0.3099119452959183,
+      "mrrAt10": 0.6207930307539683,
+      "ndcgAt10": 0.5894502153377412,
+      "exactHitAt1": 0.453125,
+      "ndcgFull": 0.7537318779288136,
+      "eligibleExactQueries": 256,
+      "withoutExactQueries": 0,
+      "parameters": 21010944,
+      "meanQueryLatencyMs": null,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "trainingSeconds": 709.7469953999826,
+      "peakGpuAllocatedMiB": 1954.29931640625,
+      "selectedEpoch": 3,
+      "selectedCheckpointKind": "trained",
+      "initialValidation": {
+        "ndcg@10": 0.581807629430533,
+        "ndcg_full": 0.7468190275171135,
+        "exact_hit@1": 0.42578125,
+        "exact_recall@1": 0.06380462801673747,
+        "exact_recall@5": 0.3107728321778611,
+        "exact_mrr@10": 0.5971462673611111,
+        "query_count": 256,
+        "eligible_exact_queries": 256,
+        "without_exact_queries": 0,
+        "evaluation_seconds": 13.897140900007798
+      },
+      "lastTrainedValidation": {
+        "ndcg@10": 0.5894502153377412,
+        "ndcg_full": 0.7537318779288136,
+        "exact_hit@1": 0.453125,
+        "exact_recall@1": 0.06624565638737342,
+        "exact_recall@5": 0.3099119452959183,
+        "exact_mrr@10": 0.6207930307539683,
+        "query_count": 256,
+        "eligible_exact_queries": 256,
+        "without_exact_queries": 0,
+        "evaluation_seconds": 14.075820400001248
+      },
+      "role": "main",
+      "testEvaluated": false,
+      "resultSha256": "7646adfb708b20d5d2757566e7969c3d79fa4fdee3034a337869a468b409dc39",
+      "developmentResultSha256": "7646adfb708b20d5d2757566e7969c3d79fa4fdee3034a337869a468b409dc39"
+    },
+    {
+      "modelId": "scratch-modern-esci-us-s43",
+      "label": "Random Llama-style · product retrieval · seed 43 · 验证回退初始化",
+      "seed": 43,
+      "method": "scratch-modern",
+      "recallAt1": 0.06949632470682571,
+      "recallAt5": 0.3175334704157,
+      "mrrAt10": 0.6496372767857143,
+      "ndcgAt10": 0.601746367503459,
+      "exactHitAt1": 0.5,
+      "ndcgFull": 0.7605364859080007,
+      "eligibleExactQueries": 256,
+      "withoutExactQueries": 0,
+      "parameters": 21010944,
+      "meanQueryLatencyMs": null,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "trainingSeconds": 615.5802791000169,
+      "peakGpuAllocatedMiB": 1953.33056640625,
+      "selectedEpoch": 0,
+      "selectedCheckpointKind": "random-initialization",
+      "initialValidation": {
+        "ndcg@10": 0.601746367503459,
+        "ndcg_full": 0.7605364859080007,
+        "exact_hit@1": 0.5,
+        "exact_recall@1": 0.06949632470682571,
+        "exact_recall@5": 0.3175334704157,
+        "exact_mrr@10": 0.6496372767857143,
+        "query_count": 256,
+        "eligible_exact_queries": 256,
+        "without_exact_queries": 0,
+        "evaluation_seconds": 15.198984100017697
+      },
+      "lastTrainedValidation": {
+        "ndcg@10": 0.5973980198718124,
+        "ndcg_full": 0.7571217724145021,
+        "exact_hit@1": 0.4765625,
+        "exact_recall@1": 0.06802079550112274,
+        "exact_recall@5": 0.30399601208226995,
+        "exact_mrr@10": 0.6251131572420635,
+        "query_count": 256,
+        "eligible_exact_queries": 256,
+        "without_exact_queries": 0,
+        "evaluation_seconds": 12.167022000008728
+      },
+      "role": "main",
+      "testEvaluated": false,
+      "resultSha256": "8dd034c2ed948779a44b2122d68bb7fb384a55d7a291d4c8c586f980ea1194fe",
+      "developmentResultSha256": "8dd034c2ed948779a44b2122d68bb7fb384a55d7a291d4c8c586f980ea1194fe"
+    },
+    {
+      "modelId": "scratch-modern-esci-us-s44",
+      "label": "Random Llama-style · product retrieval · seed 44",
+      "seed": 44,
+      "method": "scratch-modern",
+      "recallAt1": 0.05813341717961187,
+      "recallAt5": 0.316158864651298,
+      "mrrAt10": 0.6086061507936508,
+      "ndcgAt10": 0.5920867739304365,
+      "exactHitAt1": 0.4296875,
+      "ndcgFull": 0.7536137755263649,
+      "eligibleExactQueries": 256,
+      "withoutExactQueries": 0,
+      "parameters": 21010944,
+      "meanQueryLatencyMs": null,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "trainingSeconds": 595.9418384000019,
+      "peakGpuAllocatedMiB": 1958.92431640625,
+      "selectedEpoch": 1,
+      "selectedCheckpointKind": "trained",
+      "initialValidation": {
+        "ndcg@10": 0.5902482050069362,
+        "ndcg_full": 0.7509449155074736,
+        "exact_hit@1": 0.421875,
+        "exact_recall@1": 0.06370512491224013,
+        "exact_recall@5": 0.31333525182672833,
+        "exact_mrr@10": 0.6062127976190477,
+        "query_count": 256,
+        "eligible_exact_queries": 256,
+        "without_exact_queries": 0,
+        "evaluation_seconds": 12.982792099996004
+      },
+      "lastTrainedValidation": {
+        "ndcg@10": 0.5887863580723675,
+        "ndcg_full": 0.7527465030996707,
+        "exact_hit@1": 0.41015625,
+        "exact_recall@1": 0.06303570104168907,
+        "exact_recall@5": 0.3177686495582201,
+        "exact_mrr@10": 0.5943204365079365,
+        "query_count": 256,
+        "eligible_exact_queries": 256,
+        "without_exact_queries": 0,
+        "evaluation_seconds": 12.07662629999686
+      },
+      "role": "main",
+      "testEvaluated": false,
+      "resultSha256": "3d60a6af9cf86ce52e752d3dacd26f081ffcc4ca02b4f6915821186d3bdfe6af",
+      "developmentResultSha256": "3d60a6af9cf86ce52e752d3dacd26f081ffcc4ca02b4f6915821186d3bdfe6af"
+    }
+  ],
+  "candidateProtocol": "per-query-judged",
+  "officialTestUsed": false,
+  "metricDefinitions": {
+    "primary": "ndcgAt10",
+    "ndcgGain": "E=1,S=.1,C=.01,I=0; linear DCG",
+    "exactHitAt1": "top1 label E among queries with E; distinct from Exact Recall@1"
+  },
+  "notice": "按query完整已标注候选重排；11路固定计划，未完成时只列已完成run，不将单seed冒充三seed均值/SD；不是客服回答正确率。",
+  "planSha256": "f6b989c6f7789f24c845b61519dca8e65053e2c5fa340f20ea436cd3e5abd1d7",
+  "scope": "Development-selected checkpoints; no test evaluation or test data read by this aggregator",
+  "plan_status": "final",
+  "methodSummary": [
+    {
+      "method": "bm25-word",
+      "declared_seeds": [
+        42
+      ],
+      "per_seed": [
+        {
+          "seed": 42,
+          "run_id": "bm25-word-esci-us-s42",
+          "metrics": {
+            "ndcg@10": 0.6865404248431444,
+            "exact_hit@1": 0.55859375,
+            "exact_mrr@10": 0.7083782862103175
+          },
+          "result": "artifacts/bm25-word-esci-us-s42/result.json"
+        }
+      ],
+      "summary": {
+        "ndcg@10": {
+          "observed": 1,
+          "expected": 1,
+          "complete": true,
+          "mean": 0.6865404248431444,
+          "sample_sd_ddof1": null
+        },
+        "exact_hit@1": {
+          "observed": 1,
+          "expected": 1,
+          "complete": true,
+          "mean": 0.55859375,
+          "sample_sd_ddof1": null
+        },
+        "exact_mrr@10": {
+          "observed": 1,
+          "expected": 1,
+          "complete": true,
+          "mean": 0.7083782862103175,
+          "sample_sd_ddof1": null
+        }
+      }
+    },
+    {
+      "method": "bge-en-frozen",
+      "declared_seeds": [
+        42
+      ],
+      "per_seed": [
+        {
+          "seed": 42,
+          "run_id": "bge-en-frozen-esci-us-s42",
+          "metrics": {
+            "ndcg@10": 0.7165184981538981,
+            "exact_hit@1": 0.62109375,
+            "exact_mrr@10": 0.7555850074404762
+          },
+          "result": "artifacts/bge-en-frozen-esci-us-s42/result.json"
+        }
+      ],
+      "summary": {
+        "ndcg@10": {
+          "observed": 1,
+          "expected": 1,
+          "complete": true,
+          "mean": 0.7165184981538981,
+          "sample_sd_ddof1": null
+        },
+        "exact_hit@1": {
+          "observed": 1,
+          "expected": 1,
+          "complete": true,
+          "mean": 0.62109375,
+          "sample_sd_ddof1": null
+        },
+        "exact_mrr@10": {
+          "observed": 1,
+          "expected": 1,
+          "complete": true,
+          "mean": 0.7555850074404762,
+          "sample_sd_ddof1": null
+        }
+      }
+    },
+    {
+      "method": "bge-en-finetune",
+      "declared_seeds": [
+        42,
+        43,
+        44
+      ],
+      "per_seed": [
+        {
+          "seed": 42,
+          "run_id": "bge-en-finetune-esci-us-s42",
+          "metrics": {
+            "ndcg@10": 0.7385337061559032,
+            "exact_hit@1": 0.72265625,
+            "exact_mrr@10": 0.8103996155753969
+          },
+          "result": "artifacts/bge-en-finetune-esci-us-s42/result.json"
+        },
+        {
+          "seed": 43,
+          "run_id": "bge-en-finetune-esci-us-s43",
+          "metrics": {
+            "ndcg@10": 0.7406729372208537,
+            "exact_hit@1": 0.7109375,
+            "exact_mrr@10": 0.8033172123015873
+          },
+          "result": "artifacts/bge-en-finetune-esci-us-s43/result.json"
+        },
+        {
+          "seed": 44,
+          "run_id": "bge-en-finetune-esci-us-s44",
+          "metrics": {
+            "ndcg@10": 0.7394583416768101,
+            "exact_hit@1": 0.71875,
+            "exact_mrr@10": 0.8111529637896825
+          },
+          "result": "artifacts/bge-en-finetune-esci-us-s44/result.json"
+        }
+      ],
+      "summary": {
+        "ndcg@10": {
+          "observed": 3,
+          "expected": 3,
+          "complete": true,
+          "mean": 0.7395549950178557,
+          "sample_sd_ddof1": 0.0010728857294995454
+        },
+        "exact_hit@1": {
+          "observed": 3,
+          "expected": 3,
+          "complete": true,
+          "mean": 0.7174479166666666,
+          "sample_sd_ddof1": 0.005966895436140417
+        },
+        "exact_mrr@10": {
+          "observed": 3,
+          "expected": 3,
+          "complete": true,
+          "mean": 0.8082899305555555,
+          "sample_sd_ddof1": 0.00432294211249744
+        }
+      }
+    },
+    {
+      "method": "bge-en-random-neg",
+      "declared_seeds": [
+        42,
+        43,
+        44
+      ],
+      "per_seed": [
+        {
+          "seed": 42,
+          "run_id": "bge-en-random-neg-esci-us-s42",
+          "metrics": {
+            "ndcg@10": 0.7442852536067847,
+            "exact_hit@1": 0.72265625,
+            "exact_mrr@10": 0.8074048239087301
+          },
+          "result": "artifacts/bge-en-random-neg-esci-us-s42/result.json"
+        },
+        {
+          "seed": 43,
+          "run_id": "bge-en-random-neg-esci-us-s43",
+          "metrics": {
+            "ndcg@10": 0.7463864343977727,
+            "exact_hit@1": 0.71875,
+            "exact_mrr@10": 0.8076001364087302
+          },
+          "result": "artifacts/bge-en-random-neg-esci-us-s43/result.json"
+        },
+        {
+          "seed": 44,
+          "run_id": "bge-en-random-neg-esci-us-s44",
+          "metrics": {
+            "ndcg@10": 0.7425344349024099,
+            "exact_hit@1": 0.73046875,
+            "exact_mrr@10": 0.810994853670635
+          },
+          "result": "artifacts/bge-en-random-neg-esci-us-s44/result.json"
+        }
+      ],
+      "summary": {
+        "ndcg@10": {
+          "observed": 3,
+          "expected": 3,
+          "complete": true,
+          "mean": 0.7444020409689891,
+          "sample_sd_ddof1": 0.0019286535443274744
+        },
+        "exact_hit@1": {
+          "observed": 3,
+          "expected": 3,
+          "complete": true,
+          "mean": 0.7239583333333334,
+          "sample_sd_ddof1": 0.005966895436140417
+        },
+        "exact_mrr@10": {
+          "observed": 3,
+          "expected": 3,
+          "complete": true,
+          "mean": 0.8086666046626985,
+          "sample_sd_ddof1": 0.002018686287014932
+        }
+      }
+    },
+    {
+      "method": "scratch-modern",
+      "declared_seeds": [
+        42,
+        43,
+        44
+      ],
+      "per_seed": [
+        {
+          "seed": 42,
+          "run_id": "scratch-modern-esci-us-s42",
+          "metrics": {
+            "ndcg@10": 0.5894502153377412,
+            "exact_hit@1": 0.453125,
+            "exact_mrr@10": 0.6207930307539683
+          },
+          "result": "artifacts/scratch-modern-esci-us-s42/result.json"
+        },
+        {
+          "seed": 43,
+          "run_id": "scratch-modern-esci-us-s43",
+          "metrics": {
+            "ndcg@10": 0.601746367503459,
+            "exact_hit@1": 0.5,
+            "exact_mrr@10": 0.6496372767857143
+          },
+          "result": "artifacts/scratch-modern-esci-us-s43/result.json"
+        },
+        {
+          "seed": 44,
+          "run_id": "scratch-modern-esci-us-s44",
+          "metrics": {
+            "ndcg@10": 0.5920867739304365,
+            "exact_hit@1": 0.4296875,
+            "exact_mrr@10": 0.6086061507936508
+          },
+          "result": "artifacts/scratch-modern-esci-us-s44/result.json"
+        }
+      ],
+      "summary": {
+        "ndcg@10": {
+          "observed": 3,
+          "expected": 3,
+          "complete": true,
+          "mean": 0.5944277855905455,
+          "sample_sd_ddof1": 0.0064737231339621285
+        },
+        "exact_hit@1": {
+          "observed": 3,
+          "expected": 3,
+          "complete": true,
+          "mean": 0.4609375,
+          "sample_sd_ddof1": 0.0358013726168425
+        },
+        "exact_mrr@10": {
+          "observed": 3,
+          "expected": 3,
+          "complete": true,
+          "mean": 0.6263454861111111,
+          "sample_sd_ddof1": 0.021071560108685473
+        }
+      }
+    }
+  ],
+  "pairedComparisons": [
+    {
+      "contrast": "bge-en-finetune minus bge-en-random-neg",
+      "per_seed": [
+        {
+          "seed": 42,
+          "hard_run_id": "bge-en-finetune-esci-us-s42",
+          "baseline_run_id": "bge-en-random-neg-esci-us-s42",
+          "difference": -0.005751547450881467
+        },
+        {
+          "seed": 43,
+          "hard_run_id": "bge-en-finetune-esci-us-s43",
+          "baseline_run_id": "bge-en-random-neg-esci-us-s43",
+          "difference": -0.005713497176919047
+        },
+        {
+          "seed": 44,
+          "hard_run_id": "bge-en-finetune-esci-us-s44",
+          "baseline_run_id": "bge-en-random-neg-esci-us-s44",
+          "difference": -0.003076093225599763
+        }
+      ],
+      "summary": {
+        "observed": 3,
+        "expected": 3,
+        "complete": true,
+        "mean": -0.004847045951133426,
+        "sample_sd_ddof1": 0.0015338080462996288
+      },
+      "pairing": "same training seed"
+    },
+    {
+      "contrast": "bge-en-finetune minus bge-en-frozen",
+      "per_seed": [
+        {
+          "seed": 42,
+          "hard_run_id": "bge-en-finetune-esci-us-s42",
+          "baseline_run_id": "bge-en-frozen-esci-us-s42",
+          "difference": 0.02201520800200507
+        },
+        {
+          "seed": 43,
+          "hard_run_id": "bge-en-finetune-esci-us-s43",
+          "baseline_run_id": "bge-en-frozen-esci-us-s42",
+          "difference": 0.02415443906695558
+        },
+        {
+          "seed": 44,
+          "hard_run_id": "bge-en-finetune-esci-us-s44",
+          "baseline_run_id": "bge-en-frozen-esci-us-s42",
+          "difference": 0.022939843522912007
+        }
+      ],
+      "summary": {
+        "observed": 3,
+        "expected": 3,
+        "complete": true,
+        "mean": 0.02303649686395755,
+        "sample_sd_ddof1": 0.0010728857294995454
+      },
+      "pairing": "shared deterministic frozen checkpoint; seed variation comes from FT only"
+    }
+  ],
+  "pending": [],
+  "statistics_note": "Three-seed mean and sample SD are reported only once all declared runs of the method are present; no best-seed selection. SD is not a 95% interval. Query bootstrap, if later computed, is conditional on trained models and not a seed CI."
+}

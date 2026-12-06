@@ -1,0 +1,99 @@
+{
+  "run_id": "scratch-modern-trained-last-s42",
+  "status": "completed-probe",
+  "completed_at": "2026-12-06T18:09:49.880369+00:00",
+  "scope": "Public general-FAQ validation probe; not ecommerce benchmark, not held-out test accuracy",
+  "training_mode": "random-initialization-full-training",
+  "parameters": 18551808,
+  "trainable_parameters": 18551808,
+  "train_examples": 1024,
+  "validation_examples": 128,
+  "corpus_documents": 3000,
+  "initial_validation": {
+    "recall@1": 0.2265625,
+    "recall@5": 0.3125,
+    "recall@10": 0.3203125,
+    "mrr@10": 0.262890625,
+    "ndcg@10": 0.2771648252707086,
+    "evaluation_seconds": 5.456039299999247
+  },
+  "selected_validation": {
+    "recall@1": 0.0546875,
+    "recall@5": 0.1640625,
+    "recall@10": 0.21875,
+    "mrr@10": 0.1002046130952381,
+    "ndcg@10": 0.1283572487286948,
+    "evaluation_seconds": 5.168394799999078
+  },
+  "selection": "Last actually trained epoch; exported as failure diagnostic, not validation-selected best",
+  "history": [
+    {
+      "epoch": 1,
+      "mean_train_loss": 1.7026093220338225,
+      "training_seconds": 12.042519499998889,
+      "training_examples_per_second": 85.03204001455795,
+      "epoch_seconds": 16.890434899993124,
+      "validation": {
+        "recall@1": 0.09375,
+        "recall@5": 0.1875,
+        "recall@10": 0.25,
+        "mrr@10": 0.14092881944444444,
+        "ndcg@10": 0.16678150299063121,
+        "evaluation_seconds": 4.8478612000035355
+      },
+      "selected": false
+    },
+    {
+      "epoch": 2,
+      "mean_train_loss": 1.1610183529555798,
+      "training_seconds": 11.731748300007894,
+      "training_examples_per_second": 87.28451836963728,
+      "epoch_seconds": 16.56776259999606,
+      "validation": {
+        "recall@1": 0.0546875,
+        "recall@5": 0.1171875,
+        "recall@10": 0.1640625,
+        "mrr@10": 0.08428509424603174,
+        "ndcg@10": 0.10298887444846441,
+        "evaluation_seconds": 4.83586030000879
+      },
+      "selected": false
+    },
+    {
+      "epoch": 3,
+      "mean_train_loss": 0.7547829239629209,
+      "training_seconds": 11.346490999989328,
+      "training_examples_per_second": 90.24816571052347,
+      "epoch_seconds": 16.51500970000052,
+      "validation": {
+        "recall@1": 0.0546875,
+        "recall@5": 0.1640625,
+        "recall@10": 0.21875,
+        "mrr@10": 0.1002046130952381,
+        "ndcg@10": 0.1283572487286948,
+        "evaluation_seconds": 5.168394799999078
+      },
+      "selected": false
+    }
+  ],
+  "elapsed_seconds": 64.00331709999591,
+  "peak_gpu_allocated_mib": 729.994140625,
+  "hardware": {
+    "platform": "Windows-11-10.0.22631-SP0",
+    "python": "3.12.16",
+    "torch": "2.7.1+cu126",
+    "cuda_version": "12.6",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "test_evaluated": false,
+  "data_sha256": {
+    "queries.jsonl": "be332f4dc652516942dff6521178bdfb593c5146ce3ed506af3dace21bccee4c",
+    "corpus.jsonl": "1c2741e805e2aab00b8cadffb8bc708cf89b424037ce6bed1aeaf367a7a14452"
+  },
+  "selected_epoch": 3,
+  "selected_checkpoint_kind": "trained-last",
+  "origin_run_id": "scratch-modern-webfaq-probe-s42",
+  "elapsed_seconds_scope": "Current execution segment including evaluation and checkpoint IO; sum history.training_seconds for actual training",
+  "deterministic_algorithms": "seeded + warn_only; CUDA attention can remain nondeterministic",
+  "index_schema": "offline-answer-only-v1"
+}

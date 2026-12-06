@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "status": "proposal-not-frozen-not-executable-training-config",
+  "task_id": "t2ranking-zh-judged-candidate-distillation",
+  "dataset_revision": "2a369a430a70979223f1b9a41b1919774d46b432",
+  "download_manifest": "data/sources/t2ranking-preparation.manifest.json",
+  "format_audit": "data/sources/t2ranking-training-format-audit.json",
+  "current_download_limit_bytes": 100000000,
+  "additional_downloads_authorized_by_this_plan": false,
+  "current_stage_complete": "Training-side file and format verification only",
+  "proposed_splits": {
+    "train": {
+      "source": "official train",
+      "target_query_groups": 16384,
+      "eligibility": "At least one grade 2/3 passage and one explicitly judged grade 0 passage",
+      "candidate_set": "All graded passages of each selected query, including grade 1"
+    },
+    "development": {
+      "source": "official train; reserved before filtering training eligibility",
+      "target_query_groups": 1024,
+      "eligibility": "All valid annotated queries, including singleton and zero-IDCG queries"
+    },
+    "confirmation": {
+      "source": "official development; local confirmation usage, not official test",
+      "target_query_groups": 2048,
+      "downloaded": false,
+      "selection": "Deterministic hash of normalized query group; no score/label-based sampling",
+      "eligible_only": false,
+      "scores_or_labels_available_to_trainer": false
+    },
+    "official_test": {
+      "downloaded": false,
+      "used": false,
+      "public_qrels_found": false
+    }
+  },
+  "split_seed": 20261207,
+  "split_hashes": null,
+  "normalization": "Unicode NFKC + casefold + collapse whitespace; keep punctuation and digits",
+  "near_duplicate_query_grouping": "Required before split freezing; not completed",
+  "passage_sharing": "Warm-passage task; quantify shared IDs and normalized text across splits",
+  "source_document_grouping": "Not proven possible: published collection schema only pid/text",
+  "official_benchmark_equivalent": false,
+  "pretraining_exposure": "Not certified unseen; documented BGE-large-zh-v1.5 T2 training, exact small/teacher split exposure unknown",
+  "corpus_dependency": {
+    "file": "data/collection.tsv",
+    "bytes": 3659243528,
+    "publisher_sha256": "07b84e543e9ba696124a727c00629d5bce586631648c436c98dd6e9b146da212",
+    "downloaded": false,
+    "random_access_by_passage_id_verified": false,
+    "future_option": "One sequential official file scan; retain required IDs, validate full-stream SHA; requires separate next-stage execution scope"
+  },
+  "label_semantics": {
+    "0": "Unrelated",
+    "1": "Related but does not satisfy the information need",
+    "2": "Partially satisfies the information need",
+    "3": "Precisely satisfies the information need",
+    "binary_retrieval_positives": [2, 3],
+    "confirmed_fully_irrelevant": [0],
+    "grade_1_as_fully_irrelevant": false,
+    "unjudged_as_negative": false
+  },
+  "primary_paired_comparison": {
+    "student": "BAAI/bge-small-zh-v1.5",
+    "student_revision_candidate": "7999e1d3359715c523056ef9478215996d62a620",
+    "initialization": "Fresh pinned backbone for both arms, not an already adapted run",
+    "teacher": "Qwen/Qwen3-Reranker-0.6B",
+    "teacher_revision_candidate": "e61197ed45024b0ed8a2d74b80b4d909f1255473",
+    "teacher_task_instruction_candidate": "Given a Chinese web search query, rank passages by how well they satisfy its information need. Distinguish topical relevance from an actual answer.",
+    "teacher_score": "Raw yes-minus-no logits, with sigmoid and candidate order saved separately",
+    "teacher_distribution": "softmax((logit_yes - logit_no) / T) over the same query's candidates; never softmax(sigmoid(logits))",
+    "teacher_student_visible_text": {
+      "policy": "Use student tokenizer and template budget to select original query/document character spans; teacher and both student arms receive the same saved text",
+      "verification": "Save visible-text SHA256 and verify teacher template/token budget does not silently remove more text",
+      "report": ["Query/document truncation rates", "Original/retained characters", "Student and teacher token counts", "Failed visibility checks"],
+      "long_context_teacher": "Only as a separate extra-information ablation, not pure same-information KD"
+    },
+    "arms": [
+      "Gold graded listwise supervision only",
+      "Same gold graded supervision plus temperature-scaled teacher KL"
+    ],
+    "gold_target": "Normalize the original linear grades [0,1,2,3] within each train candidate list; grade 1 remains weak graded evidence, not binary positive or grade-0 negative",
+    "seeds": [42, 43, 44],
+    "must_match": [
+      "Student architecture and tokenizer",
+      "Backbone checkpoint and per-seed RNG initialization",
+      "Query IDs, candidate IDs and candidate ordering",
+      "Truncation, padding, encoding count and batch schedule",
+      "Optimizer, learning-rate schedule, update steps and checkpoint selection rule"
+    ],
+    "student_update_steps": null,
+    "loss_and_temperature_grid": null,
+    "student_encoding_budget": null,
+    "teacher_gpu_cost_separately_reported": true,
+    "frozen_config_required_before_confirmation": true
+  },
+  "evaluation": {
+    "main": "Macro nDCG@10 over each query's complete judged candidate set; linear gain equals original grade",
+    "zero_idcg": "Score 0, retain query in denominator, report count",
+    "secondary": ["MRR@10 for grade >=2", "Recall@1/5 for grade >=2", "CPU latency with candidate count", "Parameter count", "Teacher scoring cost"],
+    "zero_positive_recall": "Score 0 in all-query aggregate and report denominator; also report positive-query-only aggregate explicitly",
+    "predeclared_strata": ["Single candidate", "At least two candidates", "At least two candidates and positive IDCG"],
+    "uncertainty": "Mean and SD over all three seeds; separately for each fixed seed report paired query-group bootstrap of KD-minus-supervised. Query bootstrap is not a seed CI; do not pool seeds as independent queries or choose best seed",
+    "official_top1000_or_full_corpus_claim": false,
+    "customer_service_answer_accuracy_claim": false
+  },
+  "not_started": [
+    "Passage download or filtered corpus",
+    "Official development/test content access",
+    "Frozen data split",
+    "Chinese teacher scoring or score calibration",
+    "GPU work or student training",
+    "ESCI matrix change",
+    "Frontend or server change"
+  ]
+}

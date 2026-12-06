@@ -1,0 +1,38 @@
+[
+  {
+    "epoch": 1,
+    "mean_train_loss": 0.3956220544059761,
+    "training_seconds": 282.41984390001744,
+    "positive_sampling_sha256": "6471782a8d3d461b590f37ae9cdc0ac6a02a1fd68abbc1294cecb7cd2aa7b0ab",
+    "validation": {
+      "ndcg@10": 0.7463864343977727,
+      "ndcg_full": 0.853504788888568,
+      "exact_hit@1": 0.71875,
+      "exact_recall@1": 0.13733798140042927,
+      "exact_recall@5": 0.4532687950044284,
+      "exact_mrr@10": 0.8076001364087302,
+      "query_count": 256,
+      "eligible_exact_queries": 256,
+      "without_exact_queries": 0,
+      "evaluation_seconds": 15.403970999992453
+    }
+  },
+  {
+    "epoch": 2,
+    "mean_train_loss": 0.26766747314832173,
+    "training_seconds": 286.73601490000146,
+    "positive_sampling_sha256": "0f800e3181b48a415ed5857d5f6863d81c3caefddc612619fdaa710b793ac559",
+    "validation": {
+      "ndcg@10": 0.735296769181014,
+      "ndcg_full": 0.847421766594039,
+      "exact_hit@1": 0.71484375,
+      "exact_recall@1": 0.13914672336312345,
+      "exact_recall@5": 0.43661361637849694,
+      "exact_mrr@10": 0.8029699900793651,
+      "query_count": 256,
+      "eligible_exact_queries": 256,
+      "without_exact_queries": 0,
+      "evaluation_seconds": 15.44784740000614
+    }
+  }
+]

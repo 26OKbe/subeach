@@ -1,0 +1,130 @@
+{
+  "id": "webfaq-stage2",
+  "status": "development-complete",
+  "stage": "webfaq-expanded-development",
+  "dataset": {
+    "name": "WebFAQ 中文扩量独立开发集",
+    "split": "development",
+    "queryCount": 512,
+    "corpusCount": 12000,
+    "trainCount": 8192,
+    "hash": {
+      "corpus.jsonl": "58c73361c6a962d23933a794e3f1c4fbe22f328474fcf8f8f56ef2f4472ed602",
+      "queries.jsonl": "ede960ce76f98016e03a9a23c88d535a019c8a02b1f1779c5e756a573aa330bc"
+    }
+  },
+  "runs": [
+    {
+      "modelId": "bm25-char-webfaq-expanded",
+      "label": "字符 BM25（扩量 FAQ）",
+      "recallAt1": 0.78515625,
+      "recallAt5": 0.921875,
+      "mrrAt10": 0.843434554811508,
+      "ndcgAt10": 0.868036897312,
+      "parameters": null,
+      "meanQueryLatencyMs": null,
+      "device": "cpu",
+      "trainingSeconds": null,
+      "peakGpuAllocatedMiB": null,
+      "selectedEpoch": 0,
+      "selectedCheckpointKind": "statistical-reference",
+      "initialValidation": null,
+      "lastTrainedValidation": null,
+      "role": "main",
+      "testEvaluated": false
+    },
+    {
+      "modelId": "bge-frozen-webfaq-expanded-s42",
+      "label": "BGE 中文预训练冻结",
+      "recallAt1": 0.6875,
+      "recallAt5": 0.791015625,
+      "mrrAt10": 0.7295534164186508,
+      "ndcgAt10": 0.7513801516596418,
+      "parameters": 23953920,
+      "meanQueryLatencyMs": null,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "trainingSeconds": null,
+      "peakGpuAllocatedMiB": 260.759765625,
+      "selectedEpoch": 0,
+      "selectedCheckpointKind": "initialization",
+      "initialValidation": {
+        "recall@1": 0.6875,
+        "recall@5": 0.791015625,
+        "recall@10": 0.8203125,
+        "mrr@10": 0.7295534164186508,
+        "ndcg@10": 0.7513801516596418,
+        "evaluation_seconds": 19.483871200005524
+      },
+      "lastTrainedValidation": null,
+      "role": "main",
+      "testEvaluated": false
+    },
+    {
+      "modelId": "bge-finetune-webfaq-expanded-s42",
+      "label": "BGE 中文全参适配",
+      "recallAt1": 0.69921875,
+      "recallAt5": 0.81640625,
+      "mrrAt10": 0.7505309089781746,
+      "ndcgAt10": 0.7783762973118696,
+      "parameters": 23953920,
+      "meanQueryLatencyMs": null,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "trainingSeconds": 106.8050095999788,
+      "peakGpuAllocatedMiB": 1115.74169921875,
+      "selectedEpoch": 2,
+      "selectedCheckpointKind": "trained",
+      "initialValidation": {
+        "recall@1": 0.6875,
+        "recall@5": 0.791015625,
+        "recall@10": 0.8203125,
+        "mrr@10": 0.7295534164186508,
+        "ndcg@10": 0.7513801516596418,
+        "evaluation_seconds": 19.493536299996777
+      },
+      "lastTrainedValidation": {
+        "recall@1": 0.69921875,
+        "recall@5": 0.81640625,
+        "recall@10": 0.8671875,
+        "mrr@10": 0.7505309089781746,
+        "ndcg@10": 0.7783762973118696,
+        "evaluation_seconds": 20.403171100013424
+      },
+      "role": "main",
+      "testEvaluated": false
+    },
+    {
+      "modelId": "scratch-modern-webfaq-expanded-s42",
+      "label": "从零训练现代 Transformer",
+      "recallAt1": 0.41015625,
+      "recallAt5": 0.541015625,
+      "mrrAt10": 0.466845703125,
+      "ndcgAt10": 0.4958553676163564,
+      "parameters": 19502592,
+      "meanQueryLatencyMs": null,
+      "device": "NVIDIA GeForce RTX 4060 Laptop GPU",
+      "trainingSeconds": 229.31240439999965,
+      "peakGpuAllocatedMiB": 1858.40625,
+      "selectedEpoch": 3,
+      "selectedCheckpointKind": "trained",
+      "initialValidation": {
+        "recall@1": 0.16015625,
+        "recall@5": 0.2109375,
+        "recall@10": 0.23046875,
+        "mrr@10": 0.18451683407738095,
+        "ndcg@10": 0.19566440885065903,
+        "evaluation_seconds": 25.932693700000527
+      },
+      "lastTrainedValidation": {
+        "recall@1": 0.41015625,
+        "recall@5": 0.541015625,
+        "recall@10": 0.587890625,
+        "mrr@10": 0.466845703125,
+        "ndcg@10": 0.4958553676163564,
+        "evaluation_seconds": 27.85280330000387
+      },
+      "role": "main",
+      "testEvaluated": false
+    }
+  ],
+  "notice": "8192 train /512 validation /12000候选；完整排除旧 probe 重复组件，独立难度不可直接与旧128题分数相减；无正式test。"
+}

@@ -1,0 +1,10 @@
+**
+!ml/
+!ml/faq_ml/
+!ml/faq_ml/*.py
+!deploy/
+!deploy/cloud/
+!deploy/cloud/Dockerfile.worker
+!deploy/cloud/worker.py
+!deploy/cloud/models.json
+!deploy/cloud/requirements-worker.txt

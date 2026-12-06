@@ -1,0 +1,38 @@
+{
+  "dataset_kind": "public-general-faq-expanded-development",
+  "dataset_id": "webfaq-expanded-v1",
+  "source_dataset": "PaDaS-Lab/webfaq-retrieval",
+  "revision": "1abff20b9ea37abeec151bd8bcfa78c31a48f9fb",
+  "prepared_at": "2026-12-06T18:56:08.523709+00:00",
+  "seed": 20261208,
+  "license": "CC-BY-4.0 collection; retain original website terms",
+  "source_url": "https://huggingface.co/datasets/PaDaS-Lab/webfaq-retrieval",
+  "raw_sha256": {
+    "README.md": "0c254e7f764673c07cdcb81c58d721264df09f25ebda791381de49cd18be465c",
+    "zho/corpus.jsonl": "b765c8e8fed0e98ed22a31fb2626d1ba321211e924a4c9bd8f52a943ea61beb7",
+    "zho/queries-train.jsonl": "9b2e24d8714dc20bc8b32ad8391dff3582858feff6ab055d19a0bf61e5e10e32",
+    "zho/qrels-train.jsonl": "6789d1da802e1febdf11ab9da034e572b3c0dbb3e149f3146c7dc2b34d785e0d"
+  },
+  "output_sha256": {
+    "corpus.jsonl": "58c73361c6a962d23933a794e3f1c4fbe22f328474fcf8f8f56ef2f4472ed602",
+    "queries.jsonl": "ede960ce76f98016e03a9a23c88d535a019c8a02b1f1779c5e756a573aa330bc"
+  },
+  "counts": {
+    "train": 8192,
+    "validation": 512,
+    "test": 0,
+    "candidate_corpus": 12000,
+    "old_probe_components_excluded": 3000
+  },
+  "split_protocol": "Official train only; normalized question/answer connected components; all 3000 old-probe components excluded; new seed; one pair per component",
+  "training_negative_constraint": "Local training positive documents only",
+  "candidate_protocol": "Full 12000 answer-only corpus, identical across methods",
+  "limitations": [
+    "Development validation, not held-out test",
+    "General Chinese FAQ, not product or ecommerce-only",
+    "No source-domain grouping available in retrieval export",
+    "No project human review",
+    "Semantic near-duplicates and incomplete positives remain possible",
+    "Different queries/corpus than old probe, so scores cannot be treated as same-benchmark improvement"
+  ]
+}

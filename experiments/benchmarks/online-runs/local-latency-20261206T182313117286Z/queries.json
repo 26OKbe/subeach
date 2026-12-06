@@ -1,0 +1,50 @@
+[
+  {
+    "id": "shipping-time",
+    "question": "下单后什么时候发货"
+  },
+  {
+    "id": "refund-status",
+    "question": "我的退款什么时候到账"
+  },
+  {
+    "id": "refund-apply",
+    "question": "如何申请退款"
+  },
+  {
+    "id": "return-shipping",
+    "question": "退货的运费由谁承担"
+  },
+  {
+    "id": "delivery-track",
+    "question": "快递物流进度在哪里查看"
+  },
+  {
+    "id": "address-change",
+    "question": "怎么修改收货地址"
+  },
+  {
+    "id": "cancel-order",
+    "question": "订单怎么取消"
+  },
+  {
+    "id": "coupon",
+    "question": "优惠券为什么不能使用"
+  },
+  {
+    "id": "invoice",
+    "question": "如何申请电子发票"
+  },
+  {
+    "id": "payment-failure",
+    "question": "支付失败怎么办"
+  },
+  {
+    "id": "damaged-item",
+    "question": "收到的商品破损怎么办"
+  },
+  {
+    "id": "wrong-item",
+    "question": "商家发错商品或者漏发怎么办"
+  }
+]

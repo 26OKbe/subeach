@@ -1,0 +1,79 @@
+{
+  "status": "train-files-only-format-audit-not-a-frozen-split",
+  "repository": "THUIR/T2Ranking",
+  "revision": "2a369a430a70979223f1b9a41b1919774d46b432",
+  "headers": {
+    "queries.train.tsv": [
+      "qid",
+      "text"
+    ],
+    "qrels.train.tsv": [
+      "qid",
+      "-",
+      "pid",
+      "rel"
+    ],
+    "qrels.retrieval.train.tsv": [
+      "qid",
+      "pid"
+    ]
+  },
+  "query_rows": 258042,
+  "empty_queries": 0,
+  "query_codepoint_lengths": {
+    "min": 1,
+    "median": 11.0,
+    "mean": 11.10416521341487,
+    "max": 42,
+    "count_equal_one": 1
+  },
+  "exact_unique_query_texts": 258042,
+  "exact_duplicate_text_groups": 0,
+  "normalization": "Unicode NFKC + casefold + collapse whitespace; preserve punctuation/digits",
+  "normalized_query_groups": 258042,
+  "normalized_duplicate_groups": 0,
+  "normalized_duplicate_queries": 0,
+  "max_normalized_group_size": 1,
+  "graded_qrels_rows": 1613421,
+  "graded_qrels_unique_pairs": 1613421,
+  "graded_qrels_duplicate_pairs": 0,
+  "graded_qrels_conflicting_pairs": 0,
+  "graded_qrels_dummy_column_values": {
+    "0": 1613421
+  },
+  "grade_counts": {
+    "0": 699080,
+    "1": 169679,
+    "2": 415994,
+    "3": 328668
+  },
+  "queries_with_graded_qrels": 258042,
+  "queries_without_graded_qrels": 0,
+  "unique_annotated_passages": 1554600,
+  "judged_candidates_per_annotated_query": {
+    "min": 1,
+    "median": 6.0,
+    "mean": 6.252551910154161,
+    "max": 16,
+    "count_equal_one": 57855
+  },
+  "queries_with_no_grade_2_or_3": 57666,
+  "queries_with_no_grade_0": 73697,
+  "queries_with_only_grade_0": 33371,
+  "queries_with_positive_and_grade_0": 140058,
+  "normalized_groups_with_positive_and_grade_0": 140058,
+  "retrieval_qrels_rows": 744662,
+  "retrieval_qrels_unique_pairs": 744662,
+  "retrieval_qrels_duplicate_pairs": 0,
+  "retrieval_pairs_missing_from_grade_2_or_3": 0,
+  "grade_2_or_3_pairs_missing_from_retrieval": 0,
+  "official_dev_and_test_opened": false,
+  "passages_opened": false,
+  "near_duplicate_semantic_audit_completed": false,
+  "split_created": false,
+  "input_sha256": {
+    "queries.train.tsv": "b9328c8a0be4980cb8860819285ff3da8c6976f5089e0a606ff003165c4b2c0e",
+    "qrels.train.tsv": "5da21371d1f2fa2700bc74a4fdc69b2389b5f304e864a42ac2fe555cad87c77e",
+    "qrels.retrieval.train.tsv": "4a2c224021a39637873a2cd69d90a9e41cb117d0560e940399439dcc6af61cfa"
+  }
+}

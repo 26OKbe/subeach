@@ -1,0 +1,69 @@
+{
+  "stage": "pre-test-protocol",
+  "data_sha256": {
+    "queries.jsonl": "7b839b48985190d94885f295b2213da2aef70069e9c55fcd82c61a5f86e67215",
+    "corpus.jsonl": "35cb49801b7e5b75b7a1ec67df6ac4201b649eb291dfd9bb87b40409b67548f0"
+  },
+  "sealed_sha256": "d8ecfbc8ccf1924427ec8dfc84d74f2ae9f5b9bfcad0a82c4ff70af8bf17dffb",
+  "official_test_used": false,
+  "runs": [
+    {
+      "run_id": "bm25-word-esci-us-s42",
+      "config": "configs/bm25-word-esci-us-s42.json",
+      "config_sha256": "d159bd4af786bb4395483b20d14e621c0ade226f50b13419604520084a1f54cf"
+    },
+    {
+      "run_id": "bge-en-frozen-esci-us-s42",
+      "config": "configs/bge-en-frozen-esci-us-s42.json",
+      "config_sha256": "9d55780137199e2489c766ab94ef1e99844a7eb2bbb3561416a07605e5ab7ab9"
+    },
+    {
+      "run_id": "bge-en-finetune-esci-us-s42",
+      "config": "configs/bge-en-finetune-esci-us-s42.json",
+      "config_sha256": "f6b31b54e1aaa63cc49c1f3cd16c70817eae049a050dccefc85619f4533c1c3f"
+    },
+    {
+      "run_id": "scratch-modern-esci-us-s42",
+      "config": "configs/scratch-modern-esci-us-s42.json",
+      "config_sha256": "fe8761fa2d67c20e2c9c22179fa61c3a5ba1dbbed166705253b66e5b87776b54"
+    },
+    {
+      "run_id": "bge-en-random-neg-esci-us-s42",
+      "config": "configs/bge-en-random-neg-esci-us-s42.json",
+      "config_sha256": "490edf990bb661c5924d9f1f71e9284e893afebb7cb1b2d5919c19c8baf1ed13"
+    }
+  ],
+  "selection": "Best development linear-gain nDCG@10 including epoch zero",
+  "gains": {
+    "C": 0.01,
+    "I": 0,
+    "S": 0.1,
+    "E": 1
+  },
+  "primary_metric": "nDCG@10",
+  "secondary_metrics": [
+    "nDCG full",
+    "Exact Hit@1",
+    "Exact Recall@1",
+    "Exact Recall@5",
+    "Exact MRR@10"
+  ],
+  "candidate_protocol": "Full judged candidate list per query; warm product, query-disjoint official-train subset",
+  "heldout_protocol": "Freeze all five configurations, selected checkpoints, input encoders and implementation identities before one evaluation per run; retain all methods including degradation; no post-test tuning",
+  "ablation": "Only negative_sampling differs between hard and random BGE adaptation, both use same pretrained checkpoint and 2 epochs",
+  "seed": 42,
+  "reproducibility_limit": "Single seed; PyTorch efficient attention warning means bitwise determinism not guaranteed",
+  "amendment": {
+    "supersedes": "experiments/stage2/esci-evaluation-plan.json",
+    "previous_plan_sha256": "1b3fa825f54d9231e2aa739030b9de91d00947d999a2ddfd3ac9e2acb8c26754",
+    "revision": "2",
+    "revised_before_any_test_evaluation": true,
+    "reason": "Parent requested train-only ByteLevel-BPE8k for product scratch before training, replacing 192-character inputs; prior WebFAQ character runs unchanged. Random-negative sampler uses independent seed+100000+epoch RNG to preserve the hard method positive sample sequence.",
+    "scratch_tokenizer": "artifacts/scratch-modern-esci-us-s42/tokenizer.json",
+    "scratch_tokenizer_sha256": "9adad9580c1f75395560e822e0e06bc6a261128ea825f5060384a0fe47ca905a",
+    "scratch_vocab_size": 8000,
+    "scratch_train_queries": 4096,
+    "scratch_train_documents": 84818,
+    "source_changes": "Add BPE path and length-based attention mask; train/dev raw text contains no literal [PAD], no numeric change to existing char/BGE paths"
+  }
+}

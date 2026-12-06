@@ -1,0 +1,89 @@
+# Readiness draft. Run only after the resource probe, image digest lock and route review.
+# Working directory is the release/project root: docker compose -f deploy/cloud/compose.yaml ...
+name: ecommerce-faq
+services:
+  api:
+    image: ${FAQ_API_IMAGE:?Set the verified API image tag or digest}
+    working_dir: /app
+    environment:
+      JAVA_TOOL_OPTIONS: -Xms64m -Xmx128m -XX:ActiveProcessorCount=1 -XX:MaxDirectMemorySize=32m
+      PORT: "8088"
+      BIND_ADDRESS: 0.0.0.0
+      FAQ_DATA_PATH: /app/data/faq.seed.json
+      FAQ_PRODUCTS_PATH: /app/data/processed/esci-us-products-v1/products.demo.jsonl
+      FAQ_EXPERIMENTS_PATH: /app/experiments/benchmarks/latest.json
+      FAQ_EXPERIMENT_COLLECTIONS_PATH: /app/experiments/benchmarks/collections
+      FAQ_ONLINE_LATENCY_PATH: /app/experiments/benchmarks/online-latency.json
+      FAQ_WORKER_URL: http://127.0.0.1:8091
+      FAQ_PRODUCT_WORKER_URL: http://127.0.0.1:8092
+      SERVER_FORWARD_HEADERS_STRATEGY: framework
+      SERVER_SERVLET_SESSION_COOKIE_SECURE: "true"
+    volumes:
+      - ../../data:/app/data:ro
+      - ../../experiments/benchmarks:/app/experiments/benchmarks:ro
+    networks: [internal]
+    read_only: true
+    tmpfs: [/tmp:size=32m]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 256m
+    memswap_limit: 256m
+    cpus: 0.35
+    pids_limit: 128
+    restart: unless-stopped
+    logging: {driver: json-file, options: {max-size: 5m, max-file: "2"}}
+  models:
+    image: ${FAQ_WORKER_IMAGE:?Set the verified CPU-only worker image tag or digest}
+    working_dir: /app
+    command: [python, -m, deploy.cloud.worker, --state-dir, /tmp/faq-cloud, --threads, "1"]
+    # Java and both workers see the same loopback; no inference port is published.
+    network_mode: service:api
+    depends_on: [api]
+    volumes:
+      - ../../artifacts:/app/artifacts:ro
+      - ../../data:/app/data:ro
+    environment:
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      TOKENIZERS_PARALLELISM: "false"
+      OMP_NUM_THREADS: "1"
+      MKL_NUM_THREADS: "1"
+    read_only: true
+    tmpfs: [/tmp:size=16m]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 768m
+    memswap_limit: 768m
+    cpus: 0.75
+    pids_limit: 64
+    restart: unless-stopped
+    healthcheck:
+      test: [CMD, python, -c, "import urllib.request; [urllib.request.urlopen('http://127.0.0.1:'+str(port)+'/health',timeout=3).read() for port in (8091,8092)]"]
+      interval: 30s
+      timeout: 8s
+      start_period: 180s
+      retries: 3
+    logging: {driver: json-file, options: {max-size: 5m, max-file: "2"}}
+  web:
+    image: ${FAQ_WEB_IMAGE:?Set the verified static web image tag or digest}
+    depends_on: [api]
+    networks:
+      internal: {}
+      edge: {aliases: [ecommerce-faq-web]}
+    # Temporary host-only smoke-test access, never a public worker/API port.
+    ports: ["127.0.0.1:18088:8080"]
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 32m
+    memswap_limit: 32m
+    cpus: 0.10
+    pids_limit: 32
+    restart: unless-stopped
+    logging: {driver: json-file, options: {max-size: 5m, max-file: "2"}}
+networks:
+  internal: {internal: true}
+  edge:
+    external: true
+    name: personal-qq-dot_default

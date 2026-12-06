@@ -1,0 +1,82 @@
+{
+  "run_id": "bge-finetune-webfaq-probe-s42",
+  "status": "completed-probe",
+  "completed_at": "2026-12-06T18:11:50.042255+00:00",
+  "scope": "Public general-FAQ validation probe; not ecommerce benchmark, not held-out test accuracy",
+  "training_mode": "pretrained-full-finetuning",
+  "parameters": 23953920,
+  "trainable_parameters": 23953920,
+  "train_examples": 1024,
+  "validation_examples": 128,
+  "corpus_documents": 3000,
+  "initial_validation": {
+    "recall@1": 0.71875,
+    "recall@5": 0.8359375,
+    "recall@10": 0.890625,
+    "mrr@10": 0.7695498511904761,
+    "ndcg@10": 0.798332000401931,
+    "evaluation_seconds": 4.0539400999987265
+  },
+  "selected_validation": {
+    "recall@1": 0.75,
+    "recall@5": 0.8359375,
+    "recall@10": 0.875,
+    "mrr@10": 0.7872488839285714,
+    "ndcg@10": 0.8081248821025481,
+    "evaluation_seconds": 4.194694400008302
+  },
+  "selection": "best validation MRR@10 including epoch zero",
+  "history": [
+    {
+      "epoch": 1,
+      "mean_train_loss": 0.08958609285764396,
+      "training_seconds": 8.262203600010253,
+      "training_examples_per_second": 123.93788020410551,
+      "epoch_seconds": 12.603809200008982,
+      "validation": {
+        "recall@1": 0.75,
+        "recall@5": 0.828125,
+        "recall@10": 0.8671875,
+        "mrr@10": 0.7855654761904762,
+        "ndcg@10": 0.8049168585057566,
+        "evaluation_seconds": 3.9196073000057368
+      },
+      "selected": true
+    },
+    {
+      "epoch": 2,
+      "mean_train_loss": 0.04155246214941144,
+      "training_seconds": 7.7467844000057084,
+      "training_examples_per_second": 132.18387748073192,
+      "epoch_seconds": 12.049148499994772,
+      "validation": {
+        "recall@1": 0.75,
+        "recall@5": 0.8359375,
+        "recall@10": 0.875,
+        "mrr@10": 0.7872488839285714,
+        "ndcg@10": 0.8081248821025481,
+        "evaluation_seconds": 3.8668433999991976
+      },
+      "selected": true
+    }
+  ],
+  "elapsed_seconds": 36.734169200004544,
+  "peak_gpu_allocated_mib": 591.79345703125,
+  "hardware": {
+    "platform": "Windows-11-10.0.22631-SP0",
+    "python": "3.12.16",
+    "torch": "2.7.1+cu126",
+    "cuda_version": "12.6",
+    "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+  },
+  "test_evaluated": false,
+  "data_sha256": {
+    "queries.jsonl": "be332f4dc652516942dff6521178bdfb593c5146ce3ed506af3dace21bccee4c",
+    "corpus.jsonl": "1c2741e805e2aab00b8cadffb8bc708cf89b424037ce6bed1aeaf367a7a14452"
+  },
+  "selected_epoch": 2,
+  "selected_checkpoint_kind": "trained",
+  "elapsed_seconds_scope": "Current execution segment including evaluation and checkpoint IO; sum history.training_seconds for actual training",
+  "deterministic_algorithms": "seeded + warn_only; CUDA attention can remain nondeterministic",
+  "index_schema": "offline-answer-only-v1"
+}

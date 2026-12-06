@@ -1,0 +1,45 @@
+{
+  "config": {
+    "dataset": "data/processed/esci-us-products-v1",
+    "seed": 42,
+    "device": "cuda",
+    "cpu_threads": 4,
+    "gpu_memory_fraction": 0.42,
+    "max_length": 192,
+    "batch_size": 4,
+    "eval_batch_size": 32,
+    "epochs": 3,
+    "learning_rate": 3e-05,
+    "weight_decay": 0.01,
+    "temperature": 0.05,
+    "negative_sampling": "judged-lexical-hard",
+    "candidate_protocol": "per-query-judged-full-list",
+    "metric": "linear-gain ndcg@10; E=1,S=.1,C=.01,I=0",
+    "stage": "product-search-development",
+    "architecture": "scratch-llama",
+    "training_mode": "random-initialization-full-training",
+    "vocab_limit": 8000,
+    "tokenizer_type": "train-only-byte-bpe",
+    "hidden_size": 512,
+    "intermediate_size": 1408,
+    "layers": 6,
+    "attention_heads": 8,
+    "kv_heads": 2,
+    "run_id": "scratch-modern-esci-us-s42",
+    "label": "Random Llama-style · product retrieval",
+    "output_dir": "artifacts/scratch-modern-esci-us-s42"
+  },
+  "manifest_sha256": "946c6ca49116701b6dc64d36bafb26eb203b0117492a34b91d8cabd1cf250ff7",
+  "result_sha256": "7646adfb708b20d5d2757566e7969c3d79fa4fdee3034a337869a468b409dc39",
+  "input_encoder_files_sha256": {
+    "artifacts/scratch-modern-esci-us-s42/tokenizer.json": "9adad9580c1f75395560e822e0e06bc6a261128ea825f5060384a0fe47ca905a"
+  },
+  "implementation_sha256": {
+    "product_ranking.py": "2d6addccaca6801bcafb9bf4d2c9846ece0f51d049226e56cee1f80fb28073bb",
+    "retrieval_models.py": "22c46b374f7044d8335f9cefeef554b9b4d8d4f82bc343b7293ccc3015d16c3d",
+    "retrieval_data.py": "9c09d5ad6ae9b93c92149edb8ced2c8cd10b6faf4cc1512c805d5cc64259c59a",
+    "train_retrieval.py": "a563dd66dd5bd8aa3638ff291f4c03fe2be4e15ad31a0c2e7ac684e95bf30593"
+  },
+  "checkpoint_sha256": "69cc78aeedd7c0c21d4b05840e2138ec17346d31a802b844b9488d98402375b2",
+  "protocol": "local-official-train-query-holdout; judged-candidates; linear E1/S.1/C.01/I0; nDCG@10 primary; no post-test tuning"
+}

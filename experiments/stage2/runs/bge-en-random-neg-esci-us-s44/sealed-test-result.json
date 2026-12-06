@@ -1,0 +1,50 @@
+{
+  "run_id": "bge-en-random-neg-esci-us-s44",
+  "status": "completed-local-heldout",
+  "test_evaluated": true,
+  "metrics": {
+    "ndcg@10": 0.726270423378164,
+    "ndcg_full": 0.8377744546264335,
+    "exact_hit@1": 0.6875,
+    "exact_recall@1": 0.12388565821558332,
+    "exact_recall@5": 0.4095276923970432,
+    "exact_mrr@10": 0.7919627356150793,
+    "query_count": 256,
+    "eligible_exact_queries": 256,
+    "without_exact_queries": 0,
+    "evaluation_seconds": 15.428878600010648
+  },
+  "checkpoint_sha256": "246314d129f566b0968c314717091f9fcc2d2d7221f61ce0ed12a79c533f6bcb",
+  "data_sha256": {
+    "queries.jsonl": "7b839b48985190d94885f295b2213da2aef70069e9c55fcd82c61a5f86e67215",
+    "corpus.jsonl": "35cb49801b7e5b75b7a1ec67df6ac4201b649eb291dfd9bb87b40409b67548f0"
+  },
+  "heldout_sha256": "d8ecfbc8ccf1924427ec8dfc84d74f2ae9f5b9bfcad0a82c4ff70af8bf17dffb",
+  "official_test_used": false,
+  "candidate_protocol": "per-query-judged-full-list",
+  "linear_gains": {
+    "E": 1.0,
+    "S": 0.1,
+    "C": 0.01,
+    "I": 0.0
+  },
+  "evaluation_provenance": {
+    "selection_record_sha256": "8c0d7324f927afbdcc32b831b04110c59d6735ce9db391ff920e4de7e2ed840e",
+    "checkpoint_sha256": "246314d129f566b0968c314717091f9fcc2d2d7221f61ce0ed12a79c533f6bcb",
+    "input_encoder_files_sha256": {
+      "work/models/bge-small-en-v1.5/tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
+      "work/models/bge-small-en-v1.5/tokenizer_config.json": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3",
+      "work/models/bge-small-en-v1.5/special_tokens_map.json": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3",
+      "work/models/bge-small-en-v1.5/vocab.txt": "07eced375cec144d27c900241f3e339478dec958f92fddbc551f295c992038a3",
+      "work/models/bge-small-en-v1.5/config.json": "094f8e891b932f2000c92cfc663bac4c62069f5d8af5b5278c4306aef3084750"
+    },
+    "evaluation_implementation_sha256": {
+      "product_ranking.py": "c90136b725c823baa2167dd64724c4c086fcd20d776849c216dc33c7344a2dbb",
+      "retrieval_models.py": "22c46b374f7044d8335f9cefeef554b9b4d8d4f82bc343b7293ccc3015d16c3d",
+      "retrieval_data.py": "9c09d5ad6ae9b93c92149edb8ced2c8cd10b6faf4cc1512c805d5cc64259c59a",
+      "train_retrieval.py": "a563dd66dd5bd8aa3638ff291f4c03fe2be4e15ad31a0c2e7ac684e95bf30593",
+      "training_state.py": "2db00d29a8cbf784a33f7723e66490c37d746d36c944c8252cd96e6767b2e189"
+    },
+    "implementation_changed_since_selection_record": false
+  }
+}

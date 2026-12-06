@@ -1,0 +1,6 @@
+{
+  "status": "passed",
+  "recordedAt": "2026-12-06T20:13:19.913Z",
+  "scope": "live local FAQ inference, real product lookup, four-model comparison, separate dataset development benchmarks and mobile layout; heldout shown only if actually evaluated",
+  "pageErrors": []
+}

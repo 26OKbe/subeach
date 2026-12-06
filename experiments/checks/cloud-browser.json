@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "baseURL": "https://faq.43.165.172.6.sslip.io",
+  "checkedAt": "2026-12-06T20:09:04.809Z",
+  "checks": [
+    "https-real-faq-model-refund-clarification-and-secure-isolated-session",
+    "cloud-unsupported-query-refusal",
+    "cloud-real-product-model-and-bm25-comparison",
+    "cloud-source-details",
+    "separate-real-development-benchmarks"
+  ],
+  "pageErrors": [],
+  "scope": "HTTPS browser functional checks, not cloud latency benchmark or independent model test"
+}

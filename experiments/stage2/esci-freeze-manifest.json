@@ -1,0 +1,48 @@
+{
+  "status": "all-five-frozen-awaiting-independent-audit",
+  "pre_test_plan": "experiments/stage2/esci-evaluation-plan-v2.json",
+  "pre_test_plan_sha256": "129d079049aee22de4069a218921214e282ad349b0d435f3347d88d3aa3e440d",
+  "heldout_labels_opened_by_this_command": false,
+  "runs": [
+    {
+      "run_id": "bm25-word-esci-us-s42",
+      "freeze_path": "artifacts/bm25-word-esci-us-s42/evaluation-freeze.json",
+      "freeze_sha256": "b6fe39071efa11d3adc132d99474d8ac50b9e1734e841ae344f991de0a901afb",
+      "checkpoint_sha256": null,
+      "selected_epoch": 0,
+      "parameters": null
+    },
+    {
+      "run_id": "bge-en-frozen-esci-us-s42",
+      "freeze_path": "artifacts/bge-en-frozen-esci-us-s42/evaluation-freeze.json",
+      "freeze_sha256": "dfe6b5484cc184a77d141e3df69dc516f4d503eb24cad71a8c4daaac7b099df0",
+      "checkpoint_sha256": "c18735efe0a424e8c4d05e596f4d6d846a46f90fe274523b4f5adc2d7c72f571",
+      "selected_epoch": 0,
+      "parameters": 33360000
+    },
+    {
+      "run_id": "bge-en-finetune-esci-us-s42",
+      "freeze_path": "artifacts/bge-en-finetune-esci-us-s42/evaluation-freeze.json",
+      "freeze_sha256": "63fe8beb4761ebb5a7310558757ad9a7a39ba9f143c47bd16733af17e70f4d7a",
+      "checkpoint_sha256": "d298e9f9be0370ef4f5e22a713a193e4567032ce56229fabe17c49a3fc2baff8",
+      "selected_epoch": 2,
+      "parameters": 33360000
+    },
+    {
+      "run_id": "scratch-modern-esci-us-s42",
+      "freeze_path": "artifacts/scratch-modern-esci-us-s42/evaluation-freeze.json",
+      "freeze_sha256": "1ccc57140263458385f78a600a4c2d32a8cc12ae4f82aa1e14ae6974891a8d2d",
+      "checkpoint_sha256": "69cc78aeedd7c0c21d4b05840e2138ec17346d31a802b844b9488d98402375b2",
+      "selected_epoch": 3,
+      "parameters": 21010944
+    },
+    {
+      "run_id": "bge-en-random-neg-esci-us-s42",
+      "freeze_path": "artifacts/bge-en-random-neg-esci-us-s42/evaluation-freeze.json",
+      "freeze_sha256": "1b4bd802828ac93f9927f6a437b35508841e905a7d070f51ea20c9c31533abbf",
+      "checkpoint_sha256": "ceb77ab2217fc0fddcdca680213d7f49aeef414665ae996baa76cae67388c23e",
+      "selected_epoch": 1,
+      "parameters": 33360000
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+server:
+  port: ${PORT:8088}
+  address: ${BIND_ADDRESS:127.0.0.1}
+  servlet:
+    session:
+      timeout: 30m
+      cookie:
+        name: FAQ_SESSION
+        http-only: true
+        same-site: lax
+  error:
+    include-message: never
+spring:
+  application:
+    name: ecommerce-faq
+  jackson:
+    default-property-inclusion: non_null
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+faq:
+  data-path: ${FAQ_DATA_PATH:../data/faq.seed.json}
+  knowledge-version: seed-v1
+  worker-url: ${FAQ_WORKER_URL:http://127.0.0.1:8091}
+  worker-timeout-ms: ${FAQ_WORKER_TIMEOUT_MS:2000}
+  worker-listing-timeout-ms: ${FAQ_WORKER_LISTING_TIMEOUT_MS:500}
+  experiments-path: ${FAQ_EXPERIMENTS_PATH:../experiments/benchmarks/latest.json}
+  online-latency-path: ${FAQ_ONLINE_LATENCY_PATH:../experiments/benchmarks/online-latency.json}
+  experiment-collections-path: ${FAQ_EXPERIMENT_COLLECTIONS_PATH:../experiments/benchmarks/collections}
+  products-path: ${FAQ_PRODUCTS_PATH:../data/processed/esci-us-products-v1/products.demo.jsonl}
+  product-worker-url: ${FAQ_PRODUCT_WORKER_URL:http://127.0.0.1:8092}

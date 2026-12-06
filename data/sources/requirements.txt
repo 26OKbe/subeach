@@ -1,0 +1,3 @@
+# Install after deploy/local-env.ps1 has configured E-drive caches.
+# Source preparation only; independent from online model serving dependencies.
+pyarrow==20.0.0

@@ -1,0 +1,92 @@
+{
+  "dataset": "webfaq-expanded-v1",
+  "audit_script": "work/review/audit_expanded.py",
+  "official_test_read": false,
+  "counts": {
+    "train": 8192,
+    "validation": 512,
+    "test": 0,
+    "corpus": 12000
+  },
+  "checks": {
+    "output_hash_match": true,
+    "document_id_unique": true,
+    "query_id_unique": true,
+    "all_positive_ids_present": true,
+    "all_pairs_from_publisher_train": true,
+    "one_new_document_per_component": true,
+    "raw_hash_match": true
+  },
+  "train_validation_overlap": {
+    "query_id": 0,
+    "positive_id": 0,
+    "source_group": 0,
+    "normalized_query": 0,
+    "normalized_positive": 0
+  },
+  "old_probe_overlap": {
+    "candidate_document_id": 0,
+    "normalized_candidate_text": 0,
+    "normalized_query": 0,
+    "independently_rebuilt_duplicate_component": 0
+  },
+  "train_vocab_characters": 5050,
+  "scratch_body_character_budget": 190,
+  "scratch_inputs": {
+    "train": {
+      "query": {
+        "count": 8192,
+        "truncated": 0,
+        "unknown_characters": 0,
+        "characters": 165310,
+        "unknown_fraction": 0.0
+      },
+      "positive": {
+        "count": 8192,
+        "truncated": 889,
+        "unknown_characters": 0,
+        "characters": 902508,
+        "unknown_fraction": 0.0
+      }
+    },
+    "validation": {
+      "query": {
+        "count": 512,
+        "truncated": 0,
+        "unknown_characters": 22,
+        "characters": 10344,
+        "unknown_fraction": 0.0021268368136117557
+      },
+      "positive": {
+        "count": 512,
+        "truncated": 65,
+        "unknown_characters": 81,
+        "characters": 60452,
+        "unknown_fraction": 0.00133990604115662
+      }
+    },
+    "test": {
+      "query": {
+        "count": 0,
+        "truncated": 0,
+        "unknown_characters": 0,
+        "characters": 0,
+        "unknown_fraction": null
+      },
+      "positive": {
+        "count": 0,
+        "truncated": 0,
+        "unknown_characters": 0,
+        "characters": 0,
+        "unknown_fraction": null
+      }
+    }
+  },
+  "identical_truncated_candidate_groups": 0,
+  "identical_truncated_candidate_documents": 0,
+  "lexical_near_duplicate_query_pairs_jaccard_ge_075": [],
+  "output_sha256": {
+    "corpus.jsonl": "58c73361c6a962d23933a794e3f1c4fbe22f328474fcf8f8f56ef2f4472ed602",
+    "queries.jsonl": "ede960ce76f98016e03a9a23c88d535a019c8a02b1f1779c5e756a573aa330bc"
+  }
+}
