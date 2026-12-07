@@ -1,0 +1,12 @@
+{
+  "id": "esci-us-cold-products-v1",
+  "source_revision": "7916cdf6ab75a462e77f20ab40428a10923998d5",
+  "domain": "US English, official test, small_version=1; a subset, not official leaderboard",
+  "population": "Exclude any normalized query appearing in US official train (all versions), any complete candidate list touching an ASIN or an exact normalized document text in the previous 93886-item experiment corpus. Reject whole groups with missing titles, conflicting labels, or fewer than two gain levels. Retain all judged candidates of accepted query groups.",
+  "sample": "256 eligible queries or all if fewer; ascending SHA256('subeach-cold-v1|' + normalized_query), deterministic tie by normalized query. No score used for sample or eligibility.",
+  "methods": ["bm25-word", "scratch-modern-esci-us-s42", "bge-en-frozen-esci-us-s42", "bge-en-finetune-esci-us-s42", "bge-en-random-neg-esci-us-s42"],
+  "weights": "Existing dev-selected seed-42 best-model.pt for all four encoders; exact file hashes written before test-label access; tokenization, pooling, instruction, max length and gain match original pipeline.",
+  "metrics": "Macro query nDCG@10 first; also original graded_metrics. Linear E/S/C/I gains 1/.1/.01/0, ties resolved by ASIN. BM25 IDF uses all distinct documents in the selected evaluation catalogue (no relevance labels).",
+  "uncertainty": "95% percentile bootstrap, 5000 resamples of paired queries with seed 11037 for tuned-hard minus frozen, tuned-hard minus BM25, random minus tuned-hard. Conditional on selected seed-42 weights. No model selection from results.",
+  "limitations": "Unseen relative to project data only; pretraining overlap, SKU families, semantic paraphrases, marketplace and domain shifts outside US English are not excluded. Candidate ranking only."
+}

@@ -123,6 +123,26 @@ def load_examples(config: dict) -> tuple[list[dict], list[str]]:
             distractor=rng.choice(others), request=row["text"]
         )
         cleaned.append({**row, "text": text, "source": "train-intent-correction"})
+    if settings := config.get("product_context_augmentation"):
+        context_rng = random.Random(settings["seed"])
+        for label in sorted(set(labels) - {"greeting", "thanks"}):
+            originals = [
+                row
+                for row in cleaned
+                if row["split"] == "train"
+                and row["source"] == "authored"
+                and row["label"] == label
+            ]
+            for row in context_rng.sample(
+                originals, min(len(originals), settings["per_label"])
+            ):
+                form = context_rng.choice(settings["templates"])
+                example = form.format(
+                    item=context_rng.choice(settings["names"]), text=row["text"]
+                )
+                cleaned.append(
+                    {**row, "text": example, "source": "train-product-context"}
+                )
     for split in ("train", "dev"):
         if {e["label"] for e in cleaned if e["split"] == split} != set(labels):
             raise ValueError("Every label must be represented in each split")

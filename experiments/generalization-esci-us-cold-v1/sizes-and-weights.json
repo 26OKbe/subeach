@@ -1,0 +1,49 @@
+{
+  "scratch-modern-esci-us-s42": {
+    "parameters": 21010944,
+    "checkpoint_bytes": 84067637,
+    "fp32_tensor_bytes": 84043776,
+    "sha256": "69cc78aeedd7c0c21d4b05840e2138ec17346d31a802b844b9488d98402375b2"
+  },
+  "bge-en-frozen-esci-us-s42": {
+    "parameters": 33360000,
+    "checkpoint_bytes": 133523672,
+    "fp32_tensor_bytes": 133440000,
+    "sha256": "c18735efe0a424e8c4d05e596f4d6d846a46f90fe274523b4f5adc2d7c72f571"
+  },
+  "bge-en-finetune-esci-us-s42": {
+    "parameters": 33360000,
+    "checkpoint_bytes": 133523672,
+    "fp32_tensor_bytes": 133440000,
+    "sha256": "d298e9f9be0370ef4f5e22a713a193e4567032ce56229fabe17c49a3fc2baff8"
+  },
+  "bge-en-random-neg-esci-us-s42": {
+    "parameters": 33360000,
+    "checkpoint_bytes": 133523672,
+    "fp32_tensor_bytes": 133440000,
+    "sha256": "ceb77ab2217fc0fddcdca680213d7f49aeef414665ae996baa76cae67388c23e"
+  },
+  "bge-finetune-webfaq-expanded-s42": {
+    "parameters": 23953920,
+    "checkpoint_bytes": 95845877,
+    "fp32_tensor_bytes": 95815680,
+    "sha256": "d4057e77c7d4bc50f76faa4ae2e9b20f65be9f67abbde300f6724acd6da75ce9"
+  },
+  "scratch-modern-webfaq-expanded-s42": {
+    "parameters": 19502592,
+    "checkpoint_bytes": 78034229,
+    "fp32_tensor_bytes": 78010368,
+    "sha256": "2fd95ab1bde7dc095ad015b36a5cf7302aaf945e21d5ac58c5f005502cfb5db0"
+  },
+  "bge-service-intent-v1/head": {
+    "parameters": 60945,
+    "checkpoint_bytes": 224702,
+    "trainable_fp32_tensor_bytes": 243780,
+    "weight_shape": [
+      17,
+      3584
+    ],
+    "sha256": "61beb2caa9e0b5ec639001a1197cb325b21317066a054ac31a30768ef6b0e9ca",
+    "shared_encoder": "bge-finetune-webfaq-expanded-s42"
+  }
+}

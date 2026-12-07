@@ -45,7 +45,9 @@ try {
   const dialog = page.getByRole("dialog", { name: earbud.title });
   await dialog.getByText(earbud.attributes.color, { exact: true }).waitFor();
   assert.equal(
-    await dialog.locator("a").getAttribute("href"),
+    await dialog
+      .getByRole("link", { name: /查看来源链接/ })
+      .getAttribute("href"),
     earbud.sourceUrl,
   );
   await page.keyboard.press("Escape");

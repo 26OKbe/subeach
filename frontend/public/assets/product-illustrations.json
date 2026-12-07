@@ -1,0 +1,2605 @@
+{
+  "version": 1,
+  "items": {
+    "us:0310747104": {
+      "url": "/assets/product-art/books.webp",
+      "label": "图书"
+    },
+    "us:0374300216": {
+      "url": "/assets/product-art/books.webp",
+      "label": "图书"
+    },
+    "us:0545439302": {
+      "url": "/assets/product-art/books.webp",
+      "label": "图书"
+    },
+    "us:1073478262": {
+      "url": "/assets/product-art/books.webp",
+      "label": "图书"
+    },
+    "us:1338255185": {
+      "url": "/assets/product-art/books.webp",
+      "label": "图书"
+    },
+    "us:1439145776": {
+      "url": "/assets/product-art/books.webp",
+      "label": "图书"
+    },
+    "us:1442489367": {
+      "url": "/assets/product-art/books.webp",
+      "label": "图书"
+    },
+    "us:1481467417": {
+      "url": "/assets/product-art/books.webp",
+      "label": "图书"
+    },
+    "us:1496382560": {
+      "url": "/assets/product-art/books.webp",
+      "label": "图书"
+    },
+    "us:1568585985": {
+      "url": "/assets/product-art/books.webp",
+      "label": "图书"
+    },
+    "us:1608311376": {
+      "url": "/assets/product-art/books.webp",
+      "label": "图书"
+    },
+    "us:165918570X": {
+      "url": "/assets/product-art/books.webp",
+      "label": "图书"
+    },
+    "us:1684511410": {
+      "url": "/assets/product-art/books.webp",
+      "label": "图书"
+    },
+    "us:1856175138": {
+      "url": "/assets/product-art/books.webp",
+      "label": "图书"
+    },
+    "us:1892366215": {
+      "url": "/assets/product-art/books.webp",
+      "label": "图书"
+    },
+    "us:B00008FQAD": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0002BBP7Y": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0002MABL4": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0006IX878": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0009EXOTQ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B000BZB56W": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B000GW46EI": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B000I1M6XA": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B000KA07OO": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B000NV87FG": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B000NW5S4I": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B000P2A422": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B000Q85ORK": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B000RB3XBA": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B000TZ0IQC": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B000TZWSV0": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B000U6AE32": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B000UK0XT8": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B000XR4KQU": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0011Z22ZE": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0013BL3LK": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0015MF8O0": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00166YCC4": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B001N1E9Y8": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B001OMK53K": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B001RXOOOM": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0025272PW": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0028PJ10K": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B002JLUY2M": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B002P5W4RU": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00359PS3M": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00362RS86": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B003ELYQJI": {
+      "url": "/assets/product-art/earbuds.webp",
+      "label": "入耳式耳机"
+    },
+    "us:B003L0XZMQ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0042P6KBC": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B004BCT8NS": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B004FK5XW6": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B004K9AZ1G": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B004Q0PH0I": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B004QREOYG": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0057BBKEW": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B005ATNN82": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B005E9LOUM": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B005ES6S0Y": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B005HG9ERW": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B005IPIKBI": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0062BCDI8": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0064O4ZRU": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B006CBD7UQ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B006T3249C": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B006WAVPEM": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0077YDE00": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00788GC6S": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B007CO1G2S": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B007FSD9TY": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B008437WB0": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B008CD5NO0": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B008F8E8MA": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B008OTEGI6": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B008VYVMUO": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B009M4MDW8": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B009NEH5UW": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B009R5Q51W": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B009RWUZPW": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B009S954J6": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00AEVZGSQ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00AR75HXQ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00B915M84": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00C0PF896": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00C6UWYRE": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00CCQWK6C": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00D97ZW7W": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00DYUOGYY": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00E0NP2SI": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00E4MTFJM": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00E8AF9LI": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00EB6OGN6": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00F968YPI": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00FZJOC1E": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00G5D62MG": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00GS8H2ZE": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00IJF9BZI": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00IKA6CMM": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00JGCBGZQ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00JLPABIG": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00JY1BX9I": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00KQ27TSI": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00KX3EW8U": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00L1ZCN0I": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00L4PYK4M": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00LGRXLWA": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00LU7B8X0": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00N243PTE": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00NB3P98G": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00P8GFBC8": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00PVEFFAK": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00QQKGWGE": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00R1RQIO2": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00STRC3QK": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00STU7R2W": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00TPKKS3A": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00V3MLR10": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00VF4GG1W": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00VQOWSA4": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00VYAENRG": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00W8KBGEY": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00WANG40U": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00WM1VPKE": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00X92BSNY": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00Y832XG4": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00YTXDNSU": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00ZCRNFLW": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00ZSSCDFO": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00ZXLB32U": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B011TQY36U": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B012GYRVWW": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0148G2R9S": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B015CFMFOG": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B015X3SCOY": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B016F1M04Q": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B016PN987Q": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B016WDB228": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B017MUWLO8": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01824Q8N8": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B018IQWET2": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B018YAQSJE": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0196UUATU": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01A6ND1LU": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01APT0JSI": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01AU1XES8": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01B5RF470": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01BLP9EHM": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01C14QNF8": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01C4F98W4": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01CIOTNI0": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01CYLO8UK": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01DG4K2E0": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01DJPC6PO": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01FG9XS5I": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01FQN03M0": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01GQ8ZC5M": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01GUDL3UG": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01IE0USMC": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01IPXQWUU": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01IRO24QS": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01J1WZENK": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01J99IW3O": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01JO5YEWG": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01JOCS236": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01K8CH1QA": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01KJMK4W2": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01LYD1JFX": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01LYDY8JE": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01LZ662EM": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01M0UJ2RY": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01M59QRWK": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01M5GIREY": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01MS4EXOS": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01MSAZVDS": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01MTOAHSA": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01MTWGMRR": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01MXJJTDV": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01MYY30P1": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01N6YEAQR": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01N8RBGPH": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01NAAPJ6R": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01NBM6JUV": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B06W2JXTB9": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B06X1F4H7Y": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B06XRJL1T6": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B06XXP8YFM": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B06XYGS1ZZ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B06Y155LJZ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B06Y41D4W5": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B06Y64HJMS": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B06ZZMSNV1": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07145HNFS": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B071G49PTX": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B071JYYZGR": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B071KH8D1S": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B071W3N4HH": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B071X1K4QG": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B072F3ZT57": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B072FH1QVS": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B072FVYPLT": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B072XXDHPK": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B072Y1X37K": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0736FZT8M": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B073BK4M9F": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B073CMFKYL": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B073DWL738": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B073PC2XDR": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B073Q4VHV2": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07474K6MH": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B074JL91PD": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B074NC44CF": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B074NXPGN1": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B074PZJWPQ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B074Q3TG54": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B075FD8CMM": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B075KM5HFK": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B076D7NSC7": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B076HTWJ21": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B076L3BJ95": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B076VRGDH9": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B077BMTXS3": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B077F155R7": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B077YVGTZK": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B077Z359JH": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0784PRBTN": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0788PPT8Q": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0788RJWMW": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B078C6NMK9": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B078J9F1Y1": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B078VWQHG5": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B078Y9LC62": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B078ZK2TX6": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0792G331G": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07979NV39": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B079T2CM5V": {
+      "url": "/assets/product-art/soda.webp",
+      "label": "瓶装饮料"
+    },
+    "us:B079ZBBWS7": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07B826PHT": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07B98W1XD": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07BB1RH8L": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07BC67KHB": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07BF1PMV2": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07BQKXTXY": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07BZHLS1G": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07C3ZDP3N": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07C44H5F9": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07C5KSD59": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07C6LHLKJ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07C71V97Z": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07CG5Q6Q3": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07CK4V7BV": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07CKRM6M8": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07CMG4HBB": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07CNN6PRK": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07CVYG26D": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07CYH8FLR": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07D2G13X4": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07D4B45YW": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07D4LLMGL": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07D6SMWFK": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07D75HDMX": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07D7PT121": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07D8RMSJ8": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07D9SRHSV": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07DK6BBGF": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07DLMQWS9": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07DR8PJD3": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07DW7RYD3": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07DXVNZZ6": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07FC8GDCJ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07FCXX4YL": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07FFBYXXT": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07FGBSF45": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07FMS9PN1": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07G5G6Z2L": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07G6ZXD2W": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07GSH4941": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07GT96NHX": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07GTGGLXN": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07GX7RN7D": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07GZMMZF8": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07GZTBPNT": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07H24W911": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07H2CKCNG": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07H372C7S": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07HFDNL3F": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07HG87D43": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07HHSVS9V": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07HKQRYC2": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07HPYF2FX": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07HS4J688": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07HXSBY8X": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07J31T4NC": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07JGK1YRP": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07JLX5LJD": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07JN1C64M": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07JN9JNVD": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07JVHJX2C": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07JVTXTM8": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07JYKCZ3W": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07JZ26XPQ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07JZ31N2C": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07K2K9WDL": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07K8RYLKY": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07KGTHDWV": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07KPLQQNR": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07KQZ3D6R": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07KSQZ8SC": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07KTY2HNP": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07KW9R91X": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07KXQ12CY": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07KXVW1SH": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07L5Z1KPM": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07L7P3XYW": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07L9FCL3Y": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07LB6H9TR": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07M6TB4Z3": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07M6XR5WM": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07M74XFM1": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07M7Y58RY": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07M944SXR": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07MDLYWRP": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07MDSLKNP": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07MHFZHDT": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07MJHBF62": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07MNG5S5P": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07MPC5ZKS": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07MTM3RGM": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07N64XFKQ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07N7D4HWK": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07N99GT3V": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07NGRCQ4L": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07NQ9GXRC": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07NY9VCZ3": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07P821Y58": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07PFKNBP1": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07PGKDDDJ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07PQLDKXJ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07PQQGBF5": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07PXTZGDG": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07Q32CZ1R": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07Q3VH41X": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07Q47PJTF": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07QF2XYYX": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07QHXLVD9": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07QMMJYHC": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07QPKZKL5": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07QR7F4KX": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07QSSY5M8": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07QT6J66G": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07RD9ZWFT": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07RY4JVM9": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07S4CV67J": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07S9XZYN2": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07SGBMKMM": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07SJ628LS": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07SJX5STX": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07ST5F5PH": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07T4SJVDF": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07TLL1H7F": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07TMDWNML": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07TT98325": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07V21QH46": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07V239R96": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07V27GWZP": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07V9YDF2W": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07VC4XD4T": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07VCV536J": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07VN8KZX1": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07VPHR6GD": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07VSW1MKF": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07VVRQRN7": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07VXLZRXX": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07WLQC3ZR": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07WWX1TL2": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07WZZ7MZT": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07X112ZGL": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07X31NR7B": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07XFFZXQN": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07XN8C79C": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07XRFB1NJ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07XXL4HN2": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07Y5TGZSK": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07YGTG1Z6": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07YXSCZD4": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07Z2815LG": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07Z4KXKYD": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07Z5DDNLQ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07Z9X29YG": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07ZJSG3ZH": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07ZPW8X5Z": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0812G92MG": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0814BT21X": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B081G92XTS": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B081NWYB7W": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B081VHC6YN": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B081ZVJJDN": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08246YQT6": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0828SJ3YC": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B082GLK9P8": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B082VGT98H": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B082WC93GW": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B082WNZFJ6": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B082XQ721W": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B083JGFWCX": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B083KJZGC5": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B083QSD359": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B083S6D6VW": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08436LCYX": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B084HP4CV1": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B084KXZVZL": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B084N5BH63": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B084RXTQ35": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0855VD5D3": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0858VS71K": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B085GHDQPJ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B085GHX94N": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0862GDW69": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B086J2YZHH": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B086R6F7YJ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B086TVNY9V": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0872TBMMR": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0874W4WT3": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0875F85TP": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B087QPF6ML": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0884MD6V4": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B088BH6D81": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B088H77KW4": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B088HFXQ57": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B088HHRZ4R": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B088MJFPTP": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B089D9Z3DX": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B089GNLNTS": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B089L8DG13": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08BYHVNCM": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08BZX58T4": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08C4VZ252": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08C7QP9DP": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08CD3CPT6": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08D3VSPDH": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08DCVSVZ1": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08DTJ7R3N": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08DV9ZN8S": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08F33CG87": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08G1HZ7CV": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08HQ2N235": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08JCLT34W": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08K2P6ZFB": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08KSKT279": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08KTPW6C9": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08KXMMMTZ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08L8F1B44": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08LVP3FY1": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08M25XPPH": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08MSYGYW7": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08NFNGTSW": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08NPHGFDN": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08NWMXN7X": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08PVSXL7J": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08PYRZ1MR": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08QF6K7DV": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08QRNHGPB": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08QWFWJR5": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08RRWN3V6": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08T92VFLD": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08VD3B1TK": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08VKRMXGZ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08VYJFHJ3": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08W1FDN63": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08WHZTYVJ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08XWN28C8": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08YN7GY8X": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08Z367MRZ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08ZJ2667M": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08ZSVQD3N": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B09197V113": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B091YSS1G2": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B092ZNGSTJ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0936YQF6G": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B093KTJVYG": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B094FQ7Y7M": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B094QH5MWN": {
+      "url": "/assets/product-art/mouse.webp",
+      "label": "鼠标"
+    },
+    "us:B095Y3BJ92": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B095YHVTTB": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0967CZ1NK": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B096RBQQ8W": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B096W4WKWZ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B097RNPXZC": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B097SY2HDB": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B097TLD2VH": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B099NB529Z": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B09B28N7XP": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B09B79HCBT": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B09C1M38QQ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B09D8XY8FR": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B09DLDN8JX": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B09DYHQ8GB": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B09F2WFD2H": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B09H2JNMZ9": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B09HGDM5NY": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B09HR4W8CK": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:1223062716": {
+      "url": "/assets/product-art/books.webp",
+      "label": "图书"
+    },
+    "us:B00006IEI4": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0000AH3RR": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0002AQ0BQ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B000BRTADK": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B000EXRSI0": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B003760Z90": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B003I24FJY": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0042F99PG": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0050P2PMQ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B005VVWBVY": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B006W6YHYQ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B008J8MJIQ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00APVXSM6": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00CM5SVO8": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00D8STBHY": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00F0KMLCK": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00H9FG1RK": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00K282KY4": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00P9U2EM8": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00RGYI55K": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00TV1A6IA": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00V5DG6IQ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00VB3W8YG": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B00YEBFV7S": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B011CBJGZK": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B011MIV3EU": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B014F6OE1U": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B014KFWUUS": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B014RQ1L46": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B016YKL5QW": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B017J9KNEC": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B017TF1ANE": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01ACFFY6C": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01AXCRBYC": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01DC6XTYC": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01E9HP1SU": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01EA5ADGQ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01F6XZ6BS": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01GSYA4K2": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01HTYH8YA": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01JHV064C": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01KNW9NPM": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01KXLESFI": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01L149GH6": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01L9HE4KE": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01LZSA84J": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01M8FUUSJ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01MDLE5ZJ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01MPXT91T": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B01N074ELB": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B06WP6427N": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B06XHV9BFC": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B06XW6WLKP": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B06Y6KJKR9": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B06ZYTPJBP": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0718WMFC6": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B071VQJDC3": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B071WDD92N": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0722QR3FM": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B072QGQVQ5": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07576NZFW": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0757NV5D5": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B075DJF8XR": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B075F54FGM": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B075QZHDTF": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B075VT99XF": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B075W6MZ5W": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B075WQPKNK": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B076PGGKTN": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0775ZBQC8": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07799N954": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B077JSSXYX": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B077SY92QS": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B078D7HSHM": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B078GZV9JM": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B078J2Y9T7": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B078NTG1V5": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B078VPHLKM": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B078YRKZFM": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0791V11PS": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0792H8FBF": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0796PTVLR": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B079FQBFLP": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B079J71BZF": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B079RJ4Y7B": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B079S37WXN": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07B3RXKGB": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07BN6BX22": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07BPMTVPX": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07CK58RPN": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07D2M2H86": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07D37CVRX": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07D9VB36M": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07DHHYLRT": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07DKDLBT1": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07DR5QRY8": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07F83WNLM": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07G5XK3RJ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07GB3NVN1": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07GMW2WSN": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07GX3PWNK": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07GXJZVQW": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07H3T97P5": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07H9PZDQW": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07JMHJZYN": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07K6F2L9F": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07KM2WKSK": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07MD1PB23": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07MGXHT74": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07MP17NCM": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07MP7Q4FG": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07NPWPB23": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07P2F2YHT": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07PDK51Q5": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07PV4RRXD": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07QNJZDQ3": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07QTHK8K9": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07R6663QG": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07S2ZZB9G": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07S8Y35ML": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07SF5NHD9": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07SH4RKQQ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07SZ7NL8B": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07TBHWJ8Z": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07TXBB49X": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07VCVDRKG": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07VQL18Y1": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07W7CNMTF": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07X62WVM4": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07X6HWYY9": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B07YDK235G": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B082PN4X5J": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B082PSPQ91": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B082SB7FBJ": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B083BNGNT8": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B083QGM5CS": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B084RJ9P7Q": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B084VLRC9D": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B0874GPJ98": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B088D2ZZ6G": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B088RG8CJD": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08GZRMGC4": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08HP6J487": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08NH7SJD2": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08TC7TFZ9": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08ZMJH1L3": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B08ZN3LT5Y": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B095BZRW4K": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    },
+    "us:B095SGFSFL": {
+      "url": "/assets/product-art/parcel.webp",
+      "label": "包装"
+    }
+  }
+}

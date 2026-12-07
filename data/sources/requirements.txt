@@ -1,3 +1,5 @@
 # Install after deploy/local-env.ps1 has configured E-drive caches.
 # Source preparation only; independent from online model serving dependencies.
 pyarrow==20.0.0
+Pillow==13.0.0
+requests==2.34.2

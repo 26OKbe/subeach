@@ -526,9 +526,10 @@ export const api = {
     offset = 0,
     modelId = "bm25-product",
     signal?: AbortSignal,
+    category = "",
   ) =>
     request<ProductResults>(
-      `/products?q=${encodeURIComponent(query)}&offset=${offset}&limit=12&modelId=${encodeURIComponent(modelId)}`,
+      `/products?q=${encodeURIComponent(query)}&offset=${offset}&limit=12&modelId=${encodeURIComponent(modelId)}${category ? "&category=" + encodeURIComponent(category) : ""}`,
       isProductResults,
       { signal },
     ),

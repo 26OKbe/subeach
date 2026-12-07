@@ -13,13 +13,14 @@ try {
   await page.getByRole('button',{name:'商品资料',exact:true}).click();
   await page.locator('.product-card').first().waitFor();
   const catalog=await (await page.request.get(`${baseURL}/api/v1/products`)).json();
-  assert.equal(catalog.catalogTotal,500);
+  const categoryCatalog=await (await page.request.get(`${baseURL}/assets/product-categories.json`)).json();
+  assert.equal(catalog.catalogTotal,Object.keys(categoryCatalog.items).length);
   assert.equal(catalog.items.every(item=>item.sourceDataset==='Amazon ESCI'&&item.datasetRevision.length===40),true);
   assert.equal(catalog.items.some(item=>'price' in item || 'inventory' in item),false);
   const first=await page.locator('.product-card strong').first().textContent();
   await page.getByRole('button',{name:'下一页',exact:true}).click();
   await page.waitForFunction(previous=>document.querySelector('.product-card strong')?.textContent!==previous,first);
-  checks.push('real-500-product-catalog-provenance-pagination-no-invented-price');
+  checks.push('full-product-catalog-provenance-pagination-no-invented-price');
   await page.getByLabel('搜索真实商品').fill('Panasonic ErgoFit Wired Earbuds');
   const searchResponse=page.waitForResponse(response=>response.url().includes('/api/v1/products?q=Panasonic'));
   await page.getByRole('button',{name:'搜索商品',exact:true}).click();

@@ -8,7 +8,9 @@ import AsyncButton from "../feedback/AsyncButton.vue";
 import ProgressNotice from "../feedback/ProgressNotice.vue";
 
 import ProductDetailDialog from "./ProductDetailDialog.vue";
-defineProps<{ chatBusy: boolean }>();
+import ProductPicture from "./ProductPicture.vue";
+import { useProductCategories } from "../../composables/useProductCategories";
+const props = defineProps<{ chatBusy: boolean; initialCategory?: string }>();
 defineEmits<{ consult: [product: Product] }>();
 
 interface SearchSnapshot {
@@ -16,6 +18,7 @@ interface SearchSnapshot {
   modelId: string;
   modelLabel: string;
   offset: number;
+  category: string;
 }
 interface Comparison {
   id: string;
@@ -30,7 +33,16 @@ const query = ref("");
 const loading = ref(false);
 const loadingLabel = ref("正在查找商品");
 const error = ref("");
-const selected = ref<Product>();
+const detail = ref<{ id: string; record?: Product }>();
+const { categories, categoriesLoading, categoriesFailed, loadCategories } =
+  useProductCategories();
+const category = ref(props.initialCategory ?? "");
+const activeCategory = computed(() =>
+  categories.value.find((item) => item.id === category.value),
+);
+function categoryLabel(id: string) {
+  return categories.value.find((item) => item.id === id)?.label ?? "所选品类";
+}
 const result = ref<ProductResults>();
 const submitted = ref<SearchSnapshot>();
 const lastSearch = ref<SearchSnapshot>();
@@ -74,6 +86,7 @@ async function performSearch(snapshot: SearchSnapshot, announce = true) {
       request.offset,
       request.modelId,
       controller.signal,
+      request.category,
     );
     if (
       disposed ||
@@ -124,6 +137,7 @@ function search(announce = true) {
         readyModels.value.find((model) => model.id === modelId.value)?.label ??
         modelId.value,
       offset: 0,
+      category: category.value,
     },
     announce,
   );
@@ -133,6 +147,16 @@ function changePage(offset: number) {
   if (!submitted.value) return;
   // Page navigation belongs to the displayed search, not to the editable draft.
   return performSearch({ ...submitted.value, offset });
+}
+
+function changeCategory(event: Event) {
+  category.value = (event.target as HTMLSelectElement).value;
+  if (category.value) modelId.value = "bm25-product";
+  query.value = "";
+  comparisons.value = [];
+  comparedQuery.value = "";
+  comparisonError.value = "";
+  void search();
 }
 
 function retrySearch() {
@@ -157,7 +181,9 @@ async function refreshModels(announce = true) {
       return;
     models.value = response.items;
     if (!readyModels.value.some((model) => model.id === modelId.value)) {
-      modelId.value = readyModels.value[0]?.id ?? "";
+      modelId.value = category.value
+        ? "bm25-product"
+        : (readyModels.value[0]?.id ?? "");
     }
     if (!readyModels.value.length) {
       modelsError.value = "暂时没有已就绪的商品检索模型，请稍后刷新。";
@@ -188,11 +214,18 @@ async function refreshModels(announce = true) {
 }
 
 function open(product: Product) {
-  selected.value = product;
+  detail.value = { id: product.id, record: product };
 }
 
 async function runComparisons(ids: string[]) {
-  if (disposed || busy.value || modelsLoading.value || !ids.length) return;
+  if (
+    disposed ||
+    busy.value ||
+    modelsLoading.value ||
+    category.value ||
+    !ids.length
+  )
+    return;
   comparing.value = true;
   comparisonError.value = "";
   const controller = new AbortController();
@@ -309,6 +342,39 @@ onUnmounted(() => {
       <span class="semantic-tag research">ESCI · 英文资料</span>
     </div>
     <p class="product-context">历史商品资料，未收录实时价格与库存。</p>
+    <div class="category-bar">
+      <label
+        >商品品类
+        <select
+          :value="category"
+          :disabled="
+            busy || modelsLoading || categoriesLoading || !categories.length
+          "
+          @change="changeCategory"
+          aria-label="商品品类"
+        >
+          <option value="">全部品类</option>
+          <option v-for="item in categories" :key="item.id" :value="item.id">
+            {{ item.label }}
+          </option>
+        </select>
+      </label>
+      <button
+        v-if="activeCategory?.featuredId"
+        class="text-button"
+        type="button"
+        @click="detail = { id: activeCategory.featuredId }"
+      >
+        查看本类推荐
+      </button>
+      <small v-if="category">类内使用关键词检索</small>
+      <span v-if="categoriesFailed" role="status"
+        >品类暂未加载
+        <button class="text-button" @click="loadCategories">
+          重试品类
+        </button></span
+      >
+    </div>
     <form
       class="product-search"
       :aria-busy="loading"
@@ -327,7 +393,7 @@ onUnmounted(() => {
       <select
         v-model="modelId"
         aria-label="商品检索模型"
-        :disabled="busy || modelsLoading || !readyModels.length"
+        :disabled="busy || modelsLoading || !readyModels.length || !!category"
       >
         <option v-if="!models.length" :value="modelId">
           {{ modelsLoading ? "正在加载模型…" : "暂无可用模型" }}
@@ -356,7 +422,11 @@ onUnmounted(() => {
         :busy="comparing"
         busy-label="正在对照…"
         :disabled="
-          loading || modelsLoading || !query.trim() || readyModels.length < 2
+          loading ||
+          modelsLoading ||
+          !query.trim() ||
+          readyModels.length < 2 ||
+          !!category
         "
         @click="compare"
         >同题对比已就绪模型</AsyncButton
@@ -493,7 +563,10 @@ onUnmounted(() => {
       <span class="semantic-tag info">{{ result.searchMethod }}</span>
     </div>
     <p v-if="submitted" class="product-result-context" role="status">
-      当前结果：{{ submitted.query ? `“${submitted.query}”` : "全部商品" }} ·
+      当前结果：{{
+        submitted.category ? categoryLabel(submitted.category) : "全部商品"
+      }}
+      <template v-if="submitted.query"> · “{{ submitted.query }}”</template> ·
       {{ submitted.modelLabel }}
     </p>
     <div v-if="!loading && result?.status === 'not-loaded'" class="task-empty">
@@ -527,6 +600,11 @@ onUnmounted(() => {
         :disabled="loading"
         @click="open(product)"
       >
+        <ProductPicture
+          class="catalog-picture"
+          :product-id="product.id"
+          :title="product.title"
+        />
         <span class="product-brand"
           ><Box :size="16" />{{ product.brand || "品牌未提供" }}</span
         >
@@ -564,17 +642,58 @@ onUnmounted(() => {
     </div>
     <p v-if="result" class="task-storage-note">{{ result.notice }}</p>
     <ProductDetailDialog
-      v-if="selected"
-      :product-id="selected.id"
-      :record="selected"
+      v-if="detail"
+      :product-id="detail.id"
+      :record="detail.record"
       :chat-busy="chatBusy"
-      @close="selected = undefined"
+      @close="detail = undefined"
       @consult="$emit('consult', $event)"
     />
   </section>
 </template>
 
 <style scoped>
+.category-bar,
+.category-bar label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.category-bar {
+  flex-wrap: wrap;
+  margin: 14px 0 10px;
+  font-size: var(--font-body);
+}
+.category-bar label {
+  font-weight: var(--weight-semibold);
+}
+.category-bar small,
+.category-bar span {
+  font-size: var(--font-caption);
+  color: var(--text-secondary);
+}
+.category-bar select {
+  border: 1px solid #dbe3ec;
+  border-radius: 6px;
+  padding: 6px 9px;
+  font: inherit;
+  color: var(--text);
+  background: white;
+}
+.product-card {
+  display: grid;
+  grid-template-columns: clamp(84px, 24%, 130px) minmax(0, 1fr);
+  gap: 3px 14px;
+}
+.catalog-picture {
+  grid-column: 1;
+  grid-row: 1 / span 4;
+  align-self: center;
+  --picture-height: 118px;
+}
+.product-card > :not(.catalog-picture) {
+  grid-column: 2;
+}
 .product-feedback {
   display: flex;
   align-items: center;

@@ -81,6 +81,14 @@ function aboutKeydown(event: KeyboardEvent) {
 onUnmounted(() => window.removeEventListener("keydown", aboutKeydown));
 const selectedSource = ref<Source>();
 const productDetailId = ref<string>();
+const browseCategory = ref("");
+function browseProducts(category = "") {
+  browseCategory.value = category;
+  chat.navigate("products");
+}
+watch(chat.page, (current) => {
+  if (current !== "products") browseCategory.value = "";
+});
 function openSource(source: Source) {
   if (source.sourceType === "product") productDetailId.value = source.faqId;
   else selectedSource.value = source;
@@ -187,7 +195,7 @@ const {
               v-if="!preview"
               :disabled="loading"
               @select="chat.selectProduct"
-              @browse="chat.navigate('products')"
+              @browse="browseProducts"
           /></template>
         </MessageList>
         <div v-if="todoFeedback" class="todo-feedback" role="status">
@@ -307,6 +315,7 @@ const {
       />
       <ProductBrowser
         v-else-if="page === 'products'"
+        :initial-category="browseCategory"
         :chat-busy="loading || preview"
         @consult="chat.selectProduct"
       />

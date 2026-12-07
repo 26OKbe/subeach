@@ -30,4 +30,5 @@ faq:
   online-latency-path: ${FAQ_ONLINE_LATENCY_PATH:../experiments/benchmarks/online-latency.json}
   experiment-collections-path: ${FAQ_EXPERIMENT_COLLECTIONS_PATH:../experiments/benchmarks/collections}
   products-path: ${FAQ_PRODUCTS_PATH:../data/processed/esci-us-products-v1/products.demo.jsonl}
+  product-categories-path: ${FAQ_PRODUCT_CATEGORIES_PATH:}
   product-worker-url: ${FAQ_PRODUCT_WORKER_URL:http://127.0.0.1:8092}

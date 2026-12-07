@@ -2,6 +2,7 @@
 import { computed, onMounted, onUnmounted, ref } from "vue";
 import { ExternalLink, X } from "@lucide/vue";
 import { api, errorMessage, type Product } from "../../api/client";
+import ProductPicture from "./ProductPicture.vue";
 const props = withDefaults(
   defineProps<{
     productId: string;
@@ -78,16 +79,25 @@ onUnmounted(() => controller.abort());
       <span class="semantic-tag research"
         >历史商品信息 · {{ product.locale.toUpperCase() }}</span
       >
-      <h2 id="product-title">{{ product.title }}</h2>
-      <button
-        v-if="canConsult"
-        type="button"
-        class="primary-button consult-product"
-        :disabled="chatBusy"
-        @click="emit('consult', product)"
-      >
-        咨询这件商品
-      </button>
+      <div class="product-summary">
+        <ProductPicture
+          :product-id="product.id"
+          :title="product.title"
+          detail
+        />
+        <div>
+          <h2 id="product-title">{{ product.title }}</h2>
+          <button
+            v-if="canConsult"
+            type="button"
+            class="primary-button consult-product"
+            :disabled="chatBusy"
+            @click="emit('consult', product)"
+          >
+            咨询这件商品
+          </button>
+        </div>
+      </div>
       <dl class="product-attributes">
         <div>
           <dt>品牌</dt>
@@ -125,7 +135,23 @@ onUnmounted(() => controller.abort());
   </dialog>
 </template>
 <style scoped>
-.consult-product {
-  margin-bottom: 14px;
+.product-summary {
+  display: grid;
+  grid-template-columns: minmax(135px, 34%) minmax(0, 1fr);
+  align-items: center;
+  gap: 20px;
+  margin: 16px 0;
+}
+.product-summary h2 {
+  margin: 0 0 12px;
+}
+.product-summary .consult-product {
+  margin: 0;
+}
+@media (max-width: 550px) {
+  .product-summary {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
 }
 </style>

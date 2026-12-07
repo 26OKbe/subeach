@@ -75,11 +75,11 @@ compare 不读取／创建业务 HttpSession，每项使用独立 `compare-<UUID
 
 `@RequestParam(defaultValue=...)` 对省略或空 query 参数采用默认值；非整数分页由 Spring 返回 400。q 为空白时不调用神经推理，但 modelId 仍先验证是否可用。关键词／浏览可分页；神经搜索只返回前 limit 个候选，不能翻到 offset>0。
 
-返回 status、items、total、catalogTotal、offset、limit、searchMethod、modelId、modelVersion、resultKind、notice。`resultKind=matches` 时 total 为匹配／浏览总量；`ranked-candidates` 时 total **仅为本次返回候选数**，不是全库语义命中总数。资料文件不存在可返回 `status=not-loaded`、空 items、零计数；读取失败为 503。当前展示库为 500 件，但代码允许最多 5,000 条，调用者不应把 catalogTotal 固定为 500。
+返回 status、items、total、catalogTotal、offset、limit、searchMethod、modelId、modelVersion、resultKind、notice。`resultKind=matches` 时 total 为匹配／浏览总量；`ranked-candidates` 时 total **仅为本次返回候选数**，不是全库语义命中总数。资料文件不存在可返回 `status=not-loaded`、空 items、零计数；读取失败为 503。展示目录现有 650 件，客户端按 catalogTotal 展示。可传 category 筛选，服务端先按真实品类限定匹配再分页，total 表示类内匹配数，catalogTotal 仍为整库数量。分类浏览和类内 BM25 搜索均可分页。未知品类及带搜索词的神经检索与品类组合返回 400。
 
 Product 字段为 id、title、brand、description、locale、sourceUrl、sourceDataset、datasetRevision、snapshotNote、attributes。缺失品牌／说明等输出空字符串；来源链接可能为空，使用前检查。attributes 为字符串键值，最多 20 项。`retrievalText` 是内部索引字段，未暴露在 Product DTO；价格、库存、订单和本店售后政策不补写。商品详情不存在返回 404；模型返回未知目录 ID 使搜索返回 502，不能当作普通空结果。
 
-商品 worker 默认 loopback `8092`，只接纳 stage 以 `product-search-` 开头的 ready 项；清单接口不透传 stage 字段，Java 内部负责隔离。离线时只保留 `bm25-product`，不造神经占位成功。商品清单／推理／连接超时分别为 750 ms／5 s／300 ms，商品网关另有 4 个并发许可。在线 500 件资料排序与 ESCI 每查询人工标注候选评测属于不同任务。
+商品 worker 默认 loopback `8092`，只接纳 stage 以 `product-search-` 开头的 ready 项；清单接口不透传 stage 字段，Java 内部负责隔离。离线时只保留 `bm25-product`，不造神经占位成功。商品清单／推理／连接超时分别为 750 ms／5 s／300 ms，商品网关另有 4 个并发许可。在线展示目录排序与 ESCI 每查询人工标注候选评测属于不同任务。
 
 ## 5. 实验集合和空值
 
