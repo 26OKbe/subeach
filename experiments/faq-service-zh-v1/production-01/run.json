@@ -1,0 +1,37 @@
+{
+  "startedUTC": "2026-12-07T08:02:56+00:00",
+  "state": "complete",
+  "endpoint": "https://faq.43.165.172.6.sslip.io/api/v1",
+  "inputSHA256": {
+    "cases.jsonl": "a94c6a253b6015f5f8db2c489d18d78e8d60ebb5aae81a6aeb4f06b24fb7490d",
+    "rubric.json": "ce397e49b50ea9a1ad5eab1b163e79e33ffd6c51ffabcec6f6f17107c4ba5eb6"
+  },
+  "knowledgeSHA256": "4ead323cfb9095e557c475db1bb63f3c986e6fe3afdd179038dcf7abc317164d",
+  "runnerSHA256": "9728fd08ff62f81fe820ed24947436d66e42e243a8bcabcbcdc39e1b32e75c90",
+  "requestsVersion": "2.34.2",
+  "models": [
+    {
+      "id": "bm25",
+      "label": "BM25 开发基线",
+      "status": "ready",
+      "modelVersion": "lucene-bm25-0.1",
+      "stage": "development-baseline",
+      "calibrated": false
+    },
+    {
+      "id": "bge-finetune-webfaq-expanded-s42",
+      "label": "BGE 中文 · 扩量 FAQ 适配",
+      "status": "ready",
+      "modelVersion": "bge-finetune-webfaq-expanded-s42",
+      "stage": "webfaq-expanded-development-bm25-guard-uncalibrated",
+      "calibrated": false
+    }
+  ],
+  "delayAfterRequestSeconds": 0.55,
+  "timeoutSeconds": 15.0,
+  "ordering": "case order; model order alternates by case; new cookie jar and session per case/model",
+  "postRetries": 0,
+  "expectedPredictions": 176,
+  "completedUTC": "2026-12-07T08:05:09+00:00",
+  "predictionsSHA256": "750c37da0a230bc24cb53854b681bfdffebaffd5021261bbf663285bb5999023"
+}

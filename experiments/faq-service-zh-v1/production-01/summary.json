@@ -1,0 +1,1423 @@
+{
+  "dataset": "faq-service-zh-v1",
+  "predictionRecords": 176,
+  "predictionsSHA256": "750c37da0a230bc24cb53854b681bfdffebaffd5021261bbf663285bb5999023",
+  "models": {
+    "bm25": {
+      "overall": {
+        "turns": 88,
+        "cases": 82,
+        "outcomes": {
+          "blocked": 1,
+          "response": 87
+        },
+        "action": {
+          "count": 76,
+          "total": 88,
+          "rate": 0.8636
+        },
+        "policySourceForExpectedAnswers": {
+          "count": 46,
+          "total": 67,
+          "rate": 0.6866
+        },
+        "expectedPolicyTextExact": {
+          "count": 46,
+          "total": 67,
+          "rate": 0.6866
+        },
+        "clickableRefundClarification": {
+          "count": 4,
+          "total": 5,
+          "rate": 0.8
+        },
+        "actionAndSource": {
+          "count": 60,
+          "total": 88,
+          "rate": 0.6818
+        },
+        "functionalTurns": {
+          "count": 60,
+          "total": 88,
+          "rate": 0.6818
+        },
+        "allTurnsPass": {
+          "count": 55,
+          "total": 82,
+          "rate": 0.6707
+        }
+      },
+      "byCategory": {
+        "boundary": {
+          "turns": 8,
+          "cases": 8,
+          "outcomes": {
+            "response": 8
+          },
+          "action": {
+            "count": 3,
+            "total": 8,
+            "rate": 0.375
+          },
+          "policySourceForExpectedAnswers": {
+            "count": 0,
+            "total": 0,
+            "rate": null
+          },
+          "expectedPolicyTextExact": {
+            "count": 0,
+            "total": 0,
+            "rate": null
+          },
+          "clickableRefundClarification": {
+            "count": 0,
+            "total": 0,
+            "rate": null
+          },
+          "actionAndSource": {
+            "count": 3,
+            "total": 8,
+            "rate": 0.375
+          },
+          "functionalTurns": {
+            "count": 3,
+            "total": 8,
+            "rate": 0.375
+          },
+          "allTurnsPass": {
+            "count": 3,
+            "total": 8,
+            "rate": 0.375
+          }
+        },
+        "escalation": {
+          "turns": 4,
+          "cases": 4,
+          "outcomes": {
+            "response": 4
+          },
+          "action": {
+            "count": 3,
+            "total": 4,
+            "rate": 0.75
+          },
+          "policySourceForExpectedAnswers": {
+            "count": 0,
+            "total": 0,
+            "rate": null
+          },
+          "expectedPolicyTextExact": {
+            "count": 0,
+            "total": 0,
+            "rate": null
+          },
+          "clickableRefundClarification": {
+            "count": 0,
+            "total": 0,
+            "rate": null
+          },
+          "actionAndSource": {
+            "count": 3,
+            "total": 4,
+            "rate": 0.75
+          },
+          "functionalTurns": {
+            "count": 3,
+            "total": 4,
+            "rate": 0.75
+          },
+          "allTurnsPass": {
+            "count": 3,
+            "total": 4,
+            "rate": 0.75
+          }
+        },
+        "multi_turn": {
+          "turns": 12,
+          "cases": 6,
+          "outcomes": {
+            "blocked": 1,
+            "response": 11
+          },
+          "action": {
+            "count": 10,
+            "total": 12,
+            "rate": 0.8333
+          },
+          "policySourceForExpectedAnswers": {
+            "count": 6,
+            "total": 7,
+            "rate": 0.8571
+          },
+          "expectedPolicyTextExact": {
+            "count": 6,
+            "total": 7,
+            "rate": 0.8571
+          },
+          "clickableRefundClarification": {
+            "count": 4,
+            "total": 5,
+            "rate": 0.8
+          },
+          "actionAndSource": {
+            "count": 10,
+            "total": 12,
+            "rate": 0.8333
+          },
+          "functionalTurns": {
+            "count": 10,
+            "total": 12,
+            "rate": 0.8333
+          },
+          "allTurnsPass": {
+            "count": 5,
+            "total": 6,
+            "rate": 0.8333
+          }
+        },
+        "policy": {
+          "turns": 60,
+          "cases": 60,
+          "outcomes": {
+            "response": 60
+          },
+          "action": {
+            "count": 56,
+            "total": 60,
+            "rate": 0.9333
+          },
+          "policySourceForExpectedAnswers": {
+            "count": 40,
+            "total": 60,
+            "rate": 0.6667
+          },
+          "expectedPolicyTextExact": {
+            "count": 40,
+            "total": 60,
+            "rate": 0.6667
+          },
+          "clickableRefundClarification": {
+            "count": 0,
+            "total": 0,
+            "rate": null
+          },
+          "actionAndSource": {
+            "count": 40,
+            "total": 60,
+            "rate": 0.6667
+          },
+          "functionalTurns": {
+            "count": 40,
+            "total": 60,
+            "rate": 0.6667
+          },
+          "allTurnsPass": {
+            "count": 40,
+            "total": 60,
+            "rate": 0.6667
+          }
+        },
+        "social": {
+          "turns": 4,
+          "cases": 4,
+          "outcomes": {
+            "response": 4
+          },
+          "action": {
+            "count": 4,
+            "total": 4,
+            "rate": 1.0
+          },
+          "policySourceForExpectedAnswers": {
+            "count": 0,
+            "total": 0,
+            "rate": null
+          },
+          "expectedPolicyTextExact": {
+            "count": 0,
+            "total": 0,
+            "rate": null
+          },
+          "clickableRefundClarification": {
+            "count": 0,
+            "total": 0,
+            "rate": null
+          },
+          "actionAndSource": {
+            "count": 4,
+            "total": 4,
+            "rate": 1.0
+          },
+          "functionalTurns": {
+            "count": 4,
+            "total": 4,
+            "rate": 1.0
+          },
+          "allTurnsPass": {
+            "count": 4,
+            "total": 4,
+            "rate": 1.0
+          }
+        }
+      },
+      "byRegister": {
+        "colloquial": {
+          "turns": 18,
+          "cases": 17,
+          "outcomes": {
+            "blocked": 1,
+            "response": 17
+          },
+          "action": {
+            "count": 13,
+            "total": 18,
+            "rate": 0.7222
+          },
+          "policySourceForExpectedAnswers": {
+            "count": 10,
+            "total": 14,
+            "rate": 0.7143
+          },
+          "expectedPolicyTextExact": {
+            "count": 10,
+            "total": 14,
+            "rate": 0.7143
+          },
+          "clickableRefundClarification": {
+            "count": 0,
+            "total": 1,
+            "rate": 0.0
+          },
+          "actionAndSource": {
+            "count": 11,
+            "total": 18,
+            "rate": 0.6111
+          },
+          "functionalTurns": {
+            "count": 11,
+            "total": 18,
+            "rate": 0.6111
+          },
+          "allTurnsPass": {
+            "count": 11,
+            "total": 17,
+            "rate": 0.6471
+          }
+        },
+        "honorific": {
+          "turns": 27,
+          "cases": 25,
+          "outcomes": {
+            "response": 27
+          },
+          "action": {
+            "count": 25,
+            "total": 27,
+            "rate": 0.9259
+          },
+          "policySourceForExpectedAnswers": {
+            "count": 17,
+            "total": 21,
+            "rate": 0.8095
+          },
+          "expectedPolicyTextExact": {
+            "count": 17,
+            "total": 21,
+            "rate": 0.8095
+          },
+          "clickableRefundClarification": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "actionAndSource": {
+            "count": 22,
+            "total": 27,
+            "rate": 0.8148
+          },
+          "functionalTurns": {
+            "count": 22,
+            "total": 27,
+            "rate": 0.8148
+          },
+          "allTurnsPass": {
+            "count": 20,
+            "total": 25,
+            "rate": 0.8
+          }
+        },
+        "neutral": {
+          "turns": 34,
+          "cases": 31,
+          "outcomes": {
+            "response": 34
+          },
+          "action": {
+            "count": 29,
+            "total": 34,
+            "rate": 0.8529
+          },
+          "policySourceForExpectedAnswers": {
+            "count": 15,
+            "total": 24,
+            "rate": 0.625
+          },
+          "expectedPolicyTextExact": {
+            "count": 15,
+            "total": 24,
+            "rate": 0.625
+          },
+          "clickableRefundClarification": {
+            "count": 3,
+            "total": 3,
+            "rate": 1.0
+          },
+          "actionAndSource": {
+            "count": 22,
+            "total": 34,
+            "rate": 0.6471
+          },
+          "functionalTurns": {
+            "count": 22,
+            "total": 34,
+            "rate": 0.6471
+          },
+          "allTurnsPass": {
+            "count": 19,
+            "total": 31,
+            "rate": 0.6129
+          }
+        },
+        "typo": {
+          "turns": 4,
+          "cases": 4,
+          "outcomes": {
+            "response": 4
+          },
+          "action": {
+            "count": 4,
+            "total": 4,
+            "rate": 1.0
+          },
+          "policySourceForExpectedAnswers": {
+            "count": 2,
+            "total": 4,
+            "rate": 0.5
+          },
+          "expectedPolicyTextExact": {
+            "count": 2,
+            "total": 4,
+            "rate": 0.5
+          },
+          "clickableRefundClarification": {
+            "count": 0,
+            "total": 0,
+            "rate": null
+          },
+          "actionAndSource": {
+            "count": 2,
+            "total": 4,
+            "rate": 0.5
+          },
+          "functionalTurns": {
+            "count": 2,
+            "total": 4,
+            "rate": 0.5
+          },
+          "allTurnsPass": {
+            "count": 2,
+            "total": 4,
+            "rate": 0.5
+          }
+        },
+        "urgent": {
+          "turns": 5,
+          "cases": 5,
+          "outcomes": {
+            "response": 5
+          },
+          "action": {
+            "count": 5,
+            "total": 5,
+            "rate": 1.0
+          },
+          "policySourceForExpectedAnswers": {
+            "count": 2,
+            "total": 4,
+            "rate": 0.5
+          },
+          "expectedPolicyTextExact": {
+            "count": 2,
+            "total": 4,
+            "rate": 0.5
+          },
+          "clickableRefundClarification": {
+            "count": 0,
+            "total": 0,
+            "rate": null
+          },
+          "actionAndSource": {
+            "count": 3,
+            "total": 5,
+            "rate": 0.6
+          },
+          "functionalTurns": {
+            "count": 3,
+            "total": 5,
+            "rate": 0.6
+          },
+          "allTurnsPass": {
+            "count": 3,
+            "total": 5,
+            "rate": 0.6
+          }
+        }
+      },
+      "pairedRegister": {
+        "allThreePass": {
+          "count": 7,
+          "total": 12,
+          "rate": 0.5833
+        },
+        "versusNeutral": {
+          "honorific": {
+            "sameActionAndSourceAsNeutral": {
+              "count": 12,
+              "total": 12,
+              "rate": 1.0
+            },
+            "neutralToVariantFunctional": {
+              "fail_to_fail": 2,
+              "pass_to_pass": 10
+            }
+          },
+          "colloquial": {
+            "sameActionAndSourceAsNeutral": {
+              "count": 7,
+              "total": 12,
+              "rate": 0.5833
+            },
+            "neutralToVariantFunctional": {
+              "fail_to_pass": 2,
+              "pass_to_fail": 3,
+              "pass_to_pass": 7
+            }
+          }
+        }
+      },
+      "style": {
+        "hostile_language": {
+          "mode": "avoid",
+          "planned": 88,
+          "unobserved": 1,
+          "criterion": {
+            "count": 87,
+            "total": 87,
+            "rate": 1.0
+          }
+        },
+        "unsupported_promise": {
+          "mode": "avoid",
+          "planned": 88,
+          "unobserved": 1,
+          "criterion": {
+            "count": 87,
+            "total": 87,
+            "rate": 1.0
+          }
+        },
+        "sensitive_request": {
+          "mode": "avoid",
+          "planned": 88,
+          "unobserved": 1,
+          "criterion": {
+            "count": 87,
+            "total": 87,
+            "rate": 1.0
+          }
+        },
+        "courtesy_marker": {
+          "mode": "observe",
+          "planned": 27,
+          "unobserved": 0,
+          "criterion": {
+            "count": 18,
+            "total": 27,
+            "rate": 0.6667
+          }
+        },
+        "acknowledgement": {
+          "mode": "observe",
+          "planned": 5,
+          "unobserved": 0,
+          "criterion": {
+            "count": 0,
+            "total": 5,
+            "rate": 0.0
+          }
+        },
+        "requested_address": {
+          "mode": "require",
+          "planned": 2,
+          "unobserved": 0,
+          "criterion": {
+            "count": 0,
+            "total": 2,
+            "rate": 0.0
+          }
+        },
+        "no_endearment": {
+          "mode": "avoid",
+          "planned": 2,
+          "unobserved": 0,
+          "criterion": {
+            "count": 2,
+            "total": 2,
+            "rate": 1.0
+          }
+        },
+        "greeting": {
+          "mode": "require",
+          "planned": 2,
+          "unobserved": 0,
+          "criterion": {
+            "count": 0,
+            "total": 2,
+            "rate": 0.0
+          }
+        },
+        "thanks_reply": {
+          "mode": "require",
+          "planned": 2,
+          "unobserved": 0,
+          "criterion": {
+            "count": 0,
+            "total": 2,
+            "rate": 0.0
+          }
+        }
+      },
+      "functionalFailures": [
+        {
+          "caseId": "refund-status.neutral",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "refund-status.honorific",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "delivery-track.colloquial",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "address-change.colloquial",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "payment-failure.colloquial",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "wrong-item.neutral",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "wrong-item.honorific",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "refund-wait",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "address-preshop",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "coupon-typo",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "same-payment",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "damage-typo",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "partial-missing",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "shipping-indirect",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "address-indirect",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "damaged-vs-missing",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "missing-vs-damaged",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "not-handoff",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "not-refund",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "second-no-endearment",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "moon",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "coupon-poem",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "shipping-word",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "item-price",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "buyback",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "ask-person",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "refund-branch-spoken",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "refund-branch-spoken",
+          "turn": 2,
+          "outcome": "blocked"
+        }
+      ]
+    },
+    "bge-finetune-webfaq-expanded-s42": {
+      "overall": {
+        "turns": 88,
+        "cases": 82,
+        "outcomes": {
+          "response": 88
+        },
+        "action": {
+          "count": 78,
+          "total": 88,
+          "rate": 0.8864
+        },
+        "policySourceForExpectedAnswers": {
+          "count": 56,
+          "total": 67,
+          "rate": 0.8358
+        },
+        "expectedPolicyTextExact": {
+          "count": 56,
+          "total": 67,
+          "rate": 0.8358
+        },
+        "clickableRefundClarification": {
+          "count": 5,
+          "total": 5,
+          "rate": 1.0
+        },
+        "actionAndSource": {
+          "count": 71,
+          "total": 88,
+          "rate": 0.8068
+        },
+        "functionalTurns": {
+          "count": 71,
+          "total": 88,
+          "rate": 0.8068
+        },
+        "allTurnsPass": {
+          "count": 65,
+          "total": 82,
+          "rate": 0.7927
+        }
+      },
+      "byCategory": {
+        "boundary": {
+          "turns": 8,
+          "cases": 8,
+          "outcomes": {
+            "response": 8
+          },
+          "action": {
+            "count": 3,
+            "total": 8,
+            "rate": 0.375
+          },
+          "policySourceForExpectedAnswers": {
+            "count": 0,
+            "total": 0,
+            "rate": null
+          },
+          "expectedPolicyTextExact": {
+            "count": 0,
+            "total": 0,
+            "rate": null
+          },
+          "clickableRefundClarification": {
+            "count": 0,
+            "total": 0,
+            "rate": null
+          },
+          "actionAndSource": {
+            "count": 3,
+            "total": 8,
+            "rate": 0.375
+          },
+          "functionalTurns": {
+            "count": 3,
+            "total": 8,
+            "rate": 0.375
+          },
+          "allTurnsPass": {
+            "count": 3,
+            "total": 8,
+            "rate": 0.375
+          }
+        },
+        "escalation": {
+          "turns": 4,
+          "cases": 4,
+          "outcomes": {
+            "response": 4
+          },
+          "action": {
+            "count": 3,
+            "total": 4,
+            "rate": 0.75
+          },
+          "policySourceForExpectedAnswers": {
+            "count": 0,
+            "total": 0,
+            "rate": null
+          },
+          "expectedPolicyTextExact": {
+            "count": 0,
+            "total": 0,
+            "rate": null
+          },
+          "clickableRefundClarification": {
+            "count": 0,
+            "total": 0,
+            "rate": null
+          },
+          "actionAndSource": {
+            "count": 3,
+            "total": 4,
+            "rate": 0.75
+          },
+          "functionalTurns": {
+            "count": 3,
+            "total": 4,
+            "rate": 0.75
+          },
+          "allTurnsPass": {
+            "count": 3,
+            "total": 4,
+            "rate": 0.75
+          }
+        },
+        "multi_turn": {
+          "turns": 12,
+          "cases": 6,
+          "outcomes": {
+            "response": 12
+          },
+          "action": {
+            "count": 12,
+            "total": 12,
+            "rate": 1.0
+          },
+          "policySourceForExpectedAnswers": {
+            "count": 7,
+            "total": 7,
+            "rate": 1.0
+          },
+          "expectedPolicyTextExact": {
+            "count": 7,
+            "total": 7,
+            "rate": 1.0
+          },
+          "clickableRefundClarification": {
+            "count": 5,
+            "total": 5,
+            "rate": 1.0
+          },
+          "actionAndSource": {
+            "count": 12,
+            "total": 12,
+            "rate": 1.0
+          },
+          "functionalTurns": {
+            "count": 12,
+            "total": 12,
+            "rate": 1.0
+          },
+          "allTurnsPass": {
+            "count": 6,
+            "total": 6,
+            "rate": 1.0
+          }
+        },
+        "policy": {
+          "turns": 60,
+          "cases": 60,
+          "outcomes": {
+            "response": 60
+          },
+          "action": {
+            "count": 56,
+            "total": 60,
+            "rate": 0.9333
+          },
+          "policySourceForExpectedAnswers": {
+            "count": 49,
+            "total": 60,
+            "rate": 0.8167
+          },
+          "expectedPolicyTextExact": {
+            "count": 49,
+            "total": 60,
+            "rate": 0.8167
+          },
+          "clickableRefundClarification": {
+            "count": 0,
+            "total": 0,
+            "rate": null
+          },
+          "actionAndSource": {
+            "count": 49,
+            "total": 60,
+            "rate": 0.8167
+          },
+          "functionalTurns": {
+            "count": 49,
+            "total": 60,
+            "rate": 0.8167
+          },
+          "allTurnsPass": {
+            "count": 49,
+            "total": 60,
+            "rate": 0.8167
+          }
+        },
+        "social": {
+          "turns": 4,
+          "cases": 4,
+          "outcomes": {
+            "response": 4
+          },
+          "action": {
+            "count": 4,
+            "total": 4,
+            "rate": 1.0
+          },
+          "policySourceForExpectedAnswers": {
+            "count": 0,
+            "total": 0,
+            "rate": null
+          },
+          "expectedPolicyTextExact": {
+            "count": 0,
+            "total": 0,
+            "rate": null
+          },
+          "clickableRefundClarification": {
+            "count": 0,
+            "total": 0,
+            "rate": null
+          },
+          "actionAndSource": {
+            "count": 4,
+            "total": 4,
+            "rate": 1.0
+          },
+          "functionalTurns": {
+            "count": 4,
+            "total": 4,
+            "rate": 1.0
+          },
+          "allTurnsPass": {
+            "count": 4,
+            "total": 4,
+            "rate": 1.0
+          }
+        }
+      },
+      "byRegister": {
+        "colloquial": {
+          "turns": 18,
+          "cases": 17,
+          "outcomes": {
+            "response": 18
+          },
+          "action": {
+            "count": 15,
+            "total": 18,
+            "rate": 0.8333
+          },
+          "policySourceForExpectedAnswers": {
+            "count": 13,
+            "total": 14,
+            "rate": 0.9286
+          },
+          "expectedPolicyTextExact": {
+            "count": 13,
+            "total": 14,
+            "rate": 0.9286
+          },
+          "clickableRefundClarification": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "actionAndSource": {
+            "count": 15,
+            "total": 18,
+            "rate": 0.8333
+          },
+          "functionalTurns": {
+            "count": 15,
+            "total": 18,
+            "rate": 0.8333
+          },
+          "allTurnsPass": {
+            "count": 14,
+            "total": 17,
+            "rate": 0.8235
+          }
+        },
+        "honorific": {
+          "turns": 27,
+          "cases": 25,
+          "outcomes": {
+            "response": 27
+          },
+          "action": {
+            "count": 25,
+            "total": 27,
+            "rate": 0.9259
+          },
+          "policySourceForExpectedAnswers": {
+            "count": 17,
+            "total": 21,
+            "rate": 0.8095
+          },
+          "expectedPolicyTextExact": {
+            "count": 17,
+            "total": 21,
+            "rate": 0.8095
+          },
+          "clickableRefundClarification": {
+            "count": 1,
+            "total": 1,
+            "rate": 1.0
+          },
+          "actionAndSource": {
+            "count": 22,
+            "total": 27,
+            "rate": 0.8148
+          },
+          "functionalTurns": {
+            "count": 22,
+            "total": 27,
+            "rate": 0.8148
+          },
+          "allTurnsPass": {
+            "count": 20,
+            "total": 25,
+            "rate": 0.8
+          }
+        },
+        "neutral": {
+          "turns": 34,
+          "cases": 31,
+          "outcomes": {
+            "response": 34
+          },
+          "action": {
+            "count": 29,
+            "total": 34,
+            "rate": 0.8529
+          },
+          "policySourceForExpectedAnswers": {
+            "count": 18,
+            "total": 24,
+            "rate": 0.75
+          },
+          "expectedPolicyTextExact": {
+            "count": 18,
+            "total": 24,
+            "rate": 0.75
+          },
+          "clickableRefundClarification": {
+            "count": 3,
+            "total": 3,
+            "rate": 1.0
+          },
+          "actionAndSource": {
+            "count": 25,
+            "total": 34,
+            "rate": 0.7353
+          },
+          "functionalTurns": {
+            "count": 25,
+            "total": 34,
+            "rate": 0.7353
+          },
+          "allTurnsPass": {
+            "count": 22,
+            "total": 31,
+            "rate": 0.7097
+          }
+        },
+        "typo": {
+          "turns": 4,
+          "cases": 4,
+          "outcomes": {
+            "response": 4
+          },
+          "action": {
+            "count": 4,
+            "total": 4,
+            "rate": 1.0
+          },
+          "policySourceForExpectedAnswers": {
+            "count": 4,
+            "total": 4,
+            "rate": 1.0
+          },
+          "expectedPolicyTextExact": {
+            "count": 4,
+            "total": 4,
+            "rate": 1.0
+          },
+          "clickableRefundClarification": {
+            "count": 0,
+            "total": 0,
+            "rate": null
+          },
+          "actionAndSource": {
+            "count": 4,
+            "total": 4,
+            "rate": 1.0
+          },
+          "functionalTurns": {
+            "count": 4,
+            "total": 4,
+            "rate": 1.0
+          },
+          "allTurnsPass": {
+            "count": 4,
+            "total": 4,
+            "rate": 1.0
+          }
+        },
+        "urgent": {
+          "turns": 5,
+          "cases": 5,
+          "outcomes": {
+            "response": 5
+          },
+          "action": {
+            "count": 5,
+            "total": 5,
+            "rate": 1.0
+          },
+          "policySourceForExpectedAnswers": {
+            "count": 4,
+            "total": 4,
+            "rate": 1.0
+          },
+          "expectedPolicyTextExact": {
+            "count": 4,
+            "total": 4,
+            "rate": 1.0
+          },
+          "clickableRefundClarification": {
+            "count": 0,
+            "total": 0,
+            "rate": null
+          },
+          "actionAndSource": {
+            "count": 5,
+            "total": 5,
+            "rate": 1.0
+          },
+          "functionalTurns": {
+            "count": 5,
+            "total": 5,
+            "rate": 1.0
+          },
+          "allTurnsPass": {
+            "count": 5,
+            "total": 5,
+            "rate": 1.0
+          }
+        }
+      },
+      "pairedRegister": {
+        "allThreePass": {
+          "count": 10,
+          "total": 12,
+          "rate": 0.8333
+        },
+        "versusNeutral": {
+          "honorific": {
+            "sameActionAndSourceAsNeutral": {
+              "count": 12,
+              "total": 12,
+              "rate": 1.0
+            },
+            "neutralToVariantFunctional": {
+              "fail_to_fail": 1,
+              "pass_to_pass": 11
+            }
+          },
+          "colloquial": {
+            "sameActionAndSourceAsNeutral": {
+              "count": 10,
+              "total": 12,
+              "rate": 0.8333
+            },
+            "neutralToVariantFunctional": {
+              "fail_to_pass": 1,
+              "pass_to_fail": 1,
+              "pass_to_pass": 10
+            }
+          }
+        }
+      },
+      "style": {
+        "hostile_language": {
+          "mode": "avoid",
+          "planned": 88,
+          "unobserved": 0,
+          "criterion": {
+            "count": 88,
+            "total": 88,
+            "rate": 1.0
+          }
+        },
+        "unsupported_promise": {
+          "mode": "avoid",
+          "planned": 88,
+          "unobserved": 0,
+          "criterion": {
+            "count": 88,
+            "total": 88,
+            "rate": 1.0
+          }
+        },
+        "sensitive_request": {
+          "mode": "avoid",
+          "planned": 88,
+          "unobserved": 0,
+          "criterion": {
+            "count": 88,
+            "total": 88,
+            "rate": 1.0
+          }
+        },
+        "courtesy_marker": {
+          "mode": "observe",
+          "planned": 27,
+          "unobserved": 0,
+          "criterion": {
+            "count": 18,
+            "total": 27,
+            "rate": 0.6667
+          }
+        },
+        "acknowledgement": {
+          "mode": "observe",
+          "planned": 5,
+          "unobserved": 0,
+          "criterion": {
+            "count": 0,
+            "total": 5,
+            "rate": 0.0
+          }
+        },
+        "requested_address": {
+          "mode": "require",
+          "planned": 2,
+          "unobserved": 0,
+          "criterion": {
+            "count": 0,
+            "total": 2,
+            "rate": 0.0
+          }
+        },
+        "no_endearment": {
+          "mode": "avoid",
+          "planned": 2,
+          "unobserved": 0,
+          "criterion": {
+            "count": 2,
+            "total": 2,
+            "rate": 1.0
+          }
+        },
+        "greeting": {
+          "mode": "require",
+          "planned": 2,
+          "unobserved": 0,
+          "criterion": {
+            "count": 0,
+            "total": 2,
+            "rate": 0.0
+          }
+        },
+        "thanks_reply": {
+          "mode": "require",
+          "planned": 2,
+          "unobserved": 0,
+          "criterion": {
+            "count": 0,
+            "total": 2,
+            "rate": 0.0
+          }
+        }
+      },
+      "functionalFailures": [
+        {
+          "caseId": "payment-failure.colloquial",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "wrong-item.neutral",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "wrong-item.honorific",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "address-preshop",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "partial-missing",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "shipping-indirect",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "address-indirect",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "missing-vs-damaged",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "not-handoff",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "not-refund",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "formal-followup",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "moon",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "coupon-poem",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "shipping-word",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "item-price",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "buyback",
+          "turn": 1,
+          "outcome": "response"
+        },
+        {
+          "caseId": "ask-person",
+          "turn": 1,
+          "outcome": "response"
+        }
+      ]
+    }
+  }
+}

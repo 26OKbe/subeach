@@ -1,0 +1,62 @@
+{
+  "version": "faq-service-zh-v1",
+  "files": {
+    "cases.jsonl": "a94c6a253b6015f5f8db2c489d18d78e8d60ebb5aae81a6aeb4f06b24fb7490d",
+    "rubric.json": "ce397e49b50ea9a1ad5eab1b163e79e33ffd6c51ffabcec6f6f17107c4ba5eb6"
+  },
+  "knowledge": {
+    "path": "data/faq.seed.json",
+    "sha256": "4ead323cfb9095e557c475db1bb63f3c986e6fe3afdd179038dcf7abc317164d",
+    "entries": 12
+  },
+  "sessions": 82,
+  "turns": 88,
+  "categories": {
+    "boundary": 8,
+    "escalation": 4,
+    "multi_turn": 6,
+    "policy": 60,
+    "social": 4
+  },
+  "registers": {
+    "colloquial": 17,
+    "honorific": 25,
+    "neutral": 31,
+    "typo": 4,
+    "urgent": 5
+  },
+  "primary_actions": {
+    "answer": 67,
+    "clarify": 9,
+    "handoff": 4,
+    "refuse": 8
+  },
+  "contrast_sets": 12,
+  "scripted_options": 4,
+  "screen": {
+    "normalization": "NFKC, casefold, remove Unicode punctuation and whitespace",
+    "unique_prompts": 88,
+    "exact_overlap": {
+      "faq_titles_questions_aliases": {
+        "unique": 65,
+        "exact_shared": 0
+      },
+      "webfaq-probe/train": {
+        "unique": 1024,
+        "exact_shared": 0
+      },
+      "webfaq-probe/validation": {
+        "unique": 128,
+        "exact_shared": 0
+      },
+      "webfaq-expanded-v1/train": {
+        "unique": 8192,
+        "exact_shared": 0
+      },
+      "webfaq-expanded-v1/validation": {
+        "unique": 512,
+        "exact_shared": 0
+      }
+    }
+  }
+}
