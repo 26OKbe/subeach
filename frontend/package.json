@@ -16,6 +16,7 @@
     "test:catalog-chat": "node tests/catalog-chat.e2e.mjs",
     "test:product-images": "node tests/product-images.e2e.mjs",
     "test:product-categories": "node tests/product-categories.e2e.mjs",
+    "test:esci-browser": "node tests/esci-browser.e2e.mjs",
     "test:feedback": "node tests/feedback.e2e.mjs",
     "test:experiment-summary": "node tests/experiment-summary.e2e.mjs"
   },

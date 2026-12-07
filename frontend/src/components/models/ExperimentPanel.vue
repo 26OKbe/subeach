@@ -51,6 +51,9 @@ const percent = (value: number | null) =>
       <div>
         <h1>模型 Benchmark</h1>
         <p>相同查询、相同候选库，比较检索质量与运行开销。</p>
+        <a class="text-button" href="/esci-tests/"
+          >查看商品测试集与逐题排序 →</a
+        >
       </div>
       <AsyncButton
         class="text-button"

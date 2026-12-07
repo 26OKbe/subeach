@@ -339,7 +339,7 @@ onUnmounted(() => {
         <h1>真实商品资料</h1>
         <p>查找公开数据集中的商品，查看原始属性和出处。</p>
       </div>
-      <span class="semantic-tag research">ESCI · 英文资料</span>
+      <a class="text-button" href="/esci-tests/">浏览完整商品测试集 →</a>
     </div>
     <p class="product-context">历史商品资料，未收录实时价格与库存。</p>
     <div class="category-bar">

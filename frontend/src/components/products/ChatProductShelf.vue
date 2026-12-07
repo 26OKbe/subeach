@@ -149,7 +149,8 @@ onUnmounted(() => controller.abort());
       </button>
     </div>
     <small class="shelf-note"
-      >Amazon ESCI 历史商品资料 · 价格和库存以商家页面为准</small
+      >Amazon ESCI 历史商品资料 ·
+      <a href="/esci-tests/">浏览完整数据集</a></small
     >
   </section>
 </template>
