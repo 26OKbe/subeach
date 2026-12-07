@@ -16,7 +16,7 @@
 - 商品页展示500件可追溯的历史商品，支持关键词搜索、来源详情和已就绪商品模型的同题排序对比；不虚构价格、库存或政策。
 - 字号固定为 12/14/16/20px，字重 400/500/600；待办支持优先级、日期、完成／删除及本机保存。红点只跟随未读或待处理状态。
 - 实验中心读取真实 JSON。WebFAQ 开发集检索指标与本机在线延迟分开，未测数据留空。
-- 12 条课程演示商店 FAQ 仅用于工程联调，不是最终训练集或真实商家政策。
+- 线上知识库含 12 条课程演示政策。独立编写的中文客服场景以这些政策为回答依据，覆盖退款追问、域外请求、敬辞和客服用语。
 
 ## 本地运行
 
@@ -81,15 +81,15 @@ python -m ml.faq_ml.data_audit data/processed/questions.jsonl --output experimen
 - 业务数据当前来自只读 JSON，会话由服务端管理并隔离，尚无 PostgreSQL 持久化或管理写入端点。
 - Qdrant、gRPC、Qwen LoRA、蒸馏与校准仍待实施。ESCI的256条本地留出测试已一次性评测完成，不是官方test或完整客服业务测试。当前研究worker使用内部HTTP；`proto/retrieval.proto`是规划契约，`configs/qwen-lora.initial.json`是未执行的候选设置。
 - 目前不接入真实订单、物流、退款和人工工单系统。
-- Git 已在本地初始化，未配置远程仓库；最终报告的仓库链接待真实创建后填写。
+- 项目公开源码仓库为 [26OKbe/subeach](https://github.com/26OKbe/subeach)。
 
 ## 云端与报告
 
 服务器已完成SSH指纹核验、独立容器部署和公网HTTPS验证，详见 `docs/server-audit.md`、`docs/cloud-deployment.md`。本项目使用独立目录、内存/CPU限额及反向代理路由；已有业务不重建。连接记录在Git忽略的 `work/deploy/connection.local.json`，私钥始终引用原文件。
 
-最终报告使用用户提供的 USTC LaTeX 项目模板：<https://latex.ustc.edu.cn/project/6ae7162cb4e1f50ff89146e1>。当前无法读取模板内容，不能以调研稿替代最终套版。
+课程报告已用指定的 USTC LaTeX 模板在 E 盘排版并编译。报告收录模型结构图、开发集和留出集对照、逐种子训练结果、中文客服场景测试、敬辞失分实例，以及公开源码链接。[报告构建说明](docs/report/README.md)
 
-本阶段已生成`subeach_真实商品三种子实验报告（内容稿）.pdf/.docx`及43秒公网实录，交付索引为`outputs/subeach_演示与实验.html`。PDF实际21页已逐页检查，115项格式化数值与独立复算一致；Word仅完成结构和内容检查，未验证Office分页。源码包不包含交付媒体、大型数据或权重，报告重建输入见`docs/report/README.md`。`.gitattributes`关闭隐式换行转换，保持配置与实验归档的实际SHA身份；代码格式由显式格式化工具管理。
+电子提交文件包括 `subeach_电商客服问答系统实验报告.pdf`、可编辑的 `subeach_科大模板报告源码.zip` 和 43 秒公网演示视频。交付索引在工程的 `outputs/subeach_演示与实验.html`。此前的三种子 Word/PDF 内容稿保留作阶段记录。Git 仓库保留代码和小型实验结果，`.gitattributes` 固定实验输入与预测的原始字节以支持哈希核验。
 
 开发、数据与部署规范见 `AGENTS.md`。代码与模型文件保留在 E 盘；聊天目录的 outputs 仅保存用户可查看的交付副本。
 
@@ -102,6 +102,16 @@ python -m ml.faq_ml.data_audit data/processed/questions.jsonl --output experimen
 新增 `components/tasks/TaskBoard`、`components/models/ModelComparison`、`components/models/ExperimentPanel`，分别处理待办、同题对照与离线结果。字体与提醒规则见 `docs/design/typography-and-states.md`。
 
 全页面的加载、成功、分级错误与重试统一使用 `components/feedback/` 和 `composables/useFeedback.ts`。行为约定、恢复边界和实际回归记录见 `docs/design/operation-feedback.md`；`test:feedback` 使用标注为测试用途的网络／存储夹具，不输出模型评价指标。
+
+## 中文客服场景与敬辞测试
+
+公网 BM25、BGE 微调系统分别通过 60/88、71/88 轮功能检查。同一业务意图加上敬辞后，两套系统的动作和来源在 12/12 组均保持一致。明确要求用“您”的两例、焦急场景的五例均未命中相应用语。题目、标注及逐条答复见[数据集说明](data/evaluation/faq-service-zh-v1/README.md)和[实测结果](experiments/faq-service-zh-v1/README.md)。
+
+在仓库根目录运行以下命令，可从归档的 176 条逐轮记录重算汇总，仅依赖 Python 标准库。
+
+```powershell
+python ml/faq_ml/summarize_faq_service.py experiments/faq-service-zh-v1/production-01
+```
 
 ## 数据、论文与评分证据
 

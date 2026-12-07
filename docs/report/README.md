@@ -1,4 +1,14 @@
-# 可复现的三种子实验内容稿
+# 课程报告与实验内容稿
+
+课程提交版使用指定 USTC LaTeX 项目的封面、校徽、版心与页眉。最终文件为 `outputs/subeach_电商客服问答系统实验报告.pdf`。提交包里的 `subeach_科大模板报告源码.zip` 包含主文件、校徽及 14 张图，可解压后独立编译。模板沿用 `ctex` 的 `fontset=windows`。在已安装对应中文字体和宏包的环境中，以 XeLaTeX 连续编译主文件两次，生成目录和内部链接。原主文件名 `智能机器人习题解答.tex` 与 USTC 项目副本一致。
+
+构建脚本 `typeset_ustc.py` 使用从指定项目下载的原始 ZIP 和已审计的实验结果生成排版源码。已取得数据并按下文准备内容稿构建环境后，在工程根目录可运行以下命令。读者直接使用提交包中的 LaTeX 源码即可调整封面姓名、学号和院系。
+
+```powershell
+python docs/report/typeset_ustc.py --template work/template-original.zip --output-dir work/report-tex --zip outputs/subeach_科大模板报告源码.zip
+```
+
+## 阶段内容稿
 
 这里是可提交Git的Word/PDF生成源码，不是用户指定USTC LaTeX模板。旧seed42开发报告保持不变；本生成器输出新的`subeach_真实商品三种子实验报告（内容稿）`，只有正式11个运行的开发/本地测试预测和独立重算齐全后才构建，不生成虚拟最终成绩。
 

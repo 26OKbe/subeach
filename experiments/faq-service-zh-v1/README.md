@@ -43,6 +43,7 @@
 
 - [逐轮预测](production-01/predictions.jsonl)
 - [全量分组指标及失败清单](production-01/summary.json)
+- [13 个场景、26 条实际答复的客服用语核读](production-01/language-readthrough.md)
 - [运行清单](production-01/run.json)
 
 在项目根目录离线重算统计，仅使用 Python 标准库。
