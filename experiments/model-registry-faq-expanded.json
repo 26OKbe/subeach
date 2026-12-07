@@ -31,6 +31,15 @@
       "stage": "webfaq-expanded-development",
       "calibrated": false,
       "artifact_dir": "artifacts/bge-finetune-webfaq-expanded-s42",
+      "service_router": {
+        "id": "bge-service-intent-v1",
+        "label": "BGE 中文 · 客服意图路由",
+        "modelVersion": "bge-service-intent-v1",
+        "stage": "service-intent-supervised",
+        "calibrated": false,
+        "path": "data/models/bge-service-intent-v1/head.npz",
+        "sha256": "61beb2caa9e0b5ec639001a1197cb325b21317066a054ac31a30768ef6b0e9ca"
+      },
       "config_path": "artifacts/bge-finetune-webfaq-expanded-s42/config.json",
       "selected_epoch": 2
     }

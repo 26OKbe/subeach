@@ -11,6 +11,7 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.UUID;
 import java.util.concurrent.TimeUnit;
+import java.util.regex.Pattern;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
@@ -19,6 +20,9 @@ import org.springframework.web.server.ResponseStatusException;
 public class ChatService {
   private static final String PENDING = "refund-clarification";
   private static final String PENDING_MODEL = "refund-model";
+  private static final Pattern DISTRESS =
+      Pattern.compile("着急|焦急|急死|急坏|急用|很急|担心|担忧|焦虑|害怕|委屈|生气|气愤|烦躁|急需|很烦|糟心|失望|火大|久等|等了好久|等了好多天");
+  private static final Pattern FORMAL = Pattern.compile("您|劳驾|烦请|敬请|劳烦|麻烦|请问|请教|打扰|请指教|请指点|有劳|可否");
   private final Bm25Retriever retriever;
   private final FaqRepository repository;
   private final ModelGateway models;
@@ -109,7 +113,15 @@ public class ChatService {
           };
       context.pending = null;
       context.pendingModel = null;
-      return answer(repository.findById(faqId), context, model, start);
+      var faq = repository.findById(faqId);
+      return answer(
+          faq,
+          context,
+          model,
+          start,
+          ModelGateway.SERVICE_INTENT_MODEL.equals(model.id())
+              ? courteous(request.message(), faq.answer())
+              : faq.answer());
     }
     if (request.optionId() != null) {
       throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "缺少追问标识");
@@ -117,6 +129,10 @@ public class ChatService {
     context.pending = null;
     context.pendingModel = null;
     String message = request.message().strip();
+    if (ModelGateway.SERVICE_INTENT_MODEL.equals(model.id())) {
+      var retrieval = models.retrieve(model, message);
+      return routedReply(retrieval.routeLabel(), message, context, model, start);
+    }
     if (message.contains("人工")) {
       return result(
           context,
@@ -167,29 +183,85 @@ public class ChatService {
         && !message.contains("已退款")
         && !message.contains("已提交")
         && !message.contains("审核通过")) {
-      context.pending = UUID.randomUUID().toString();
-      context.pendingModel = model.id();
-      return result(
-          context,
-          model,
-          "clarify",
-          "我先确认一下：你目前是否已经提交退款申请？",
-          List.of(),
-          context.pending,
-          List.of(
-              new ChatResponse.Option("not-requested", "还没有申请"),
-              new ChatResponse.Option("requested", "已提交退款申请")),
-          start);
+      return clarifyRefund(context, model, start, "我先确认一下：你目前是否已经提交退款申请？");
     }
-    return answer(best, context, model, start);
+    return answer(best, context, model, start, best.answer());
+  }
+
+  private ChatResponse routedReply(
+      String route,
+      String message,
+      Conversation context,
+      ModelGateway.ModelInfo model,
+      long start) {
+    return switch (route) {
+      case "refund-clarify" ->
+          clarifyRefund(context, model, start, courteous(message, "请问您已经提交退款申请了吗？"));
+      case "greeting" ->
+          result(context, model, "answer", "您好，请问有什么可以帮您？", List.of(), null, List.of(), start);
+      case "thanks" ->
+          result(context, model, "answer", "不客气，有需要可以随时再问。", List.of(), null, List.of(), start);
+      case "handoff" ->
+          result(
+              context,
+              model,
+              "handoff",
+              courteous(message, "请从订单所在商家的官方客服入口联系人工客服。本演示提供渠道指引。"),
+              List.of(),
+              null,
+              List.of(),
+              start);
+      case "out-of-scope" ->
+          result(
+              context,
+              model,
+              "refuse",
+              courteous(message, "现有商店政策无法核实这项请求。您可以咨询订单、配送、售后、支付或发票。"),
+              List.of(),
+              null,
+              List.of(),
+              start);
+      default -> {
+        FaqEntry faq;
+        try {
+          faq = repository.findById(route);
+        } catch (NoSuchElementException error) {
+          throw new ResponseStatusException(HttpStatus.BAD_GATEWAY, "意图模型与当前知识库不一致");
+        }
+        yield answer(faq, context, model, start, courteous(message, faq.answer()));
+      }
+    };
+  }
+
+  private static String courteous(String message, String body) {
+    if (DISTRESS.matcher(message).find()) return "理解您的心情。" + body;
+    if (FORMAL.matcher(message).find() && !body.contains("您")) return "您好。" + body;
+    return body;
+  }
+
+  private ChatResponse clarifyRefund(
+      Conversation context, ModelGateway.ModelInfo model, long start, String question) {
+    context.pending = UUID.randomUUID().toString();
+    context.pendingModel = model.id();
+    return result(
+        context,
+        model,
+        "clarify",
+        question,
+        List.of(),
+        context.pending,
+        List.of(
+            new ChatResponse.Option("not-requested", "还没有申请"),
+            new ChatResponse.Option("requested", "已提交退款申请")),
+        start);
   }
 
   private ChatResponse answer(
-      FaqEntry faq, Conversation context, ModelGateway.ModelInfo model, long start) {
+      FaqEntry faq, Conversation context, ModelGateway.ModelInfo model, long start, String body) {
     var source =
         new ChatResponse.Source(
             faq.id(), faq.title(), faq.sourceLabel(), faq.sourceType(), faq.version());
-    return result(context, model, "answer", faq.answer(), List.of(source), null, List.of(), start);
+    return result(context, model, "answer", body, List.of(source), null, List.of(), start);
   }
 
   private ChatResponse result(

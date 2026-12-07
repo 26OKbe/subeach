@@ -17,6 +17,7 @@ import torch
 
 from .retrieval_models import BgeRetriever, ScratchRetriever
 from .retrieval_data import read_jsonl
+from .service_router import MODEL_ID, STAGE, ServiceRouter
 
 
 class ModelStore:
@@ -85,6 +86,22 @@ class ModelStore:
                 "model": model,
                 "embeddings": embeddings,
             }
+            routing = entry.get("service_router")
+            if routing:
+                if (
+                    knowledge_format != "faq-json"
+                    or routing["id"] != MODEL_ID
+                    or routing["stage"] != STAGE
+                ):
+                    raise ValueError("Invalid service intent profile")
+                self.models[routing["id"]] = {
+                    "entry": routing,
+                    "model": model,
+                    "embeddings": embeddings,
+                    "router": ServiceRouter(
+                        Path(routing["path"]), routing["sha256"], self.faq_ids
+                    ),
+                }
         if not self.models:
             raise ValueError("No completed model artifacts available")
 
@@ -104,13 +121,16 @@ class ModelStore:
 
     def retrieve(self, model_id: str, message: str, top_k: int) -> dict[str, Any]:
         loaded = self.models[model_id]
+        router = loaded.get("router")
+        focused = router.input_text(message) if router is not None else message
         with torch.inference_mode():
-            query = loaded["model"]([message], "query")
-            scores = (query @ loaded["embeddings"].T)[0]
+            texts = [message] if focused == message else [message, focused]
+            query = loaded["model"](texts, "query")
+            scores = query[0] @ loaded["embeddings"].T
             indices = torch.argsort(scores, descending=True, stable=True)[
                 :top_k
             ].tolist()
-        return {
+        result = {
             "modelId": model_id,
             "modelVersion": loaded["entry"]["modelVersion"],
             "stage": loaded["entry"]["stage"],
@@ -120,6 +140,9 @@ class ModelStore:
                 for index in indices
             ],
         }
+        if router is not None:
+            result["route"] = router.predict(query[-1:], focused)
+        return result
 
 
 def handler_for(store: ModelStore) -> type[BaseHTTPRequestHandler]:

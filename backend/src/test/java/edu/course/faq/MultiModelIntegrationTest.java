@@ -9,6 +9,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.sun.net.httpserver.HttpExchange;
 import com.sun.net.httpserver.HttpServer;
+import edu.course.faq.retrieval.ModelGateway;
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
@@ -41,6 +42,7 @@ class MultiModelIntegrationTest {
   static final Path AGGREGATE;
   static final Path LATENCY;
   static volatile String mode = "ready";
+  static volatile String serviceRoute = "invoice";
 
   static {
     try {
@@ -58,7 +60,11 @@ class MultiModelIntegrationTest {
             respond(
                 exchange,
                 200,
-                Map.of("items", List.of(model(SCRATCH), model(FROZEN), model(TRAINED_LAST))));
+                Map.of(
+                    "items",
+                    mode.equals("service")
+                        ? List.of(model(ModelGateway.SERVICE_INTENT_MODEL))
+                        : List.of(model(SCRATCH), model(FROZEN), model(TRAINED_LAST))));
           });
       WORKER.createContext(
           "/retrieve",
@@ -75,6 +81,23 @@ class MultiModelIntegrationTest {
               }
             }
             var request = JSON.readTree(exchange.getRequestBody());
+            if (mode.equals("service")) {
+              respond(
+                  exchange,
+                  200,
+                  Map.of(
+                      "modelId",
+                      ModelGateway.SERVICE_INTENT_MODEL,
+                      "modelVersion",
+                      "stub-probe-v1",
+                      "stage",
+                      "service-intent-supervised",
+                      "hits",
+                      List.of(),
+                      "route",
+                      Map.of("label", serviceRoute, "score", 1.8, "margin", 0.5)));
+              return;
+            }
             String faqId =
                 request.path("message").asText().contains("退款") ? "refund-status" : "shipping-time";
             if (mode.equals("bad-index")) faqId = "missing-faq-id";
@@ -110,7 +133,9 @@ class MultiModelIntegrationTest {
         "modelVersion",
         "stub-probe-v1",
         "stage",
-        mode.equals("expanded") ? "webfaq-expanded-development" : "general-faq-probe",
+        mode.equals("service")
+            ? "service-intent-supervised"
+            : mode.equals("expanded") ? "webfaq-expanded-development" : "general-faq-probe",
         "calibrated",
         false);
   }
@@ -164,6 +189,56 @@ class MultiModelIntegrationTest {
             .andExpect(status().isOk())
             .andReturn();
     return mapper.readTree(result.getResponse().getContentAsString(StandardCharsets.UTF_8));
+  }
+
+  @Test
+  void supervisedRouterUsesPolicySourceAndRespectsTheUsersAddressPreference() throws Exception {
+    mode = "service";
+    serviceRoute = "invoice";
+    var session = new MockHttpSession();
+    var response =
+        postJson(
+            "/api/v1/chat",
+            session,
+            Map.of("message", "劳烦帮我查一下票据，想请您用敬称", "modelId", ModelGateway.SERVICE_INTENT_MODEL));
+    assertThat(response.path("sources").get(0).path("faqId").asText()).isEqualTo("invoice");
+    assertThat(response.path("answer").asText()).contains("您", "发票申请入口");
+    serviceRoute = "refund-clarify";
+    var pending =
+        postJson(
+            "/api/v1/chat",
+            session,
+            Map.of("message", "我想问售后的进度", "modelId", ModelGateway.SERVICE_INTENT_MODEL));
+    var next =
+        postJson(
+            "/api/v1/chat",
+            session,
+            Map.of(
+                "message",
+                "已经申请了",
+                "modelId",
+                ModelGateway.SERVICE_INTENT_MODEL,
+                "clarificationId",
+                pending.path("clarificationId").asText(),
+                "optionId",
+                "requested"));
+    assertThat(next.path("sources").get(0).path("faqId").asText()).isEqualTo("refund-status");
+  }
+
+  @Test
+  void supervisedRouterAnswersSocialTurnsAndRejectsUnknownPolicyIds() throws Exception {
+    mode = "service";
+    serviceRoute = "thanks";
+    var message = Map.of("message", "多谢帮忙！", "modelId", ModelGateway.SERVICE_INTENT_MODEL);
+    var result = postJson("/api/v1/chat", new MockHttpSession(), message);
+    assertThat(result.path("sources").isEmpty()).isTrue();
+    assertThat(result.path("answer").asText()).contains("不客气");
+    serviceRoute = "unknown-policy";
+    mvc.perform(
+            post("/api/v1/chat")
+                .contentType("application/json")
+                .content(mapper.writeValueAsString(message)))
+        .andExpect(status().isBadGateway());
   }
 
   @Test

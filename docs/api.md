@@ -1,5 +1,7 @@
 # API v1 实际契约
 
+聊天 `sources` 返回知识条目标识、标题、出处与版本。商品 `sourceUrl` 指明发布该资料的数据版本。两类响应的实测例子见[问答引用和商品来源链接](answer-sources.md)。
+
 核验日期：2026-12-07。机器可读版本为 [openapi.json](openapi.json)，采用 [OpenAPI 3.1](https://spec.openapis.org/oas/v3.1.0.html)。这是按现有 Java Controller／DTO、网关和本机只读响应整理的静态文件，没有安装 Springdoc、增加文档端点或修改后端依赖／行为。
 
 JSON 为 UTF-8。业务接口前缀 `/api/v1`；本机后端默认 `http://127.0.0.1:8088`，公网为 `https://faq.43.165.172.6.sslip.io`。DTO 的 null 字段默认省略；文件透传的实验字段也可能为 null，调用者需同时支持缺失和 null。Java `String.length`／`@Size` 按 UTF-16 code units 计数，含 emoji 等补充字符时不同于 JSON Schema 的 Unicode 码点长度；服务端限制为准，OpenAPI 用 `x-java-max-utf16-units` 和说明保留这一边界。

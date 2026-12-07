@@ -41,4 +41,5 @@ checkpoints/
 artifacts/
 data/raw/
 data/processed/
+data/models/*/head.npz
 outputs/

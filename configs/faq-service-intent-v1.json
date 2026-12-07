@@ -1,0 +1,25 @@
+{
+  "model_id": "bge-service-intent-v1",
+  "base_artifact": "artifacts/bge-finetune-webfaq-expanded-s42",
+  "checkpoint_sha256": "d4057e77c7d4bc50f76faa4ae2e9b20f65be9f67abbde300f6724acd6da75ce9",
+  "data": "data/training/faq-service-intent-v1/utterances.tsv",
+  "knowledge": "data/faq.seed.json",
+  "seed": 42,
+  "lexical_dim": 3072,
+  "lexical_scales": [0, 0.65, 1.1],
+  "learning_rate": 0.035,
+  "epochs": 100,
+  "weight_decay": 0.035,
+  "encoding_batch": 32,
+  "train_prefix_suffix": [
+    ["客服，我想问一下，", ""],
+    ["实在不好意思打扰，", "，谢谢您的帮助。"],
+    ["", "，这件事我比较着急。"],
+    ["劳烦指教一下，", "。有劳了。"],
+    ["", "，回答时请称呼我为您。"],
+    ["拜托帮忙看一下，", "。请别用亲昵称呼。"],
+    ["麻烦了：", ""],
+    ["", "，能帮我解释清楚吗？"]
+  ],
+  "selection": "highest validation macro-F1, then accuracy, then lowest mean cross-entropy"
+}

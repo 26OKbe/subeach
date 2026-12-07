@@ -32,7 +32,10 @@ public class ModelGateway {
 
   public record Hit(String faqId, double score) {}
 
-  public record Retrieval(String modelVersion, List<Hit> hits) {}
+  public record Retrieval(String modelVersion, List<Hit> hits, String routeLabel) {}
+
+  public static final String SERVICE_INTENT_MODEL = "bge-service-intent-v1";
+  private static final String SERVICE_INTENT_STAGE = "service-intent-supervised";
 
   private static final Map<String, String> NEURAL_MODELS =
       Map.of(
@@ -104,7 +107,7 @@ public class ModelGateway {
             && model.path("label").asText().length() <= 160
             && !model.path("modelVersion").asText().isBlank()
             && model.path("modelVersion").asText().length() <= 160
-            && faqStage(model.path("stage").asText())) {
+            && faqStage(id, model.path("stage").asText())) {
           known.put(
               id,
               new ModelInfo(
@@ -162,9 +165,9 @@ public class ModelGateway {
                   .POST(HttpRequest.BodyPublishers.ofString(body))
                   .build());
       if (!model.id().equals(payload.path("modelId").asText())
-          || !faqStage(payload.path("stage").asText())
+          || !faqStage(model.id(), payload.path("stage").asText())
           || !model.stage().equals(onlineStage(payload.path("stage").asText()))
-          || payload.path("modelVersion").asText().isBlank()
+          || !model.modelVersion().equals(payload.path("modelVersion").asText())
           || !payload.path("hits").isArray()
           || payload.path("hits").size() > 5) {
         throw invalidPayload();
@@ -176,7 +179,18 @@ public class ModelGateway {
             || !Double.isFinite(hit.path("score").asDouble())) throw invalidPayload();
         hits.add(new Hit(hit.path("faqId").asText(), hit.path("score").asDouble()));
       }
-      return new Retrieval(payload.path("modelVersion").asText(), List.copyOf(hits));
+      String routeLabel = null;
+      if (SERVICE_INTENT_MODEL.equals(model.id())) {
+        JsonNode route = payload.path("route");
+        routeLabel = route.path("label").asText();
+        if (!validId(routeLabel)
+            || !route.path("score").isNumber()
+            || !Double.isFinite(route.path("score").asDouble())
+            || !route.path("margin").isNumber()
+            || !Double.isFinite(route.path("margin").asDouble())
+            || route.path("margin").asDouble() < 0) throw invalidPayload();
+      }
+      return new Retrieval(payload.path("modelVersion").asText(), List.copyOf(hits), routeLabel);
     } catch (IOException error) {
       throw invalidPayload();
     }
@@ -211,11 +225,13 @@ public class ModelGateway {
     return id != null && id.matches("[A-Za-z0-9][A-Za-z0-9._-]{0,63}");
   }
 
-  private static boolean faqStage(String stage) {
+  private static boolean faqStage(String id, String stage) {
+    if (SERVICE_INTENT_MODEL.equals(id)) return SERVICE_INTENT_STAGE.equals(stage);
     return List.of("general-faq-probe", "webfaq-expanded-development").contains(stage);
   }
 
   private static String onlineStage(String stage) {
+    if (SERVICE_INTENT_STAGE.equals(stage)) return stage;
     return stage + "-bm25-guard-uncalibrated";
   }
 

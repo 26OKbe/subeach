@@ -35,7 +35,7 @@ def main() -> None:
         (ROOT / "deploy/cloud/models.json").read_text(encoding="utf-8")
     )
     selected = {
-        "backend/target/ecommerce-faq-products-v2-0.1.0-SNAPSHOT.jar",
+        "backend/target/ecommerce-faq-0.1.0-SNAPSHOT.jar",
         "data/faq.seed.json",
         "data/processed/esci-us-products-v1/products.demo.jsonl",
         "data/processed/esci-us-products-v1/manifest.json",
@@ -46,14 +46,29 @@ def main() -> None:
     for folder, pattern in (
         ("frontend/dist", "**/*"),
         ("ml/faq_ml", "*.py"),
-        ("deploy/cloud", "*"),
         ("experiments/benchmarks", "**/*.json"),
     ):
         for path in (ROOT / folder).glob(pattern):
             if path.is_file():
                 selected.add(path.relative_to(ROOT).as_posix())
+    selected.update(
+        f"deploy/cloud/{name}"
+        for name in (
+            "compose.yaml", "models.json", "nginx.conf", "worker.py", "requirements-worker.txt",
+            "Dockerfile.api", "Dockerfile.api.dockerignore",
+            "Dockerfile.web", "Dockerfile.web.dockerignore",
+            "Dockerfile.worker", "Dockerfile.worker.dockerignore",
+        )
+    )
     for item in profile["items"]:
         artifact = ROOT / item["artifact_dir"]
+        if "service_router" in item:
+            router = item["service_router"]
+            if digest(ROOT / router["path"]) != router["sha256"]:
+                raise ValueError(
+                    "Service router head changed after deployment profile was frozen"
+                )
+            selected.add(router["path"])
         if digest(artifact / "best-model.pt") != item["checkpoint_sha256"]:
             raise ValueError("Checkpoint changed after deployment profile was frozen")
         selected.update(
