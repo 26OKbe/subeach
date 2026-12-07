@@ -11,6 +11,7 @@ export interface Message {
   role: "user" | "assistant";
   text: string;
   response?: ChatResponse;
+  productTitle?: string;
   delivery?: "sending" | "sent" | "failed";
   error?: string;
 }

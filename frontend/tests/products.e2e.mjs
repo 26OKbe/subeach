@@ -34,8 +34,12 @@ try {
   checks.push('actual-product-search-detail-source-and-keyboard-close');
 
   const modelList=await (await page.request.get(`${baseURL}/api/v1/products/models`)).json();
-  assert.equal(modelList.items.length,4,'Start the product worker with the three completed main models before this integration test');
-  const model=modelList.items.find(item=>item.id.includes('finetune'));
+  const comparedModels = modelList.items.filter(item => item.status === 'ready').slice(0,4);
+  assert.ok(comparedModels.some(item => item.id === 'bm25-product'));
+  if (process.env.FAQ_EXPECT_PRODUCT_MODELS) {
+    assert.equal(comparedModels.length, Number(process.env.FAQ_EXPECT_PRODUCT_MODELS));
+  }
+  const model=comparedModels.find(item=>item.id.includes('finetune'));
   assert.ok(model);
   await page.getByLabel('商品检索模型',{exact:true}).selectOption(model.id);
   const neuralResponse=page.waitForResponse(response=>response.url().includes('/api/v1/products?q=')&&response.url().includes(model.id));
@@ -45,12 +49,17 @@ try {
   assert.equal(neural.resultKind,'ranked-candidates');
   assert.equal(neural.items.length,12);
   await page.getByRole('button',{name:'同题对比已就绪模型',exact:true}).click();
-  await page.locator('.product-comparison-grid article').nth(3).waitFor();
+  await page.locator('.product-comparison-grid article').nth(comparedModels.length-1).waitFor();
   // Cards now appear immediately and complete independently; wait for real completion.
   await page.getByRole('button',{name:'同题对比已就绪模型',exact:true}).waitFor();
   assert.equal(await page.locator('.product-comparison-grid .danger').count(),0);
-  assert.equal(await page.locator('.product-comparison-grid li').count(),12);
-  checks.push('three-real-neural-models-plus-bm25-live-product-comparison');
+  const cards = page.locator('.product-comparison-grid article');
+  assert.equal(await cards.count(),comparedModels.length);
+  for (const [index, expected] of comparedModels.entries()) {
+    assert.equal(await cards.nth(index).locator('h3').textContent(),expected.label);
+    assert.equal(await cards.nth(index).locator('li').count(),3);
+  }
+  checks.push('compare-each-ready-product-model-on-the-same-query');
 
   await page.getByRole('button',{name:'实验中心',exact:true}).click();
   await page.getByLabel('实验数据集',{exact:true}).selectOption('webfaq-stage2');

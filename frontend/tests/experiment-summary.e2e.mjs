@@ -146,6 +146,11 @@ async function installFixtures(page, state) {
     const url = new URL(route.request().url());
     const pathname = url.pathname.replace("/api/v1", "");
     state.requests.push(pathname);
+    if (/^\/products\/us%3A[A-Z0-9]+$/i.test(pathname)) {
+      // This suite exercises the experiment panel; product details may be unavailable.
+      await route.fulfill({status: 404, contentType: "application/json", body: "{}"});
+      return;
+    }
     let body;
     switch (pathname) {
       case "/models":

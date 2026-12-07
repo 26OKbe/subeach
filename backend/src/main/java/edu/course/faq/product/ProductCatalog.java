@@ -11,6 +11,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import org.apache.lucene.analysis.en.EnglishAnalyzer;
 import org.apache.lucene.document.Document;
 import org.apache.lucene.document.Field;
@@ -50,6 +51,7 @@ public class ProductCatalog implements AutoCloseable {
   private final Path path;
   private final EnglishAnalyzer analyzer = new EnglishAnalyzer();
   private final Map<String, Product> products = new LinkedHashMap<>();
+  private ProductMentions mentions = new ProductMentions(List.of());
   private ByteBuffersDirectory directory;
   private DirectoryReader reader;
   private IndexSearcher searcher;
@@ -85,6 +87,7 @@ public class ProductCatalog implements AutoCloseable {
     if (!Files.exists(path)) {
       closeIndex();
       products.clear();
+      mentions = new ProductMentions(List.of());
       loadedStamp = -1;
       return;
     }
@@ -156,6 +159,7 @@ public class ProductCatalog implements AutoCloseable {
       closeIndex();
       products.clear();
       products.putAll(next);
+      mentions = new ProductMentions(next.values());
       directory = nextDirectory;
       reader = nextReader;
       searcher = nextSearcher;
@@ -200,6 +204,15 @@ public class ProductCatalog implements AutoCloseable {
     var product = products.get(id);
     if (product == null) throw new ResponseStatusException(HttpStatus.NOT_FOUND, "未找到该商品资料");
     return product;
+  }
+
+  public synchronized Optional<Product> mentionedIn(String question) {
+    try {
+      refresh();
+    } catch (IOException error) {
+      throw new ResponseStatusException(HttpStatus.SERVICE_UNAVAILABLE, "商品资料暂时无法读取");
+    }
+    return mentions.resolve(question).map(products::get);
   }
 
   private void closeIndex() throws IOException {

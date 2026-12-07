@@ -461,6 +461,7 @@ export const api = {
       clarificationId?: string;
       optionId?: string;
       modelId: string;
+      productId?: string;
     },
     signal?: AbortSignal,
   ) =>
@@ -508,6 +509,12 @@ export const api = {
     request<Experiments>(
       `/experiments?collection=${encodeURIComponent(collection)}`,
       isExperiments,
+      { signal },
+    ),
+  product: (id: string, signal?: AbortSignal) =>
+    request<Product>(
+      `/products/${encodeURIComponent(id)}`,
+      (value) => isProduct(value) && isRecord(value) && value.id === id,
       { signal },
     ),
   productModels: (signal?: AbortSignal) =>

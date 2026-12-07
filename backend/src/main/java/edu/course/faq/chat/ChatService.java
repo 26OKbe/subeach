@@ -2,6 +2,7 @@ package edu.course.faq.chat;
 
 import edu.course.faq.knowledge.FaqEntry;
 import edu.course.faq.knowledge.FaqRepository;
+import edu.course.faq.product.ProductCatalog;
 import edu.course.faq.retrieval.Bm25Retriever;
 import edu.course.faq.retrieval.ModelGateway;
 import jakarta.servlet.http.HttpSession;
@@ -26,6 +27,7 @@ public class ChatService {
   private final Bm25Retriever retriever;
   private final FaqRepository repository;
   private final ModelGateway models;
+  private final ProductCatalog catalog;
 
   /** Each comparison receives its own state; it never reads or writes a servlet session. */
   private static class Conversation {
@@ -40,10 +42,15 @@ public class ChatService {
     }
   }
 
-  public ChatService(Bm25Retriever retriever, FaqRepository repository, ModelGateway models) {
+  public ChatService(
+      Bm25Retriever retriever,
+      FaqRepository repository,
+      ModelGateway models,
+      ProductCatalog catalog) {
     this.retriever = retriever;
     this.repository = repository;
     this.models = models;
+    this.catalog = catalog;
   }
 
   public ChatResponse reply(ChatRequest request, HttpSession session) throws Exception {
@@ -57,7 +64,8 @@ public class ChatService {
               session.getId(),
               (String) session.getAttribute(PENDING),
               (String) session.getAttribute(PENDING_MODEL));
-      ChatResponse response = reply(request, context, models.select(request.modelId()), start);
+      ChatResponse response =
+          reply(request, context, models.select(request.modelId()), start, true);
       // Commit pending state only after a successful reply; a worker failure preserves the
       // conversation.
       session.setAttribute(PENDING, context.pending);
@@ -85,8 +93,8 @@ public class ChatService {
       try {
         var model = models.selectFrom(id, listing);
         var context = new Conversation("compare-" + UUID.randomUUID(), null, null);
-        var input = new ChatRequest(request.message(), null, null, null, id);
-        ChatResponse response = reply(input, context, model, System.nanoTime());
+        var input = new ChatRequest(request.message(), null, null, null, id, null);
+        ChatResponse response = reply(input, context, model, System.nanoTime(), false);
         results.add(new CompareResponse.Item(id, label, "ok", response, null));
       } catch (ResponseStatusException failure) {
         results.add(new CompareResponse.Item(id, label, "error", null, failure.getReason()));
@@ -98,7 +106,11 @@ public class ChatService {
   }
 
   private ChatResponse reply(
-      ChatRequest request, Conversation context, ModelGateway.ModelInfo model, long start)
+      ChatRequest request,
+      Conversation context,
+      ModelGateway.ModelInfo model,
+      long start,
+      boolean allowProducts)
       throws Exception {
     if (request.clarificationId() != null) {
       if (!request.clarificationId().equals(context.pending)
@@ -129,6 +141,34 @@ public class ChatService {
     context.pending = null;
     context.pendingModel = null;
     String message = request.message().strip();
+    // Product facts do not take part in FAQ model comparisons or change refund follow-ups.
+    if (allowProducts && !ProductQuestions.isStoreQuestion(message)) {
+      ProductCatalog.Product product = null;
+      if (request.productId() != null) product = catalog.find(request.productId());
+      else if (ProductQuestions.isProductQuestion(message))
+        product = catalog.mentionedIn(message).orElse(null);
+      if (product != null) {
+        var source =
+            new ChatResponse.Source(
+                product.id(),
+                product.title(),
+                product.sourceDataset(),
+                "product",
+                product.datasetRevision());
+        return new ChatResponse(
+            UUID.randomUUID().toString(),
+            context.id,
+            "answer",
+            courteous(message, ProductQuestions.answer(product, message)),
+            List.of(source),
+            "catalog-fields-v1",
+            product.datasetRevision(),
+            TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start),
+            null,
+            List.of(),
+            "商品资料");
+      }
+    }
     if (ModelGateway.SERVICE_INTENT_MODEL.equals(model.id())) {
       var retrieval = models.retrieve(model, message);
       return routedReply(retrieval.routeLabel(), message, context, model, start);

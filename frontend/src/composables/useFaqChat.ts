@@ -2,6 +2,7 @@ import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { api, errorMessage, isRequestCancelled } from "../api/client";
 import { useFeedback } from "./useFeedback";
 import type {
+  Product,
   Choice,
   Faq,
   ModelInfo,
@@ -56,6 +57,7 @@ export function useFaqChat() {
       : [],
   );
   const draft = ref("");
+  const selectedProduct = ref<Pick<Product, "id" | "title">>();
   const operation = ref<"send" | "reset" | "switch-model">();
   const loading = computed(() => !!operation.value);
   const sending = computed(() => operation.value === "send");
@@ -146,6 +148,15 @@ export function useFaqChat() {
       const response = await api.chat(body, controller.signal);
       if (disposed) return false;
       sessionId.value = response.sessionId;
+      const productSource = response.sources.find(
+        (source) => source.sourceType === "product",
+      );
+      if (productSource && !body.productId && !selectedProduct.value) {
+        selectedProduct.value = {
+          id: productSource.faqId,
+          title: productSource.title,
+        };
+      }
       message.delivery = "sent";
       failedMessages.delete(message.id);
       messages.value.push({
@@ -175,12 +186,12 @@ export function useFaqChat() {
     }
   }
 
-  async function send(choice?: Choice) {
+  async function send(choice?: Choice, question?: string) {
     if (preview) {
       notify("这是界面预览，示例对话不调用模型。", "info");
       return;
     }
-    const text = (choice?.label ?? draft.value).trim();
+    const text = (choice?.label ?? question ?? draft.value).trim();
     if (!text || loading.value) return;
     if (!canSend.value) {
       error.value = "回答模型尚未就绪，请刷新模型列表后再试。";
@@ -196,9 +207,10 @@ export function useFaqChat() {
       !choice &&
       lastUserMessage?.delivery === "failed" &&
       previousRequest?.message === text &&
-      previousRequest.modelId === selectedModelId.value
+      previousRequest.modelId === selectedModelId.value &&
+      previousRequest.productId === selectedProduct.value?.id
     ) {
-      draft.value = "";
+      if (!question || draft.value.trim() === text) draft.value = "";
       await submitMessage(previousRequest, lastUserMessage);
       return;
     }
@@ -208,6 +220,7 @@ export function useFaqChat() {
       modelId: selectedModelId.value,
       clarificationId: choice ? lastResponse.value?.clarificationId : undefined,
       optionId: choice?.id,
+      productId: selectedProduct.value?.id,
     };
     const message: Message = {
       id: crypto.randomUUID(),
@@ -215,8 +228,9 @@ export function useFaqChat() {
       text,
       delivery: "sending",
     };
+    message.productTitle = selectedProduct.value?.title;
     messages.value.push(message);
-    draft.value = "";
+    if (!question || draft.value.trim() === text) draft.value = "";
     // Use the reactive instance so message-level delivery changes render immediately.
     await submitMessage(body, messages.value[messages.value.length - 1]!);
   }
@@ -232,6 +246,7 @@ export function useFaqChat() {
     error.value = "";
     failedMessages.clear();
     sessionId.value = undefined;
+    selectedProduct.value = undefined;
     unreadCount.value = 0;
   }
   async function reset() {
@@ -424,6 +439,11 @@ export function useFaqChat() {
     if (target === "experiments") await refreshExperiments();
     if (target === "compare" && !preview) await refreshModels(true);
   }
+  function selectProduct(product?: Product) {
+    if (disposed || loading.value || preview) return;
+    selectedProduct.value = product;
+    page.value = "chat";
+  }
   function suggest(text: string) {
     if (loading.value) return;
     page.value = "chat";
@@ -488,6 +508,9 @@ export function useFaqChat() {
     latency,
     send,
     retryMessage,
+    selectedProduct,
+    selectProduct,
+    askProduct: (question: string) => send(undefined, question),
     choose: send,
     reset,
     navigate,

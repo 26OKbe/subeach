@@ -13,6 +13,7 @@
     "test:e2e": "node tests/chat.e2e.mjs",
     "test:workbench": "node tests/workbench.e2e.mjs",
     "test:products": "node tests/products.e2e.mjs",
+    "test:catalog-chat": "node tests/catalog-chat.e2e.mjs",
     "test:feedback": "node tests/feedback.e2e.mjs",
     "test:experiment-summary": "node tests/experiment-summary.e2e.mjs"
   },

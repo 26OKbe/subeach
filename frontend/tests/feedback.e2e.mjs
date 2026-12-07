@@ -114,6 +114,25 @@ async function hidden(locator) {
 const scenarios = [];
 function scenario(name, run) { scenarios.push({ name, run }); }
 
+scenario('catalog picks: keep available cards and retry only the failed detail', async ({ page, override, boot, requests }) => {
+  const path = '/products/us%3AB003ELYQJI';
+  let first = true;
+  override(async (entry) => {
+    if (entry.path !== path || !first) return false;
+    first = false;
+    await unavailable(entry.route);
+    return true;
+  });
+  await boot();
+  const shelf = page.getByRole('region', {name:'挑选商品咨询'});
+  await visible(shelf.getByRole('alert'));
+  await visible(shelf.getByRole('button', {name:'咨询无线鼠标'}));
+  await shelf.getByRole('button',{name:'重试',exact:true}).click();
+  await visible(shelf.getByRole('button', {name:'咨询入耳式耳机'}));
+  assert.equal(requests.filter(entry=>entry.path === path).length,2);
+  assert.equal(requests.filter(entry=>entry.path === '/products/us%3AB094QH5MWN').length,1);
+});
+
 scenario('chat: pending feedback and synchronous duplicate-submit guard', async ({ page, override, gate, boot, requests }) => {
   const pending = gate();
   const started = gate();
@@ -526,6 +545,10 @@ try {
         const entry = { path, method: request.method(), body, query: Object.fromEntries(url.searchParams) };
         requests.push(entry);
         if (await customRoute({ route, url, ...entry })) return;
+        if (/^\/products\/us%3A[A-Z0-9]+$/i.test(path)) {
+          await json(route, { ...productFixture('details', 1), id: decodeURIComponent(path.split('/').pop()) });
+          return;
+        }
         switch (path) {
           case '/models': await json(route, { items: modelFixtures }); break;
           case '/knowledge': await json(route, knowledgeFixture); break;

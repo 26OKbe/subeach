@@ -11,6 +11,9 @@ import SourceDialog from "./components/knowledge/SourceDialog.vue";
 import TaskBoard from "./components/tasks/TaskBoard.vue";
 import ModelComparison from "./components/models/ModelComparison.vue";
 import ExperimentPanel from "./components/models/ExperimentPanel.vue";
+import ChatProductShelf from "./components/products/ChatProductShelf.vue";
+import ChatProductContext from "./components/products/ChatProductContext.vue";
+import ProductDetailDialog from "./components/products/ProductDetailDialog.vue";
 import ProductBrowser from "./components/products/ProductBrowser.vue";
 import AsyncButton from "./components/feedback/AsyncButton.vue";
 import ProgressNotice from "./components/feedback/ProgressNotice.vue";
@@ -77,6 +80,11 @@ function aboutKeydown(event: KeyboardEvent) {
 }
 onUnmounted(() => window.removeEventListener("keydown", aboutKeydown));
 const selectedSource = ref<Source>();
+const productDetailId = ref<string>();
+function openSource(source: Source) {
+  if (source.sourceType === "product") productDetailId.value = source.faqId;
+  else selectedSource.value = source;
+}
 const {
   preview,
   page,
@@ -168,12 +176,20 @@ const {
           :busy="loading"
           :todo-message-ids="addedTodoIds"
           :preview="preview"
-          @source="selectedSource = $event"
+          @source="openSource"
           @choose="chat.choose"
           @suggest="chat.suggest"
           @todo="addAnswerTodo"
           @retry="chat.retryMessage"
-        />
+        >
+          <template #products
+            ><ChatProductShelf
+              v-if="!preview"
+              :disabled="loading"
+              @select="chat.selectProduct"
+              @browse="chat.navigate('products')"
+          /></template>
+        </MessageList>
         <div v-if="todoFeedback" class="todo-feedback" role="status">
           <span>{{ todoFeedback }}</span
           ><button
@@ -187,6 +203,15 @@ const {
             <X :size="15" />
           </button>
         </div>
+        <ChatProductContext
+          v-if="chat.selectedProduct.value"
+          :product="chat.selectedProduct.value"
+          :busy="loading"
+          :can-send="chat.canSend.value"
+          @ask="chat.askProduct"
+          @clear="chat.selectProduct()"
+          @details="productDetailId = chat.selectedProduct.value?.id"
+        />
         <MessageInput
           v-model="draft"
           :loading="loading"
@@ -280,7 +305,11 @@ const {
         :retry="todos.retry"
         :reload="todos.reload"
       />
-      <ProductBrowser v-else-if="page === 'products'" />
+      <ProductBrowser
+        v-else-if="page === 'products'"
+        :chat-busy="loading || preview"
+        @consult="chat.selectProduct"
+      />
       <ModelComparison
         v-else-if="page === 'compare'"
         :models="models"
@@ -317,6 +346,13 @@ const {
       v-if="detailsOpen"
       @close="detailsOpen = false"
       @suggest="chat.suggest"
+    />
+    <ProductDetailDialog
+      v-if="productDetailId"
+      :key="productDetailId"
+      :product-id="productDetailId"
+      :can-consult="false"
+      @close="productDetailId = undefined"
     />
     <SourceDialog
       v-if="selectedSource"

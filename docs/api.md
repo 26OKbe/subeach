@@ -10,7 +10,7 @@ JSON 为 UTF-8。业务接口前缀 `/api/v1`；本机后端默认 `http://127.0
 
 | 方法与路径 | 当前行为 |
 | --- | --- |
-| POST `/api/v1/chat` | Cookie 会话内 FAQ 回答、澄清、拒答或人工渠道提示 |
+| POST `/api/v1/chat` | Cookie 会话内的客服问答、退款追问，以及带商品出处的目录资料查询 |
 | DELETE `/api/v1/session` | 失效当前 Cookie 对应的 HttpSession，返回 `{"status":"reset"}` |
 | GET `/api/v1/knowledge` | 读取演示 FAQ，返回 items、total、version、sourceType |
 | GET `/api/v1/models` | FAQ 任务的动态模型清单及就绪状态 |
@@ -38,6 +38,9 @@ JSON 为 UTF-8。业务接口前缀 `/api/v1`；本机后端默认 `http://127.0
 | clarificationId | 可省略／null，最长 128；必须对应当前会话仍待处理、同一模型的追问 |
 | optionId | 可省略／null，最长 64；使用后端 options 给出的 ID，单独提交时返回 400 |
 | modelId | 可省略／null，最长 64，默认 `bm25`；空字符串不是默认模型 |
+| productId | 可省略／null。传入真实展示库的商品 ID，例如 `us:B003ELYQJI`，每轮显式携带。字段须符合 `[A-Za-z0-9:_-]{1,160}`。 |
+
+询问松下耳机的颜色时，服务端读取该商品的颜色栏，返回“红色（Red）”。此类响应将 `modelVersion` 标记为 `catalog-fields-v1`，`knowledgeVersion` 为目录 revision。来源卡的 `sourceType` 为 `product`，`faqId` 保存可用现有商品详情接口读取的 ID。未传入商品 ID 时，问句中的完整 ASIN 或可唯一识别的型号也能定位条目。店铺政策咨询和已发起的退款追问继续走 FAQ。
 
 非默认 FAQ modelId 还须符合 `[A-Za-z0-9][A-Za-z0-9._-]{0,63}` 并存在于当前清单。**不要硬编码训练 run 的枚举**；未知／格式不合法为 422，已登记但 unavailable 为 503。
 

@@ -38,10 +38,15 @@ watch(
 </script>
 <template>
   <section ref="viewport" class="message-list" aria-live="polite">
-    <div v-if="messages.length === 0" class="chat-welcome">
+    <div
+      v-if="messages.length === 0"
+      class="chat-welcome"
+      :class="{ 'welcome-catalog': !preview }"
+    >
       <img src="/assets/subeach-coast.png" alt="" />
       <h1>嗨，这里是 subeach</h1>
-      <p>购物问题，随时聊聊。</p>
+      <slot name="products" />
+      <p v-if="preview">购物问题，随时聊聊。</p>
       <div class="welcome-suggestions">
         <button
           :disabled="busy"
@@ -88,6 +93,12 @@ watch(
             >
               <CircleAlert :size="14" />暂时没有足够依据
             </div>
+            <small
+              v-if="message.productTitle"
+              class="message-product-title"
+              :title="message.productTitle"
+              >{{ message.productTitle }}</small
+            >
             <p>{{ message.text }}</p>
             <button
               v-for="source in message.response?.sources ?? []"
@@ -149,7 +160,11 @@ watch(
             v-if="message.response?.action === 'answer'"
             class="message-footnote"
           >
-            <span>演示商店政策</span
+            <span v-if="message.response.sources.length">{{
+              message.response.sources[0]?.sourceType === "product"
+                ? "商品目录资料"
+                : "演示商店政策"
+            }}</span
             ><button
               class="message-todo"
               :aria-label="`加入待办：${message.response.sources[0]?.title ?? '跟进咨询'}`"

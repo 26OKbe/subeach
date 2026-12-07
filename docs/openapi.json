@@ -39,7 +39,7 @@
         "tags": [
           "FAQ"
         ],
-        "description": "Cookie 绑定会话；没有 Idempotency-Key 或 requestId 去重接口。网络超时/取消不证明服务器没处理，尤其追问选项不可透明重放。409 需重置会话或重新描述问题。handoff 仅人工渠道提示。",
+        "description": "Cookie 绑定会话；没有 Idempotency-Key 或 requestId 去重接口。网络超时/取消不证明服务器没处理，尤其追问选项不可透明重放。409 需重置会话或重新描述问题。handoff 仅人工渠道提示。 商品咨询可传 productId；未选择商品时只解析能唯一确定条目的商品标识。普通店铺咨询和退款追问继续使用 FAQ。",
         "responses": {
           "200": {
             "description": "请求处理完成；请同时检查业务 status/action 或逐项状态。",
@@ -145,6 +145,16 @@
               "text/plain": {
                 "schema": {
                   "type": "string"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "选中的商品在展示目录中不存在。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
                 }
               }
             }
@@ -1240,6 +1250,15 @@
             "maxLength": 64,
             "description": "省略或 null 默认 bm25；非 null 值需为合法动态 FAQ ID，否则 422；不可用模型为 503。空字符串不是默认值。 Java 长度上限为 64 个 UTF-16 code units；JSON Schema maxLength 按 Unicode 码点，含补充平面字符时仍以 Java 校验为准。",
             "x-java-max-utf16-units": 64
+          },
+          "productId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^[A-Za-z0-9:_-]{1,160}$",
+            "maxLength": 160,
+            "description": "可选。沿用真实商品目录中的 id，每次针对该商品提问时传入。"
           }
         },
         "additionalProperties": true,
@@ -1251,7 +1270,8 @@
         "type": "object",
         "properties": {
           "faqId": {
-            "type": "string"
+            "type": "string",
+            "description": "政策条目标识；sourceType 为 product 时为可向 GET /api/v1/products/{id} 查询的商品标识。"
           },
           "title": {
             "type": "string"
@@ -1260,7 +1280,8 @@
             "type": "string"
           },
           "sourceType": {
-            "type": "string"
+            "type": "string",
+            "description": "商品资料为 product，店铺政策沿用知识库的 sourceType。"
           },
           "version": {
             "type": "string"

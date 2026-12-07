@@ -1,19 +1,15 @@
 <script setup lang="ts">
-import { computed, nextTick, onMounted, onUnmounted, ref } from "vue";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Box,
-  Check,
-  ExternalLink,
-  Search,
-  X,
-} from "@lucide/vue";
+import { computed, onMounted, onUnmounted, ref } from "vue";
+import { ArrowLeft, ArrowRight, Box, Check, Search } from "@lucide/vue";
 import { api } from "../../api/client";
 import type { Product, ProductResults, ModelInfo } from "../../api/client";
 import { useFeedback } from "../../composables/useFeedback";
 import AsyncButton from "../feedback/AsyncButton.vue";
 import ProgressNotice from "../feedback/ProgressNotice.vue";
+
+import ProductDetailDialog from "./ProductDetailDialog.vue";
+defineProps<{ chatBusy: boolean }>();
+defineEmits<{ consult: [product: Product] }>();
 
 interface SearchSnapshot {
   query: string;
@@ -38,7 +34,6 @@ const selected = ref<Product>();
 const result = ref<ProductResults>();
 const submitted = ref<SearchSnapshot>();
 const lastSearch = ref<SearchSnapshot>();
-const dialog = ref<HTMLDialogElement>();
 const models = ref<ModelInfo[]>([]);
 const modelsLoading = ref(false);
 const modelsError = ref("");
@@ -57,20 +52,10 @@ const comparisonCompleted = computed(
 const failedComparisons = computed(() =>
   comparisons.value.filter((item) => item.status === "error"),
 );
-const safeSourceUrl = computed(() => {
-  if (!selected.value?.sourceUrl) return undefined;
-  try {
-    const url = new URL(selected.value.sourceUrl);
-    return ["https:", "http:"].includes(url.protocol) ? url.href : undefined;
-  } catch {
-    return undefined;
-  }
-});
 let disposed = false;
 let searchController: AbortController | undefined;
 let modelsController: AbortController | undefined;
 let comparisonController: AbortController | undefined;
-let dialogTrigger: HTMLElement | undefined;
 
 async function performSearch(snapshot: SearchSnapshot, announce = true) {
   if (disposed || busy.value || modelsLoading.value) return;
@@ -202,23 +187,8 @@ async function refreshModels(announce = true) {
   if (loaded && !result.value && !error.value && !disposed) await search(false);
 }
 
-async function open(product: Product) {
-  dialogTrigger =
-    document.activeElement instanceof HTMLElement
-      ? document.activeElement
-      : undefined;
+function open(product: Product) {
   selected.value = product;
-  await nextTick();
-  if (!disposed && dialog.value && !dialog.value.open) dialog.value.showModal();
-}
-
-function close() {
-  dialog.value?.close();
-}
-
-function finishClose() {
-  selected.value = undefined;
-  if (dialogTrigger?.isConnected) dialogTrigger.focus();
 }
 
 async function runComparisons(ids: string[]) {
@@ -593,60 +563,14 @@ onUnmounted(() => {
       /></AsyncButton>
     </div>
     <p v-if="result" class="task-storage-note">{{ result.notice }}</p>
-    <dialog
-      ref="dialog"
-      class="product-dialog"
-      aria-labelledby="product-title"
-      @close="finishClose"
-      @click="
-        (event) => {
-          if (event.target === dialog) close();
-        }
-      "
-    >
-      <template v-if="selected">
-        <button class="dialog-close" aria-label="关闭商品资料" @click="close">
-          <X :size="19" />
-        </button>
-        <span class="semantic-tag research"
-          >历史商品信息 · {{ selected.locale.toUpperCase() }}</span
-        >
-        <h2 id="product-title">{{ selected.title }}</h2>
-        <dl class="product-attributes">
-          <div>
-            <dt>品牌</dt>
-            <dd>{{ selected.brand || "未提供" }}</dd>
-          </div>
-          <div v-for="(value, key) in selected.attributes" :key="key">
-            <dt>{{ key }}</dt>
-            <dd>{{ value }}</dd>
-          </div>
-        </dl>
-        <h3>原始描述</h3>
-        <p class="product-description">
-          {{ selected.description || "未提供" }}
-        </p>
-        <div class="product-provenance">
-          <strong>资料出处</strong>
-          <p>{{ selected.sourceDataset }}</p>
-          <p>{{ selected.snapshotNote }}</p>
-          <details>
-            <summary>查看数据版本</summary>
-            <p>商品标识：{{ selected.id }}</p>
-            <p>数据版本：{{ selected.datasetRevision }}</p>
-          </details>
-          <a
-            v-if="safeSourceUrl"
-            :href="safeSourceUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            查看来源链接<ExternalLink :size="13" />
-            <span class="sr-only">（在新窗口打开）</span>
-          </a>
-        </div>
-      </template>
-    </dialog>
+    <ProductDetailDialog
+      v-if="selected"
+      :product-id="selected.id"
+      :record="selected"
+      :chat-busy="chatBusy"
+      @close="selected = undefined"
+      @consult="$emit('consult', $event)"
+    />
   </section>
 </template>
 

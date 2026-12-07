@@ -1003,3 +1003,49 @@ textarea::placeholder {
     min-height: 600px;
   }
 }
+
+.welcome-catalog {
+  height: auto;
+  min-height: 100%;
+  padding: 12px 0;
+}
+.welcome-catalog > img {
+  width: 112px;
+  height: 90px;
+  margin: 0;
+}
+.welcome-catalog .welcome-suggestions {
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+}
+.welcome-catalog .welcome-suggestions button {
+  padding: 6px 10px;
+}
+.message-product-title {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--font-caption);
+  margin-bottom: 5px;
+  opacity: 0.9;
+}
+@media (max-width: 740px) {
+  .welcome-catalog > img {
+    width: 66px;
+    height: 52px;
+  }
+  .welcome-catalog {
+    padding: 5px 0;
+  }
+}
+
+.user .message-bubble {
+  max-width: min(620px, 100%);
+}
+.message-product-title {
+  color: #fff;
+}
